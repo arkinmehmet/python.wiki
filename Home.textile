@@ -1,0 +1,4244 @@
+Welcome to the python wiki!
+<<<<< PYTHON >>>>>
+
+
+Komut Satiri degil - Interactive Shell - Etkilesimli Kabuk
+
+<<<<< STRING >>>>>
+
+' ' // " " // """ """ # hepsi ayni anlama geliyor. Tirnak icindeki isaretler bunu dizge yani string olarak tanimlar.
+
+print ("re" * 3, "ra" * 3, "galatasaray" * 2, "cim" + "bom" * 2)
+
+ ciktisi söyle olur: rerere rarara galatasaraygalatasaray cimbombom
+
+print ("Ahmet'in Defteri")
+<<<<< NUMBERS >>>>>
+
+1. Integer (Tam sayi) 		(2; 58; 35; 11) 
+2. Float (Ondalik sayi) 	(11.25,45.15) # Virgül degil nokta!
+3. Complex (Karmasik sayi) 	(10+2j)
+
+
+Isleç   Görevi
++       toplama
+-       çikarma
+*       çarpma
+/       bölme
+
+# print ("23" + "65") anlami 2365. Toplama yapmaz. Cünkü degerleri tirnak icinde oldugu icin, string olarak tanimladi.
+
+# * isleci de + islecine benzer bir is yapar. Yani eger * isleci bir sayi ve bir karakter dizisi ile karsilasirsa, 
+o character dizisini, verilen sayi kadar tekrarlar. Örnegin: 
+  >>> "w" * 3
+
+ 'www'
+
+<<<<< Degiskenler >>>>>
+
+# Simdi söyle bir durum düsünün: Diyelim ki sisteme kayit için kullanici adi par parley belirlenmesini isteyen bir 
+program yaziyorsunuz. Yazacaginiz bu programda, belirlenebilecek kullanici adi ve parolanin toplam uzunlugu 40 
+karakteri geçmeyecek. 
+
+Bu programi yazarken ilk asamada yapmaniz sey, kullanicinin belirledigi kullanici adi ve parolanin uzunlugunu tek 
+tek tek tek denetlemek olmali. 
+
+Mesela kullanici söyle bir kullanici adi belirlemis olsun: 
+  firat_ozgul_1980
+
+Kullanicinin belirledigi parola ise su olsun: 
+  rT% 65 # $ hGfUY56123
+
+# Python'da len() adli bir fonksiyon daha bulunur. Bu fonksiyonun görevi ise character dizilerinin 
+(ve ileride görecegimiz gibi, baska veri tiplerinin) uzunlugunu olçmektir. Yani bu fonksiyonu kullanarak bir 
+karakter dizisinin toplam kaç karakterden olustugunu ögrenebiliriz. 
+
+# len() de tipki type() gibi bir fonksiyondur. Dolayisiyla len() fonksiyonunun kullanimi type() fonksiyonunun 
+kullanimina çok benzer. Nasil type() fonksiyonu bize, kendisine verdigimiz parametrelerin tipini söylüyorsa, 
+len() fonksiyonu da kendisine verdigimiz parametrelerin uzunlugunu söyler. 
+
+ >>> len ( "firat_ozgul_1980" )
+
+ 16
+
+ >>> len ( "rT% 65 # $ hGfUY56123" )
+
+ 17
+
+
+# Bu arada, belki farkettiniz, belki de farketmediniz, ama burada da çok monemli bir durumla karsi karsiyayiz.
+ Gördügünüz gibi len() fonksiyonu bize sayi degerli bir veri gönderiyor. Gelin isterseniz bunu teyit edelim: 
+
+  >>> type ( len ( "firat_ozgul_1980" ))
+
+ <class 'int'>
+len() fonksiyonunun bize sayi degerli bir veri göndermesi sayesinde bu fonksiyondan elde ettigimiz degerleri 
+birbiriyle toplayabiliyoruz: 
+
+  >>> len ( "firat_ozgul_1980" ) + len ( "rT% 65 # $ hGfUY56123" )
+
+ 33
+
+# Bu kodlar, istedigimiz seyi gayet güzel yerine getiriyor. Ama sizce de yukaridaki kodlarda çok rahatsiz edici bir
+ durum yok mu? 
+
+Dikkat ederseniz, yukaridaki örneklerde kullandigimiz verileri, program içinde her ihtiyaç duydugumuzda tekrar 
+tekrar yazdik. Böylece ayni program içinde iki kez "firat_ozgul_1980" ; iki kez de "rT% 65 # $ hGfUY56123" yazmak 
+zorunda kaldik. 
+
+Halbuki bu verileri programlarimizin içinde her ihtiyaç duydugumuzda tekrar tekrar yazmak yerine 
+bir degiskene atasak ve gerektiginde o degiskeni kullansak çok daha iyi olmaz mi? Herhalde olur ... 
+Peki nedir bu degisken dedigimiz sey? 
+
+Python'da bir program içinde degerlere verilen isimlere degisken denir. Hemen bir örnek verelim: 
+  >>> n = 5
+
+# "=" isaretinin Python programlama dilinde deger atama islemleri için kullanildigi sonucunu çikariyoruz. 
+
+# Degisken atamanin mantigi: birer degiskene atadigimiz için, bu degerleri kullanmamiz istenen yada gereken
+yerlerde degerlerin kendisini uzun uzun yazmak yerine, belirledigimiz degisken adlarini kullanabiliriz.
+
+# >>> len ( kullanici_adi )
+
+ 16
+
+ >>> len ( parola )
+
+ 17
+
+ >>> len ( kullanici_adi ) + len ( parola )
+
+ 33
+
+ >>> k_adi_uzunlugu = len ( kullanici_adi )
+ >>> type ( k_adi_uzunlugu )
+
+ <class 'int'>
+
+<<<<< Degisken Adi Belirleme Kurallari >>>>>
+
+1. Degisken adlari bir sayi ile baslayamaz. Yani su kullanim yanlistir: 
+  >>> 3 _kilo_elma = "5 TL"
+
+2. Degisken adlari aritmetik isleçlerle baslayamaz. Yani su kullanim yanlistir: 
+  >>> + deger = 4568
+
+3. Degisken adlari ya bir alfabe harfiyle ya da _isaretiyle baslamalidir: 
+  >>> _deger = 4568
+ >>> deger = 4568
+
+4. Degisken adlari içinde Türkçe karakterler kullanabilirsiniz. Ancak ileride lukling uyum 
+sorunlari çikmasi ihtimaline karsi degisken adlarinda Türkçe karakter kullanmaktan kaçinmak isteyebilirsiniz. 
+
+5. Asagidaki kelimeleri degisken adi olarak kullanamazsiniz: 
+
+Bu arada elbette yukaridaki listeyi bir çirpida ezberlemeniz beklenmiyor sizden. 
+Python programlama dilini ögrendikçe özel kelimeleri bir bakista taniyabilecek duruma 
+geleceksiniz. Ayrica eger isterseniz su komutlari vererek, istediginiz her to yukaridaki 
+listeye ulasabilirsiniz: 
+
+  >>> import keyword
+ >>> keyword .  kwlist
+
+  [ 'False' , 'None' , 'True' , 'and' , 'as' , ' assert ' , ' async ' , ' await ' , ' break ' , ' class' , 
+'continue' , 'def' , ' del ' , 'elif' , 'else' , 'except' , 'finally' , 'for' , 'from' , 'global' , 'if' , 
+'import' , 'in' , 'is' , 'lambda' , 'nonlocal' ' , 'not' , 'or' , 'pass' , 'raise' , 'return' , 'try' , 'while' ,
+'with' , 'yield' ]
+
+6. Yukaridaki kelimeler disinda, Python programlama diline ait fonksiyon ve benzeri araçlarin adlarini da 
+degisken adi olarak kullanmamalisiniz. Örnegin yazdiginiz programlarda degiskenlerinize type veya len adi 
+avoidin. Çünkü 'type' ve 'len' Python'a ait iki önemli fonksiyonun adidir. Eger mesela bir degiskene type 
+adini verirseniz, o programda artik type() fonksiyonunu kullanamazsiniz: 
+
+  >>> type = 3456
+
+Bu örnekte type adinda bir degisken tanimladik. Simdi mesela "elma" kelimesinin tipini denetlemek için type() 
+fonksiyonunu kullanmaya çalisalim: 
+
+  >>> type ( "elma" )
+
+ Traceback (most recent call last):
+   File "<stdin>" , line 1 , in <module>
+ TypeError : 'int' object is not callable
+
+Gördügünüz gibi, artik type() fonksiyonu çalismiyor. Çünkü siz 'type' kelimesini bir degisken adi olarak 
+kullanarak, type() fonksiyonunu kullanilamaz hale getirdiniz. 
+Bu durumdan kurtulmak için etkilesimli kabugu kapatip tekrar açabilirsiniz. Ya da eger etkilesimli kabugu 
+kapatmak istemiyorsaniz su komut yardimiyla type degiskenini ortadan kaldirmayi da tercih edebilirsiniz: 
+
+  >>> del type
+
+Böylece, (tahmin edebileceginiz gibi delete (silmek) kelimesinin kisaltmasi olan) del komutuyla type degiskenini 
+silmis oldunuz. Artik 'type' kelimesi yine type() fonksiyonunu çagiracak: 
+
+  >>> type ( "elma" )
+ <class 'str'>
+
+7. Degisken adlarini belirlerken, degiskeni olusturan kelimeler arasinda bosluk birakilamaz. 
+Yani su kullanim yanlistir:
+
+ >>>  kullanici  adi  =  "yazbel"
+
+Yukaridaki degiskeni su sekilde tanimlayabiliriz: 
+ >>>  kullanici_adi  =  "yazbel"
+
+Ya da söyle: 
+ >>>  kullaniciAdi  =  "yazbel"
+
+8. Degisken adlari belirlerken, degisken adinin, degiskenin degerini olabildigince betimlemesine dikkat 
+etmemiz kodlarimizin okunakliligini artiracaktir. Örnegin: 
+ >>>  personel_sayisi  =  45
+
+Yukaridaki, tanimladigi degere uygun bir degisken adidir. Su ise kurallara uygun bir degisken adi olsa da
+yeterince betimleyici degildir:
+ >>>  sayi  =  45
+
+9. Degisken adlari ne çok kisa, ne de çok uzun olmalidir. Mesela su degisken adi, kodlari okuyan kisiye, 
+degisken degerinin anlami konusunda pek fikir vermez:
+
+ >>>  a  =  345542353
+
+Su degisken adi ise gereksiz yere uzundur: 
+ >>>  türkiye_büyük_millet_meclisi_milletvekili_sayisi  =  600
+
+Degisken adlarinin uzunlugunu makul seviyede tutmak esastir: 
+ >>>  tbmm_mv_sayisi  =  600
+
+
+# Mümkün oldugunca verilere degisken rolu vermek lazim. Bir veriyi degisken ile tanimlarsak ilerleyen 
+surecte tekrar kullanmamiz cok daha kolay olacaktir.
+
+
+# Eger bir sayinin küpünü bulmak isteseydik o sayiyi üç kez kendisiyle çarpacaktik:
+
+ >>>  3  *  3  *  3
+ 27
+
+Peki ya bir sayinin mesela besinci kuvvetini hesaplamak istersek ne yapacagiz? O sayiyi bes kez kendisiyle mi 
+carpacagiz? 
+
+Elbette bir sayinin herhangi bir kuvvetini hesaplamak için o sayiyi kendisiyle kuvvetince çarpmayacagiz. 
+Python'da bu tür 'kuvvet hesaplamalari' için ayri bir isleç (ve fonksiyon) bulunur.
+
+Öncelikle kuvvet hesaplarini yapmamizi saglayan isleçten söz edelim. 
+
+Python'da ** adli bir isleç bulunur. Bu islecin görevi bir sayinin kuvvetini hesaplamamizi saglamaktir. 
+Örnegin bir sayinin 2. kuvvetini, ya da baska bir deyisle karesini hesaplamak istersek söyle bir kod yazabiliriz:
+
+12 ** 2
+144
+
+# 23 sayisinin küpünü (yani 3. kuvvetini) hesaplayalim:
+ >>>  23  **  3
+12167
+
+# Bir sayinin karekökünü hesaplamak için de yararlanabilirsiniz. Neticede bir sayinin 0.5 'inci kuvveti, 
+o sayinin kareköküdür:
+ >>>  144  **  0.5
+12.0
+
+
+# Gördügünüz gibi, kuvvet hesaplama islemleri için bu isleç son derece kullanisli bir araç vazifesi görüyor. 
+Ama eger istersek ayni is için özel bir fonksiyondan da yararlanabiliriz. Bu fonksiyonun adi pow().
+
+Peki bu fonksiyonu nasil kullanacagiz? 
+
+Daha önce ögrendigimiz type()ve len()fonksiyonlarini nasil kullaniyorsak pow()fonksiyonu da ayni sekilde 
+kullanacagiz.
+
+type()ve len()fonksiyonlarini birtakim parametrel ile birlikte kullaniyorduk hatirlarsaniz. Ayni sekilde 
+pow()fonksiyonu da birtakim parametreler alir.
+
+Daha önce ögrendigimiz fonksiyonlari tek bir parametre ile birlikte kullanmistik. pow()fonksiyonu ise toplam 
+üç farkli parametre alir. Ama genellikle bu fonksiyon yalnizca iki parametre ile kullanilir.
+
+Bu fonksiyonu söyle kullaniyoruz: 
+
+ >>>  pow  (  12  ,  2  )
+ 144
+
+>>>  pow  (  23  ,  3  )
+12167
+
+>>>  pow  (  144  ,  0.5  )
+12.0
+
+Gördügünüz gibi, pow()fonksiyonunun ilk parametresi asil sayiyi, ikinci parametresi ise bu sayinin hangi kuvvetini 
+hesaplamak istedigimizi gösteriyor.
+
+Bu arada, fonksiyonun parantezleri içinde belirttigimiz parametreleri birbirinden virgül ile ayirdigimizi gözden 
+kaçirmayin. 
+
+Dedigimiz gibi, pow()fonksiyonu, pek kullanilmayan üçüncü bir parametre daha alir. Bu fonksiyonun üçüncü 
+parametresi söyle kullanilir. Dikkatlice bakin:
+
+ >>>  pow  (  16  ,  2  ,  2  )
+ 0
+
+Bu komut su anlama gelir: 
+
+16 sayisinin 2 'nci kuvvetini hesapla ve çikan sayiyi 2 ' ye bölüp, bölme isleminden kalan sayiyi göster!
+16 sayisinin 2. kuvveti 256 sayisidir. 256 sayisini 2 'ye böldügümüzde, bölme isleminin kalani 0 ' dir. 
+Yani 256 sayisi 2 'ye tam bölünür ...
+
+Bir örnek daha verelim: 
+ >>>  pow  (  11  ,  3  ,  4  )
+
+ 3
+Demek ki, 11 sayisinin 3. kuvveti olan 1331 sayisi 4 'e bölündügünde, bölme isleminden kalan sayi 3 imis ...
+Dedigimiz gibi, pow()fonksiyonu genellikle sadece iki parametre ile kullanilir. Üçüncü parametrenin kullanim 
+alani oldukça dardir.
+
+
+
+--------------------------------
+
+
+
+
+<<<<< Degiskenlere Dair Bazi Ipuçlari >>>>>
+
+
+	<<<<< Ayni Degere Sahip Degiskenler Tanimlama >>>>>
+
+
+Simdi size söyle bir soru sormama izin verin: Acaba ayni degere sahip iki degiskeni nasil tanimlayabiliriz? 
+
+Yani mesela degeri 4 sayisi olan iki farkli degiskeni nasil belirleyecegiz?
+
+Akliniza söyle bir çözüm gelmis olabilir: 
+
+ >>>  a  =  4 
+>>>  b  =  4
+
+Böylece ikisi de 4 degerine sahip a ve b adli iki farkli degisken tanimlamis olduk. 
+Bu tamamen geçerli bir yöntemdir. Ancak Python'da bu islemi yapmanin daha kolay bir yolu var. 
+
+Bakalim:
+ >>>  a  =  b  =  4
+
+Bu kodlar bircekiyle tamamen ayni islevi görür. Yani her iki kod da 4 degerine sahip a ve b degiskenleri 
+tanimlamamizi saglar:
+
+ >>>  a
+ 4
+
+>>>  b
+ 4
+
+Bu bilgiyi kullanarak mesela bir yil içindeki her bir ayin çektigi gün sayisini ay adlarina atayabilirsiniz: 
+ >>>  ocak  =  mart  =  mayis  =  temmuz  =  agustos  =  ekim  =  aralik  =  31 
+>>>  nisan  =  haziran  =  eylül  =  kasim  =  30 
+>>>  subat  =  28
+Böylece bir çirpida degeri 31 olan yedi adet degisken, degeri 30 olan dört degisken adet, degeri 28 olan bir 
+adet degisken tanimlamis olduk. Bu degiskenlerin degerine nasil ulasacaginizi biliyorsunuz:
+
+ >>>  ocak
+
+ 31
+>>>  haziran
+
+ 30
+
+>>>  subat
+
+ 28
+
+>>>  mayis
+
+ 31
+
+>>>  ekim
+
+ 31
+
+>>>  eylül
+
+ 30
+Eger Python'in ayni anda birden fazla degiskene tek bir deger atama özelligi olmasaydi yukaridaki kodlari söyle 
+yazmamiz gerekirdi: 
+
+ >>>  ocak  =  31 
+>>>  subat  =  28 
+>>>  mart  =  31 
+>>>  nisan  =  30 
+>>>  mayis  =  31 
+>>>  haziran  =  30 
+>>>  temmuz  =  31 
+>>>  agustos  =  31 
+>> >  eylül  =  30 
+>>>  ekim  =  31 
+>>>  kasim  =  30 
+>>>  aralik  =  31
+
+	<<<<< Degiskenlerin Degerini Takas Etme >>>>>
+
+# Diyelim ki, isyerinizdeki personalin unvanlarini tuttugunuz bir veritabani var elinizde. Bu veritabaninda 
+suna benzer iliskiler tanimli:
+
+ >>>  osman  =  "Arastirma Gelistirme Müdürü" 
+>>>  mehmet  =  "Proje Sorumlusu"
+
+Ilerleyen zamanda isvereniniz sizden Osman ve Mehmet'in unvanlarini degistirmenizi talep edebilir. Yani Osman'i 
+Proje Sorumlusu, Mehmet'i de Arastirma Gelistirme Müdürü yapmanizi isteyebilir sizden.
+
+Patronunuzun bu istegini Python'da çok rahat bir biçimde yerine getirebilirsiniz. Dikkatlice bakin:
+ >>>  osman  ,  mehmet  =  mehmet  ,  osman
+
+Böylece tek hamlede bu iki kisinin unvanlarini takas etmis oldunuz. Gelin isterseniz degiskenlerin son durumuna 
+bakalim:
+
+ >>>  osman
+
+'Proje Sorumlusu
+
+>>>  mehmet
+
+'Arastirma Gelistirme Müdürü'
+
+Gördügünüz gibi, osman degiskeninin degerini mehmet 'e; mehmet degiskeninin degerini ise osman 'a basariyla 
+verebilmisiz.
+
+# Bu islemi baska bi programda yapmak isteseydik, degiskeni önce gecici bir degiskene atamamiz gerekecekti. Ve 
+zaman ve emek israfi olacakti. Ama python ile bunun önüne gecilmis.
+
+Formül basit:
+
+a  ,  b  =  b  ,  a
+
+Bu sekilde a degiskeninin degerini b degiskenine; b degiskeninin degerini ise a degerine vermis oluyoruz. 
+Eger bu islemi geri alip her seyi eski haline döndürmek istersek, tahmin edebileceginiz gibi yine ayni yöntemden 
+yararlanabiliriz:
+
+ b  ,  a  =  a  ,  b
+
+# len()fonksiyonu, su ana kadar ögrendigimiz veri tipleri arasinda yalnizca karakter dizileri ile birlikte 
+kullanilabiliyor. Bu fonksiyonu sayilarla birlikte kullanamiyoruz.
+
+>>>  len  (  123456  )
+
+ Traceback (most recent call last):
+  File "<stdin>" , line 1 , in <module> 
+TypeError : object of type 'int' has no len ()
+
+# len()fonksiyonu sayilarla birlikte kullanilamaz. Dolayisiyla eger elinizdeki verinin bir sayi oldugunu 
+bilmezseniz, bu sayiyi len()fonksiyonu ile birlikte kullanmaya çalisabilir ve bu sekilde programinizin hata 
+vererek çökmesine yol açabilirsiniz.
+
+# Etkilesimli kabukta _ adli isaret (old çizgi isareti), yapilan son islemin veya girilen son ögenin degerini 
+tutma islevi görür. Yani:
+
+ >>>  2345  +  54355
+56700
+
+Eger bu islemin ardindan _komutunu verirsek söyle bir çikti aliriz:
+
+ >>>  _
+56700
+
+Gördügünüz gibi, _komutu son girilen ögeyi hafizasinda tutuyor. Bu ozellikten çesitli sekillerde 
+yararlanabilirsiniz:
+
+ >>>  _  +  15
+56715
+
+Burada _komutunun degeri bir önceki islemin sonucu olan 56715 degeri oldugu için, _komutuna 15 ekledigimizde 
+56715 degerini elde ediyoruz. _komutunun degerini tekrar kontrol edelim:
+
+ >>>  _
+56715
+Gördügünüz gibi, _komutunun degeri artik 56715 sayisidir ...
+
+_ komutu yalnizca sayilari degil, character dizilerini de hafizasinda tutabilir:
+ 
+ >>>  "www"
+
+'Www'
+
+>>>  _
+
+'Www'
+
+>>>  _  +  ".yazbel.com"
+
+'Www.yazbel.com'
+
+
+Bu isaret öyle çok sik kullanilan bir araç degildir, ama zaman zaman isinizi epey kolaylastirir. 
+Yalniz, unutmamamiz gereken sey, bu özelligin sadece etkilesimli kabuk ortaminda geçerli olmasidir. 
+_komutunun etkilesimli kabuk ortami disinda herhangi bir geçerliligi yoktur.
+
+
+
+
+
+<<<<< print () Fonksiyonu >>>>>
+
+# print() de tipki daha önce gördügümüz type() , len() ve pow() gibi bir fonksiyondur. 
+
+Bu arada, hem simdi verdigimiz, hem de daha önce yazdigimiz örneklerde bir sey dikkatinizi çekmis 
+olmali. Simdiye kadar verdigimiz örneklerde karakter dizilerini hep çift tirnakla gösterdik. Ama 
+aslinda tek seçenegimiz çift tirnak degildir. Python bize üç farkli tirnak seçenegi sunar: 
+
+Tek tirnak ('') 
+Çift tirnak ("") 
+Üç tirnak ("" "" "") 
+
+Dolayisiyla yukaridaki örnegi üç farkli sekilde yazabiliriz: 
+  >>> print ( 'Python programlama dili' )
+
+ Python programlama dili
+ >>> print ( "Python programlama dili" )
+
+ Python programlama dili
+ >>> print ( "" "Python programlama dili" "" )
+ Python programlama dili
+
+Gördügünüz gibi çiktilar arasinda hiçbir fark yok. 
+Peki çiktilarda hiçbir fark yoksa neden üç farkli tirnak çesidi var? 
+
+Isterseniz bu soruyu bir örnek üzerinden açiklamaya çalisalim. Diyelim ki ekrana söyle bir çikti
+ vermek istiyoruz: 
+
+  Python programlama dilinin adi "piton" yilanindan gelmez
+
+Eger bu cümleyi çift tirnaklar içinde gösterirsek programimiz hata verecektir: 
+
+  >>> print ( "Python programlama dilinin adi" piton "yilanindan gelmez" )
+
+ File "<stdin>", line 1
+ print ("Python programlama dilinin adi" piton "yilanindan gelmez")
+ ^
+ SyntaxError: invalid syntax
+
+Bunun sebebi, cümle içinde geçen 'piton' kelimesinin de çift tirnaklar içinde gösterilmis olmasidir. 
+Cümlenin, yani karakter dizisinin kendisi de çift tirnak içinde gösterildigi için Python, 
+character dizisini baslatan ve bitiren tirnaklarin hangisi oldugunu ayirt edemiyor. 
+Yukaridaki cümleyi en kolay su sekilde ekrana yazdirabiliriz: 
+
+Dogrusu:
+
+>>> print ( "Python programlama dilinin adi 'piton' yilanindan gelmez" )
+
+
+# Görünüse göre üç tirnak isaretiyle her Türlü karakter dizisini hatasiz bir sekilde ekrana çikti 
+olarak verebiliyoruz. O zaman ben en iyisi bütün character dizileri için üç tirnak isaretini 
+kullanayim! 
+
+Elbette, eger isterseniz pek çok character dizisi için üç tirnak isaretini kullanabilirsiniz.
+ Ancak Python'da karakter dizileri tanimlanirken genellikle tek tirnak veya çift tirnak isaretleri 
+kullanilir. Üç tirnak isaretlerinin asil kullanim yeri ise farklidir. Peki nedir bu üç tirnak 
+isaretlerinin asil kullanim yeri? 
+
+Üç tirnak isaretlerini her Türlü karakter dizisiyle birlikte kullanabiliyor olsak da, bu tirnak 
+tipi çogunlukla sadece birden fazla satira yayilmis karakter dizilerini tanimlamada kullanilir. 
+
+Örnegin söyle bir ekran çiktisi vermek istediginizi düsünün: 
+
+
+ [H] ========= ======== HARMAN [-] [o] [x]
+ |  |
+ |  Programa Hosgeldiniz!  |
+ |  Surum 0.8 |
+ |  Devam etmek için herhangi |
+ |  bir dügmeye basin.  |
+ |  |
+ | ================================= |
+
+
+
+
+Böyle bir çikti verebilmek için eger tek veya çift tirnak kullanmaya kalkisirsaniz epey eziyet 
+çekersiniz. Bu door bir çikti vermenin en kolay yolu üç tirnaklari kullanmaktir: 
+
+
+
+  >>> print ( "" "
+ ... [H] ========= HARMAN ======== [-] [o] [x]
+ ... |  |
+ ... |  Programa Hosgeldiniz!  |
+ ... |  Surum 0.8 |
+ ... |  Devam etmek için herhangi |
+ ... |  bir dügmeye basin.  |
+ ... |  |
+ ... | ==============================
+ ... "" " )
+
+
+# Burada bazi seyler dikkatinizi çekmis olmali. Gördügünüz gibi, üç tirnakli yapi öteki tirnak tiplerine görre biraz farkli davraniyor. Simdi su örnege bakin: 
+  >>> print ( "" "Game Over!
+ ... 
+Buraya çok dikkatli bakin. Karakter dizisine üç tirnakla basladiktan sonra, kapanis tirnagini 
+koymadan Enter tusuna bastigimizda >>> isareti ... isaretine dönüstü. Python bu sekilde bize, 
+'yazmaya devam et!' demis oluyor. Biz de buna uyarak yazmaya devam edelim: 
+
+  >>> print ( "" "Game Over!
+ ... Insert Coin! "" " )
+
+ Game Over!
+ Insert Coin!
+
+Kapanis tirnagi koyulmadan Enter tusuna basildiginda >>> isaretinin ... isaretine dönüsmesi üç 
+tirnaga özgü bir durumdur. Eger ayni seyi tek veya çift tirnaklarla yapmaya çalisirsaniz programiniz 
+hata verir: 
+
+  >>> print ( "Game Over!
+
+ File "<stdin>", line 1
+ print ("Game Over!
+ ^
+ SyntaxError: EOL while scanning string literal
+
+... veya: 
+
+  >>> print ( 'Game Over!
+
+ File "<stdin>", line 1
+ print ("Game Over!
+ ^
+ SyntaxError: EOL while scanning string literal
+
+# Üç tirnak isaretlerinin tirnak kapanmadan Enter tusuna basildiginda hata vermeme özelligi 
+sayesinde, bu tirnak tipi özellikle birden fazla satira yayilmis character dizilerinin gösterilmesi
+ için birebirdir. 
+
+Gelin isterseniz üç tirnak kullanimina iliskin bir örnek daha verelim: 
+
+  >>> print ( "" "Python programlama dili Guido Van Rossum
+ ... adli Hollandali bir programci tarafindan 90'li
+ ... yillarin basinda gelistirilmeye baslanmistir.  Çogu
+ ... insan, isminin "Python" olmasina bakarak, bu programlama
+ ... dilinin, adini piton yilanindan aldigini düsünür.
+ ... Ancak zannedildiginin aksine bu programlama dilinin
+ ... adi piton yilanindan gelmez. "" " )
+
+
+
+<<<<< Bir Fonksiyon Olarak print () >>>>>
+
+### >>> print ( "Aramak istediginiz kelimeyi yazin:" )
+
+Burada print() bir fonksiyon, "Aramak istediginiz kelimeyi yazin:" adli karakter dizisi ise bu 
+fonksiyonun parametresidir. Daha önce len() adli baska bir fonksiyon daha ögrenmistik hatirlarsaniz.
+
+ Onu da söyle kullaniyorduk: 
+
+  >>> len ( "elma" )
+
+Burada da len() bir fonksiyon, "elma" adli karakter dizisi ise bu fonksiyonun parametresidir. 
+Aslinda biçim olarak print() ve len() fonksiyonlarinin birbirinden hiçbir farki olmadigini 
+görüyorsunuz. 
+
+() icinde olan veriler parametredir.
+
+### Daha önce söyledigimiz ve bu örneklerden de anladigimiz gibi, bir fonksiyonun parantezleri içinde 
+belirtile ögelere parametre adi veriliyor. Mesela asagidaki örnekte print() fonksiyonunu tek bir 
+parametre ile kullaniyoruz: 
+
+  >>> print ( 'En az 8 haneli bir parola belirleyin.' )
+
+print() fonksiyonu, tipki pow() fonksiyonu gibi, birden fazla parametre alabilir: 
+  >>> print ( 'Firat' , 'Özgül' )
+
+### Bu örnekte bizim için çikarilacak çok dersler var. Bir defa burada print() fonksiyonunu iki farkli 
+parametre ile birlikte kullandik. Bunlardan ilki Firat adli bir karakter dizisi, 
+ikincisi ise Özgül adli baska bir karakter dizisi. Python'in bu iki karakter dizisini nasil 
+birlestirdigine dikkat edin. 
+
+print() fonksiyonu bu iki character dizisini çikti olarak, aralarina 
+da birer bosluk yerlestirdi. Ayrica, gecen derste de vurguladigimiz gibi, parametrelerin
+birbirinden virgül ile ayrildigini da gözden kaçirmiyoruz. 
+
+Gelin bununla ilgili bir iki örnek daha verelim elimizin alismasi için: 
+  >>> print ( "Python" , "Programlama" , "Dili" )
+
+ Python Programlama Dili
+
+ >>> print ( 'Firat' , 'Özgül' , 'Adana' , 1980 )
+
+ Firat Özgül Adana 1980
+
+
+### Python hangi tirnak tipini kullandigimizdan ziyade, tirnak kullaniminda tutarli olup olmadigimizla 
+ilgilenir. Yani Python için önemli olan, character dizisini hangi tirnakla baslatmissak, o tirnakla 
+bitirmemizdir. Yani su tip kullanimlar geçerli degildir: 
+
+  >>> print ( "karakter dizisi ')
+
+ >>> print ( 'karakter dizisi ")
+
+
+
+
+<<<<< print () Fonksiyonunun Parametreleri >>>>>
+
+
+Düzeni geregince print() , kendisine verilen parametreleri birlestirirken, parametreler arasina bir bosluk 
+yerlestiriyor. Bunu daha net görmek için söyle bir örnek daha verelim: 
+
+  >>> print ( "Python" , "PHP" , "C ++" , "C" , "Erlang" )
+
+ Python PHP C ++ C Erlang
+
+Iste bu noktada bazi özel araçlardan yararlanarak print() fonksiyonunun öntanimli davranis kaliplari üzerinde 
+degisiklikler yapabiliriz. 
+
+Peki nedir print() fonksiyonunu özellestirmemizi saglayacak bu araçlar? 
+
+Fonksiyonlarin bir de daha özel görünümlü parametreleri vardir. Mesela print() fonksiyonunun sep adli özel bir 
+parametresi bulunur. Bu parametre print() fonksiyonunda görünmese bile her zaman oradadir. Yani diyelim ki soyle 
+bir kod yazdik: 
+
+  >>> print ( "http: //" , "www." , "google." , "com" )
+
+Burada herhangi bir sep parametresi görmüyoruz. Ancak Python yukaridaki kodu aslinda söyle algilar: 
+
+  >>> print ( "http: //" , "www." , "google." , "com" , sep = "" )
+
+
+### Yani siz bu özel parametrenin degerini baska bir seyle degistirmezseniz, Python bu parametrenin degerini bir adet bosluk karakteri olarak alacak ve 
+ekrana basilacak ögeleri birbirinden birer boslukla ayiracaktir. Ancak eger biz istersek bu sep parametresinin 
+degerini degistirebiliriz. Böylece Python, karakter dizilerini birlestirirken araya bosluk degil, bizim 
+istedigimiz baska bir karakteri yerlestirebilir. Gelin simdi bu parametrenin degerini nasil degistirecegimizi 
+görelim: 
+
+  >>> print ( "http: //" , "www." , "istihza." , "com" , sep = "" )
+
+ http://www.istihza.com
+Gördügünüz gibi, karakter dizilerini basariyla birlestirip, geçerli bir internet adresi elde ettik. 
+
+
+### Gelin bir örnek daha yapalim: 
+  >>> print ( "T" , "C" , sep = "." )
+
+ TC
+Burada Python'a söyle bir emir vermis olduk: 
+
+"T" ve "C" character dizilerini birbiriyle birlestir! Bunu yaparken de bu character dizilerinin arasina nokta 
+isareti yerlestir! 
+
+sep parametresinin öteki parametrelerden farki her zaman ismiyle birlikte kullanilmasidir. Zaten teknik olarak 
+da bu door parametrelere 'isimli parametreler' adi verilir. Örnegin: 
+
+  >>> print ( "Adana" , "Mersin" , sep = "-" )
+
+ Adana-Mersin
+
+
+Eger burada sep parametresinin ismini belirtmeden, dogrudan parametrenin degerini yazarsak, bu degerin öteki 
+parametrelerden hiçbir farki kalmayacaktir: 
+
+  >>> print ( "Adana" , "Mersin" , "-" )
+
+ Adana Mersin -
+
+
+### 'Bir mumdur iki mumdur ...' diye baslayan türküyü biliyorsunuzdur. Simdi bu türküyü Python'la nasil 
+yazabilecegimizi görelim! 
+
+  >>> print ( "bir" , "iki" , "üç" , "dört" , "on dört" , sep = "mumdur" )
+
+ birmumdurikimumdurüçmumdurdörtmumduron dört
+
+Burada bir terslik oldugu açik! Karakter dizileri birbirlerine sikisik düzende birlestirildi. Bunlarin arasinda 
+birer bosluk olsa tabii daha iyi olurdu. Ancak biliyorsunuz sep parametresinin öntanimli degerini silip, yerine 
+"mumdur" degerini yerlestirdigimiz için, Python'in otomatik olarak yerlestirdigi bosluk karakteri kayboldu. Ama 
+eger istersek o bosluk karakterlerini kendimiz de ayarlayabiliriz: 
+
+  >>> print ( "bir" , "iki" , "üç" , "dört" , "on dört" , sep = "mumdur" )
+
+ bir mumdur iki mumdur üç mumdur dört mumdur on dört
+
+Gördügünüz gibi, sep parametresine verdigimiz "mumdur" degerinin saginda ve solunda birer bosluk birakarak 
+sorunumuzu çözebildik. Bu sorunu çözmenin baska bir yolu daha var. Hatirlarsaniz etkilesimli kabukta ilk 
+örneklerimizi farmstead character dizilerini birlestirmek için + isaretinden de yararlanabilecegimizi söylemistik.
+ Dolayisiyla sep parametresini söyle de yazabiliriz: 
+
+  >>> print ( "bir" , "iki" , "üç" , "dört" , "on dört" , sep = "" + "mumdur" + "" )
+
+
+### Ama gördügünüz gibi bir problemimiz daga var. Türkünün sözleri su sekilde olmaliydi: 
+
+bir mumdur iki mumdur üç mumdur dört mumdur on dört mumdur 
+
+Ama sondaki 'mumdur' kelimesi yukaridaki çiktida yok. Normal olan da bu aslinda. sep parametresi, 
+character dizilerin arasina bir deger yerlestirir. Character dizilerin son tarafiyla ilgilenmez. 
+
+Bu is için print() fonksiyonu baska bir parametreye sahiptir. 
+
+### Bu arada, yukaridaki örneklerde hep karakter dizilerini kullanmis olmamiz sizi yaniltmasin. sep parametresi 
+yalnizca character dizilerin degil sayilarin arasina da istediginiz bir degerin yerlestirilmesini saglayabilir.
+
+mesela: 
+
+  >>> print ( 1 , 2 , 3 , 4 , 5 , sep = "-" )
+
+ 1-2-3-4-5
+
+### Ancak sep parametresine deger olarak yalnizca karakter dizilerini ve None adli özel bir sözcügü verebiliriz. 
+
+(None sözcügünden ileride söz edecegiz): 
+
+  >>> print ( 1 , 2 , 3 , 4 , 5 , sep = 0 )
+
+ Traceback (most recent call last):
+   File "<stdin>" , line 1 , in <module>
+ TypeError : sep must be None or a string, not int
+
+Gördügünüz gibi, sep parametresine bir sayi olan 0 degerini veremiyoruz. 
+
+Peki bu parametreye None degeri verirsek ne olur? Bu parametreye None degeri verildiginde, print() fonksiyonu 
+bu parametre için öntanimli degeri (yani bir adet bosluk) kullanir: 
+
+>>> print ( 'a' , 'b' , sep = None )
+
+ from
+
+Eger amaciniz parametreleri birbirine bitistirmekse, yani sep parametresinin öntanimli degeri olan bosluk 
+karakterini ortadan kaldirmaksa, sep parametresine bos bir karakter dizisi vermeniz gerektigini biliyorsunuz: 
+
+  >>> print ( 'a' , 'b' , sep = '' )
+
+ from
+
+print() fonksiyonunun sep parametresini bütün ayrintilariyla inceledigimize gör, bu fonksiyonun bir baska özel 
+parametresinden söz edebiliriz. 
+
+
+
+
+<<<<< END >>>>>
+
+
+Bildiginiz gibi, sep parametresi print() fonksiyonuna verilen parametreler birlestirilirken araya hangi karakterin 
+girecegini belirliyordu. end parametresi ise bu parametrelerin sonuna neyin gelecegini belirler. 
+
+print() fonksiyonu öntanimli olarak, parametreler sonuna 'satir basi karakteri' ekler. Peki bu satir basi 
+karakteri (veya 'yeni satir karakteri') which sey de ne oluyor? 
+
+Dilerseniz bunu bir örnek üzerinde görelim. 
+
+Söyle bir kodumuz olsun: 
+
+  >>> print ( "Pardus ve Ubuntu birer GNU / Linux dagitimidir." )
+
+Bu kodu yazip Enter tusuna bastigimiz anda print() fonksiyonu iki farkli islem gerçeklestirir: 
+
+Öncelikle karakter dizisini ekrana yazdirir. 
+Ardindan bir satisra geçip bize >>> isaretini gösterir. 
+
+Iste bu ikinci islem, character dizisinin sonunda bir adet satir basi karakteri olmasindan, daha dogrusu print() 
+fonksiyonunun, satir basi karakterini character dizisinin sonuna eklemesinden kaynaklanir. Bu açiklama biraz kafa
+ karistirici gelmis olabilir. O halde biraz daha açiklayalim. Su örnege bakin: 
+
+  >>> print ( "Pardus \ n Ubuntu" )
+
+ Pardus
+ Ubuntu
+Burada "Pardus" ve "Ubuntu" character dizilerinin tam ortasinda çok özel bir karakter dizisi daha görüyorsunuz. 
+Bu karakter dizisi sudur: \ n . Iste bu özel karakter dizisine satir basi karakteri ( newline ) adi verilir. 
+Bu karakterin görevi, character dizisini, bulundugu noktadan bölüp, character dizisinin geri kalanini bir alt 
+satira geçirmektir. Zaten çiktida da bu islevi yerine getirdigini görüyorsunuz. Character dizisi "Pardus" 
+kismindan sonra ikiye bölünüyor ve bu character dizisinin geri kalan kismi olan "Ubuntu" character dizisi bir 
+old satira yazdiriliyor. Bunu daha iyi anlamak için bir örnek daha verelim: 
+
+  >>> print ( "birinci satir \ ikinci satir \ ü üçüncü satir" )
+
+ birinci satir
+ ikinci satir
+ üçüncü satir
+
+Peki size bir soru sorayim: Acaba yukaridaki kodlari daha verimli bir sekilde nasil yazabiliriz? 
+
+Evet, dogru tahmin ettiniz ... Tabii ki sep parametresini kullanarak: 
+
+  >>> print ( "birinci satir" , "ikinci satir" , "üçüncü satir" , sep = " \ n " )
+
+ birinci satir
+ ikinci satir
+ üçüncü satir
+
+# Yani diyelim ki soyle bir kod yazdik: 
+
+  >>> print ( "Bugün günlerden Sali" )
+Burada herhangi bir end parametresi görmüyoruz. Ancak Python yukaridaki kodu aslinda söyle algilar: 
+  >>> print ( "Bugün günlerden Sali" , end = " \ n " )
+Biraz önce de dedigimiz gibi, bu kodu yazip Enter tusuna bastigimiz anda print() fonksiyonu iki farkli islem 
+gerçeklestirir: 
+
+Öncelikle karakter dizisini ekrana yazdirir. 
+
+Ardindan bir satisra geçip bize >>> isaretini gösterir. 
+
+
+# Bunun ne demek oldugunu anlamak için end parametresinin degerini degistirmemiz yeterli olacaktir: 
+
+  >>> print ( "Bugün günlerden Sali" , end = "." )
+
+ Bugün günlerden Sali. >>>
+
+Gördügünüz gibi, end parametresinin öntanimli degeri olan karakterini silip yerine . (nokta) isareti koydugumuz 
+için, komutu yazip Enter tusuna bastigimizda print() fonksiyonu satir basina geçmedi. Yeni satira geçebilmek için 
+Enter tusuna kendimiz basmaliyiz. Elbette, eger yukaridaki kodlari söyle yazarsaniz, print() fonksiyonu hem 
+karakter dizisinin sonuna nokta ekleyecek, hem de satir basina geçecektir: 
+
+  >>> print ( "Bugün günlerden Sali" , end = ". \ n " )
+
+ Bugün günlerden Sali.
+
+Simdi bu ögrendiklerimizi türkümüze uygulayalim: 
+
+  >>> print ( "bir" , "iki" , "üç" , "dört" , "on dört" ,
+ ... sep = "mumdur" , end = "mumdur \ n " )
+
+
+# Burda kodlarimizin saga dogru çirkin bir sekilde uzamasini engellemek için "on dört" character dizisini 
+yazip virgülü koyduktan sonra Enter tusuna basarak bir alt satira geçtik. Bir alt satira geçtigimizde >>> 
+isaretinin ... isaretine dönüstügüne dikkat edin. Python'da dogru kod yazmak kadar, yazdigimiz kodlarin düzgün 
+görünmesi de önemlidir. 
+
+O yüzden yazdigimiz her bir kod satirinin mümkün oldugunca 79 karakteri geçmemesini 
+saglamaliyiz. Eger yazdiginiz bir satir 79 karakteri asiyorsa, asan kismi yukarida gösterdigimiz sekilde alt 
+satira alabilirsiniz.
+
+
+
+
+# Yine tipki sep parametresi gibi, end parametresinin degeri de sadece bir karakter dizisi veya None olabilir: 
+
+  >>> print ( 1 , 2 , 3 , 4 , 5 , end = 0 )
+
+ Traceback (most recent call last):
+   File "<stdin>" , line 1 , in <module>
+ TypeError : end must be None or a string, not int
+
+Gördügünüz gibi, end parametresine bir sayi olan 0 degerini veremiyoruz. 
+
+Eger bu parametreye None degeri verirsek, tipki sep parametresinde oldugu gibi, print() fonksiyonu bu parametre 
+için öntanimli degeri (yani satir basi karakteri) kullanir: 
+
+  >>> print ( 'a' , 'b' , end = None )
+
+ from
+
+Eger amaciniz yeni satira geçilmesini engellemekse, yani end parametresinin öntanimli degeri olan \ n kaçis 
+dizisini ortadan kaldirmaksa, end parametresine bos bir karakter dizisi vermelisiniz: 
+
+  >>> print ( 'a' , 'b' , end = '' )
+
+ a b >>>
+
+
+<<<<< FILE >>>>>
+
+### Görevi, print()fonksiyonuna verilen karakter dizisi ve / veya sayilarin, yani parametrelerin nereye 
+yazilacagini belirtmektir.
+
+### Bu parametrenin öntanimli degeri sys.stdout 'tur. Peki bu ne anlama geliyor? sys.stdout , 'standart çikti konumu'
+anlamina gelir. Peki 'standart çikti konumu' ne demek?
+
+Standard çikti konumu; bir programin, ürettigi çiktilari verdigi yerdir. Aslinda bu kavramin ne demek oldugu adindan 
+da anlasiliyor:
+
+standart çikti konumu = çiktilarin standart olarak verildigi konum. 
+
+Mesela Python öntanimli olarak, ürettigi çiktilari ekrana verir. Eger o anda etkilesimli kabukta çalisiyorsaniz, 
+Python ürettigi çiktilari etkilesimli kabuk üzerinde 
+
+ Eger yazdiginiz bir programi komut satirinda çalistiriyorsaniz, üretilen çiktilar komut satirinda görünür. 
+Dolayisiyla Python'in standart çikti konumu etkilesimli kabuk veya komut satiridir.
+
+ Yani print()fonksiyonu yardimiyla bastiginiz çiktilar etkilesimli kabukta ya da komut satirinda görünecektir.
+
+
+Simdi bu konuyu daha iyi anlayabilmek için birkaç örnek yapalim. 
+Normal sartlar altinda print()fonksiyonunun çiktisini etkilesimli kabukta görürüz:
+
+ >>>  print  (  "Ben Python, Monty Python!"  )
+
+Ben Python, Monty Python!
+
+Ama eger istersek print()fonksiyonunun, çiktilarini ekrana degil, bir dosyaya yazdirmasini da saglayabiliriz. 
+Mesela biz simdi print()fonksiyonunun deneme.txt adli bir dosyaya çikti vermesini saglayalim.
+
+Bunun için sirasiyla su kodlari yazalim: 
+
+ >>>  dosya  =  open  (  "deneme.txt"  ,  "w"  ) 
+>>>  print  (  "Ben Python, Monty Python!"  ,  file  =  dosya  ) 
+>>>  dosya  .  close ()
+
+Herhangi bir çikti almadiniz, degil mi? Evet. Çünkü yazdigimiz bu kodlar sayesinde print()fonksiyonu, 
+çiktilarini deneme.txt adli bir dosyaya yazdirdi.
+
+Gelin isterseniz yukaridaki kodlari satir satir inceleyelim: 
+
+1. Öncelikle deneme.txt adli bir dosya olusturduk ve bu dosyayi dosya adli bir degiskene atadik. 
+
+Bu arada open fonksiyonunun since biçim olarak type(), len(), pow()ve print()fonksiyonlarina ne kadar benzedigine 
+dikkat edin. Gördügünüz gibi open()fonksiyonu since tipki type(), len(), pow()ve print()fonksiyonlari gibi birtakim 
+parametreler aliyor. 
+
+Bu fonksiyonun ilk parametresi "deneme.txt" adli bir karakter dizisi yani dosyanin adi. 
+
+Ikinci parametre ise"W" adli baska bir karakter dizisi. Bu da deneme.txt dosyasinin yazma kipinde (modunda) 
+açilacagini gösteriyor. 
+
+2. Olusturdugumuz bu deneme.txt adli dosya, o anda bulundugunuz dizin içinde olusacaktir. 
+
+Pharmacist hangisi oldugunu ögrenmek için su komutlari verebilirsiniz:
+
+ >>>  import  os 
+
+>>>  os  .  getcwd  ()
+
+Bu komutun çiktisinda hangi dizinin adi görünüyorsa, deneme.txt dosyasi da o dizinin içindedir. Mesela bendeki 
+çikti / home / yazbel / Desktop . Demek ki olusturdugum deneme.txt adli dosya masaüstündeymis. Ben bu komutlari 
+Ubuntu üzerinde verdim. Eger Windows üversinde versydim suna benzer bir çikti alacaktim: C: \ Users \ yazbel \ 
+Desktop 
+
+
+3. Ardindan da normal bir sekilde print()fonksiyonumuzu çalistirdik. Ama gördügünüz gibi print()fonksiyonu bize 
+herhangi bir çikti vermedi. Çünkü, daha önce de söyledigimiz gibi, print()fonksiyonunu biz ekrana degil, dosyaya 
+çikti verecek sekilde ayarladik. Bu islemi, file adli parametreye, biraz önce tanimladigimiz dosya degiskenini 
+yazarak yaptik.
+
+4. Son komut yardimiyla da, yaptigimiz degisikliklerin dosyada görünebilmesi için ilk basta açtigimiz dosyayi 
+kapatiyoruz. 
+
+Simdi deneme.txt adli dosyayi açin. Biraz önce print()fonksiyonuyla yazdirdigimiz "Ben Python, Monty Python!" 
+Character dizisinin dosyaya islenmis oldugunu göreceksiniz.
+
+Böylece print()fonksiyonunun standart çikti konumunu degistirmis olduk. Yani print()fonksiyonunun file adli 
+parametresine farkli bir deger vererek, print()fonksiyonunun etkilesimli kabuga degil dosyaya yazmasini sagladik.
+
+Tipki sep ve end parametreleri gibi, file parametresi de, siz görmeseniz bile her zaman print()fonksiyonunun içinde 
+vardir. Yani diyelim ki soyle bir komut verdik:
+
+ >>>  print  (  "Tahir olmak da ayip degil"  ,  "Feed olmak da"  )
+
+Python bu komutu söyle algilar: 
+
+ >>>  print  (  "Tahir olmak da ayip degil"  ,  "Feed olmak da"  , 
+...  sep  =  ""  ,  end  =  "  \ n  "  ,  file  =  sys  .  stdout  )
+
+Yani kendisine parametre olarak verilen degerleri ekrana yazdirirken sirasiyla su islemleri gerçeklestirir: 
+
+* Parametrelerin arasina birer bosluk koyar ( ),sep=" "
+* Ekrana yazdirma islemi bittikten sonra parametreler sonuna satir basi karakteri ekler ( end="\n")
+* Bu çiktiyi standart çikti konumuna gönderir ( file=sys.stdout).
+
+Iste biz burada file parametresinin degeri olan standart çikti konumuna baska bir deger vererek bu konumu 
+degistiriyoruz.
+
+Gelin isterseniz bununla ilgili bir örnek daha yapalim. Mesela kisisel bilgilerimizi bir dosyaya kaydedelim. 
+
+Öncelikle bilgileri kaydedecegimiz dosyayi olusturalim:
+
+ >>>  f  =  open  (  "kisisel_bilgiler.txt"  ,  "w"  )
+Bu kodlarla, kisisel_bilgiler.txt adini tasiyan bir dosyayi yazma kipinde ( w ) açmis ve bu dosyayi f adli bir 
+degiskene atamis olduk. Simdi bilgileri yazmaya baslayabiliriz:
+
+ >>>  print  (  "Firat Özgül"  ,  file  =  f  ) 
+>>>  print  (  "Adana"  ,  file  =  f  ) 
+>>>  print  (  "Ubuntu"  ,  file  =  f  )
+
+Isimiz bittiginde dosyayi kapatmayi unutmuyoruz. Böylece bütün bilgiler dosyaya yazilmis oluyor:
+
+ >>>  f  .  close ()
+
+Olusturdugumuz kisisel_bilgiler.txt adli dosyayi açtigimizda, print()fonksiyonuna verdigimiz parametrelerin dosyaya 
+yazdirildigini görüyoruz.
+
+
+<<<<< FLUSH >>>>>
+
+Bildiginiz gibi, print()gibi bir komut verdigimizde Python, yazdirmak istedigimiz bilgiyi standart çikti 
+konumuna gönderir. Ancak Python'da bazi islemler standart çikti konumuna gönderilmeden önce bir süre tamponda 
+bekletilir ve daha sonra bekleyen bu islemler topluca standart çikti konumuna gönderilir
+
+Aslinda siz bu olguya hiç yabanci degilsiniz. file parametresini anlatirken verdigimiz su örnegi tekrar ele alalim:
+
+ >>>  f  =  open  (  "kisisel_bilgiler.txt"  ,  "w"  )
+
+Bu komutla kisisel_bilgiler.txt adli bir dosyayi yazma kipinde açtik. Simdi bu dosyaya bazi bilgiler ekleyelim:
+
+ >>>  print  (  "Firat Özgül"  ,  file  =  f  )
+
+Bu komutla kisisel_bilgiler.txt adli dosyaya 'Firat Özgül' diye bir satir eklemis olduk.
+
+Simdi bilgisayarinizda olusan bu kisisel_bilgiler.txt dosyasini açin. Gördügünüz gibi dosyada hiçbir bilgi yok. 
+Dosya su anda bos görünüyor. Halbuki biz biraz önce bu dosyaya 'Firat Özgül' diye bir satir eklemistik, degil mi?
+
+
+Python bizim bu dosyaya eklemek istedigimiz satiri tampona kaydetti. Dosyaya yazma islemleri sona erdiginde ise 
+Python, tamponda bekleyen bütün bilgileri standart çikti konumuna (yani bizim durumumuzda f adli degiskenin tuttugu 
+kisisel_bilgiler.txt adli dosyaya) bosaltacak. 
+
+Dosyaya baska bilgiler de yazalim: 
+ >>> print ( "Adana" , file = f )
+>>> print ( "Ubuntu" , file = f )
+
+Dosyaya yazacagimiz seyler bu kadar. Artik yazma isleminin sona erdigini Python'a bildirmek için su komutu veriyoruz:
+ 
+ >>> f .  close ()
+
+Böylece dosyamizi kapatmis olduk. Simdi kisisel_bilgiler.txt adli dosyaya çift tiklayarak dosyayi tekrar açin. 
+
+Orada 'Firat Özgül', 'Adana' and 'Ubuntu' satirlarini göreceksiniz.
+
+Gördügünüz gibi, gerçekten de Python dosyaya yazdirmak istedigimiz bütün verileri önce tamponda bekletti, 
+daha sonra dosya kapatilinca tamponda bekleyen bütün verileri dosyaya bosaltti. Iste flush parametresi ile, 
+bahsettigimiz bu bosaltma islemini kontrol edebilirsiniz. Simdi dikkatlice inceleyin:
+
+ >>>  f  =  open  (  "kisisel_bilgiler.txt"  ,  "w"  )
+
+Dosyamizi olusturduk. Simdi bu dosyaya bazi bilgiler ekleyelim:
+ >>>  print  (  "Merhaba Dünya!"  ,  file  =  f  ,  flush  =  True  )
+
+Gördügünüz gibi, burada flush adli yeni bir parametre kullandik. Bu parametreye verdigimiz deger True . 
+Simdi dosyaya çift tiklayarak dosyayi açin. Gördügünüz gibi, henüz dosyayi kapatmadigimiz halde bilgiler 
+dosyaya yazildi. Bu durum, tahmin edebileceginiz gibi, flush parametresine True degeri vermemiz sayesindedir.
+ Bu parametre iki deger alabilir: True ve False . Bu parametrenin öntanimli degeri False 'tur.Yani eger biz bu 
+parametreye herhangi bir deger belirtmezsek Python bu parametrenin degerini False olarak kabul edecek ve bilgiler 
+dosyaya yazilmasi için dosyanin kapatilmasini bekleyecektir. Ancak bu parametreye True degerini verdigimizde ise 
+veriler tamponda bekletilmeksizin standart çikti konumuna gönderilecektir.
+
+Yazdiginiz bir programda, yapmak istediginiz isin niteligine göre, bir dosyaya yazmak istediginiz bilgilerin door 
+tamponda bekletilmesini veya hiç bekletilmeden dogrudan dosyaya yazilmasini isteyebilirsiniz. Ihtiyaciniza bagli
+ olarak da flush parametresinin degerini True veya False olarak belirleyebilirsiniz.
+
+
+<<<<< Birkaç Pratik Bilgi >>>>>
+
+	<<<<< Yildizli Parametreler >>>>> "*"
+
+Simdi size söyle bir soru sormama izin verin: Acaba asagidaki gibi bir çiktiyi nasil elde ederiz? 
+
+ L  .  i  .  n  .  u  .  x
+
+Akliniza hemen söyle bir cevap gelmis olabilir: 
+ >>>  print  (  "L"  ,  "i"  ,  "n"  ,  "u"  ,  "x"  ,  sep  =  "."  )
+
+Yukaridaki, gerçekten de dogru bir çözümdür. Ancak bu soruyu çözmenin çok daha basit bir yolu var. 
+Simdi dikkatle bakin:
+
+ >>>  print  (  *  "Linux"  ,  sep  =  "."  )
+
+Konuyu açiklamaya geçmeden önce bir örnek daha verelim: 
+ >>>  print  (  *  "Galatasaray"  )
+
+Burada neler döndügünü az çok tahmin ettiginizi zannediyorum. Son örnekte de gördügünüz gibi, "Galatasaray" 
+character dizisinin basina ekledigimiz yildiz isareti; "Galatasaray" karakter dizisinin her bir ögesini 
+parçalarina ayirarak, bunlari tek tek print()fonksiyonuna yolluyor. Yani sanki print()fonksiyonunu söyle 
+yazmisiz gibi oluyor:
+
+ >>>  print  (  "G"  ,  "a"  ,  "l"  ,  "a"  ,  "t"  ,  "a"  ,  "s"  ,  "a"  ,  "r"  ,  "a"  ,  "y"  )
+
+
+### Dedigimiz gibi, bir fonksiyona parametre olarak verdigimiz bir karakter dizisinin basina ekledigimiz yildiz 
+isareti, bu karakter dizisini tek tek ögelerine ayirip, bu ögeleri yine tek tek ve sanki ago bir Öge ayri bir 
+parametreymis gibi o fonksiyona gönderdigi için dogal olarak yildiz isaretini ancak, birden fazla parametre 
+alabilen fonksiyonlara uygulayabiliriz. 
+
+Örnegin len()fonksiyonu sadece tek bir parametre alabilir:
+
+ >>>  len  (  "Galatasaray"  )
+
+ 11
+
+Bu fonksiyonu birden fazla parametre ile kullanamayiz: 
+
+>>>  len  (  "Galatasaray"  ,  "Fenerbahçe"  ,  "Besiktas"  )
+
+Traceback (most recent call last):
+   File "<stdin>" , line 1 , in <module>
+TypeError : len () takes exactly one argument (3 given)
+
+Hata mesajinda ??da söylendigi gibi, len()fonksiyonu yalnizca tek bir parametre alabilik, biz 3 parametre vermeye 
+çalismisiz ...
+
+Dolayisiyla yildizli parametreleri len()fonksiyonuna uygulayamayiz:
+
+
+>>>  len  (  *  "Galatasaray"  )
+
+Traceback (most recent call last):
+   File "<stdin>" , line 1 , in <module>
+TypeError : len () takes exactly one argument (11 given)
+
+### Bir parametrenin basina yildiz ekledigimizde, o parametreyi olusturan bütün ögeler tek tek fonksiyona gönderildigi 
+için, sanki len()fonksiyonuna 1 degil de, 11 ayri parametre vermisiz gibi bir sonuç ortaya çikiyor.
+
+Yildizli parametreleri bir fonksiyona uygulayabilmemiz için o fonksiyonun birden fazla parametre alabilmesinin 
+yanisira, yapisinin da yildizli parametre almaya uygun olmasi gerekir. Mesela open(), type()ve biraz önce 
+bahsettigimiz len()fonksiyonlarinin yapisi yildizli parametre almaya uygun degildir. Dolayisiyla yildizli 
+parametreleri her fonksiyonla birlikte kullanamayiz, ama print()fonksiyonu yildizli parametreler için son derece 
+uygun bir fonksiyondur:
+
+ print  (  *  "abcçdefggh"  ,  sep  =  "/"  )
+
+a / b / c / c / d / e / f / g / g / h
+Bu örneklerden de gördügünüz gibi, print()fonksiyonuna verdigimiz bir parametrenin basina yildiz ekledigimizde, 
+o parametre tek tek parçalarina ayrilip print()fonksiyonuna gönderildigi için, sonuç olarak sep parametresinin 
+karakter dizisi ögelerine tek tek uygulanmasini saglamis oluyoruz.
+
+Hatirlarsaniz sep parametresinin öntanimli degerinin bir adet bosluk karakteri oldugunu söylemistik. Yani aslinda
+Python yukaridaki ilk komutu söyle görüyor:
+
+ >>>  print  (  *  "Galatasaray"  ,  sep  =  ""  )
+
+
+### Yildizli parametrelerle ilgili tek kisitlama, bunlarin sayilarla birlikte kullanilamayacak olmasidir: 
+
+ >>>  print  (  *  2345  )
+
+Traceback (most recent call last):
+   File "<stdin>" , line 1 , in <module>
+TypeError : print () argument after * must be a sequence, not int
+
+### Çünkü yildizli parametreler ancak ve ancak dizi özelligi tasiyan veri tipleriyle birlikte kullanilabilir. 
+Mesela karakter dizileri bu doors bir veri tipidir. Ilerde dizi özelligi tasiyan ve bu sayede yildizli 
+parametrelerle birlikte kullanilabilecek baska veri tiplerini de ögrenecegiz.
+
+
+<<<<< sys.stdout'u Kalici Olarak Degistirmek >>>>>
+
+
+Önceki basliklar altinda verdigimiz örneklerden de gördügünüz gibi, print()fonksiyonunun file parametresi yardimiyla
+Python'in standart çikti konumunu geçici olarak degistirebiliyoruz. Ama bazi durumlarda, yazdiginiz programlarda, 
+o programin isleyisi boyunca standart disi bir çikti konumu belirlemek isteyebilirsiniz. Yani standart çikti konumunu
+ geçici olarak degil, kalici olarak degistirmeniz gerekebilir. Mesela yazdiginiz programda bütün çiktilari bir 
+dosyaya yazdirmayi tercih edebilirsiniz. Elbette bu islemi her defasinda file parametresini, çiktilari yazdirmak 
+istediginiz dosyanin adi olarak belirleyerek yapabilirsiniz. Tipki su örnekte oldugu gibi:
+
+ >>>  f  =  open  (  "dosya.txt"  ,  "w"  ) 
+>>>  print  (  "Firat Özgül"  ,  file  =  f  ) 
+>>>  print  (  "Adana"  ,  file  =  f  ) 
+>>>  print  (  " Ubuntu "  ,  file  =  f  ) 
+>>>  f  .  close ()
+
+Gördügünüz gibi, her defasinda file parametresine f degerini vererek isimizi hallettik. Ama bunu yapmanin daha 
+pratik bir yöntemi var. Dilerseniz yazdiginiz programin tüm isleyisi boyunca çiktilari baska bir konuma 
+yönlendirebilirsiniz. Bunun için hem simdiye kadar ögrendigimiz, hem de henüz ögrenmedigimiz bazi bilgileri 
+kullanacagiz.
+
+Ilk önce söyle bir kod yazalim: 
+
+ >>>  import  sys
+
+Bu kod yardimiyla sys adli özel bir 'modülü' programimiza dahil etmis, yani içe aktarmis olduk. Peki 'modül' nedir, 
+'içe aktarmak' ne demek?
+
+Aslinda biz bu 'modül' ve 'içe aktarma' kavramlarina hiç de yabanci degiliz. Önceki derslerde, pek üzerinde durmamis
+da olsak, biz Python'daki birkaç modülle zaten tanismistik. Mesela os adli bir modül içindeki getcwd()adli bir 
+fonksiyonu kullanarak, o anda hangi dizinde bulundugumuzu ögrenebilmistik:
+
+ >>>  import  os 
+>>>  os  .  getcwd  ()
+
+
+### Ayni sekilde keyword adli baska bir modül içindeki kwlist adli degiskeni kullanarak, hangi kelimelerin Python'da 
+degisken adi olarak kullanilamayacagini da listeleyebilmistik:
+
+ >>>  import  keyword 
+>>>  keyword  .  kwlist
+
+Iste simdi de, os ve keyword modüllerine ek olarak sys adli bir modülden söz ediyoruz. Gelin isterseniz öteki 
+modülleri simdilik bir kenara birakip, bu sys those modules dikkatimizi verelim.
+
+Dedigimiz gibi, sys modülü içinde pek çok önemli degisken ve fonksiyon bulunur. Ancak bir modül içindeki degisken 
+ve fonksiyonlari kullanabilmek için o modülü öncelikle programimiza dahil etmemiz, yani içe aktarmamiz gerekiyor. 
+Bunu importkomutuyla yapiyoruz:
+
+ >>>  import  sys
+
+Artik sys modülü içindeki bütün fonksiyon ve degiskenlere ulasabilecegiz.
+
+### sys modülü içinde bulunan pek çok degisken ve fonksiyondan biri de stdout adli degiskendir. Bu degiskenin degerine 
+söyle ulasabilirsiniz:
+
+ >>>  sys  .  stdout
+
+Bu komut suna benzer bir çikti verir: 
+
+ <  _io  .  TextIOWrapper  name  =  '<stdout>'  mode  =  'w'  encoding  =  'cp1254'  >
+
+Bu çiktidaki name = '<stdout>' kismina dikkat edin. Bu ifadeye birazdan geri dönecegiz. Biz simdi baska bir seyden 
+söz edelim.
+
+Hatirlarsaniz etkilesimli kabugu nasil kapatabilecegimizi anlatirken, etkilesimli kabuktan çikmanin bir yolunun da 
+su komutlari vermek oldugunu söylemistik: 
+
+ >>>  import  sys  ;  sys  .  exit  ()
+
+Bu komutu tek satirda yazmistik, ama istersek söyle de yazabiliriz elbette: 
+
+ >>>  import  sys 
+>>>  sys  .  exit  ()
+
+Dedik ya, sys modülü içinde pek çok degisken ve fonksiyon bulunur. Nasil stdout sys modülü içindeki degiskenlerden 
+biri ise, exit()de sys modülü içinde bulunan fonksiyonlardan biridir.
+
+Biz 'modueller' konusunu ilerleyen derslerde ayrintili bir sekilde inceleyecegiz. Simdilik modülere iliskin olarak 
+yalnizca sunlari bilelim yeter:
+
+1. Python'da modueller import komutu ile içe aktarilir. Örnegin sys adli modülü içe aktarmak için komutunu 
+veriyoruz.import sys
+
+2. Modüller içinde pek çok faydali degisken ve fonksiyon bulunur. Iste bir modülü içe aktardigimizda, o modül 
+içindeki bu degisken ve fonksiyonlari kullanma imkani elde ederiz.
+
+3. sys modülü içindeki degiskenlere bir örnek stdout ; fonksiyonlara örnek ise exit()fonksiyonudur. Bir modül 
+içindeki bu degisken ve fonksiyonlara 'modül_adi.degisken_ya_da_fonksiyon' formülünü kullanarak erisebiliriz.
+
+ Örnegin: 
+
+ >>>  sys  .  stdout 
+>>>  sys  .  exit  ()
+
+4. Hatirlarsaniz bundan önce de, open()fonksiyonu ile dosya olusturmayi anlatirken, olusturulan dosyanin hangi dizinde 
+oldugunu bulabilmek amaciyla, o anda içinde bulundugumuz dizini tespit edebilmek için su kodlari kullanmistik:
+
+ >>>  import  os 
+>>>  os  .  getcwd  ()
+
+### Burada da os adli baska bir modül görüyoruz. Iste os da tipki sys gibi bir modüldür ve tipki sys modülünde oldugu 
+gibi, os modülünün de içinde pek çok yararli degisken ve fonksiyon bulunur. getcwd()adli fonksiyon da os modülü 
+içinde yer alan ve o anda hangi dizin altinda bulundugumuzu gösteren bir fonksiyondur. Elbette, yine tipki sys 
+modülünde oldugu gibi, os modülü içindeki bu yararli degisken ve fonksiyonlari kullanabilmek için de öncelikle bu 
+os modülünü içe aktarmamiz, yani programimiza dahil etmemiz gerekiyor. os modülünü import komutu araciligiyla uygun 
+bir sekilde içe aktardiktan sonra, modül içinde yer alan getcwd()adli fonksiyona yine 'modül_adi.fonksiyon' 
+formülünü kullanarak erisebiliyoruz.
+
+Eger sys.exit()komutunu verip etkilesimli kabuktan çiktiysaniz, etkilesimli kabuga tekrar girin ve sys modülünü 
+yeniden içe aktarin:
+
+ >>>  import  sys
+
+Bir modülü ayni etkilesimli kabuk oturumu içinde bir kez içe aktarmak yeterlidir. Bir modülü bir kez içe 
+aktardiktan sonra, o oturum süresince bu modül içindeki degisken ve fonksiyonlari kullanmaya devam edebilirsiniz. 
+Ama tabii ki etkilesimli kabugu kapatip tekrar açtiktan sonra, bir modülü kullanabilmek için o modülü tekrar içe 
+aktarmaniz gerekir.
+
+Simdi su kodu yazin: 
+
+ >>>  f  =  open  (  "dosya.txt"  ,  "w"  )
+
+Bu kodun anlamini biliyorsunuz. Burada dosya.txt adli bir dosyayi yazma kipinde açmis olduk. 
+Tahmin edebileceginiz gibi, çiktilarimizi ekran yerine bu dosyaya yönlendirecegiz.
+
+Simdi de söyle bir kod yazalim: 
+
+ >>>  sys  .  stdout  =  f
+
+
+### Bildiginiz gibi, sys.stdout degeri Python'in çiktilari hangi konuma verecegini belirliyor. 
+
+Iste biz burada sys.stdout 'un degerini biraz önce olusturdugumuz f adli dosya ile degistiriyoruz. 
+Böylece Python bütün çiktilari f degiskeni içinde belirttigimiz dosya.txt adli dosyaya gönderiyor.
+
+Bu andan sonra yazacaginiz her sey dosya.txt adli dosyaya gidecektir:
+
+ >>>  print  (  "deneme metni"  ,  flush  =  true  )
+
+
+### Gördügünüz gibi, burada file parametresini kullanmadigimiz halde çiktilarimiz ekrana degil, dosya.txt adli bir 
+dosyaya yazdirildi. Peki ama bu nasil oldu? Aslinda bunun cevabi çok basit: Biraz önce komutuyla sys.stdout 'un 
+degerini f degiskeninin tuttugu dosya ile degistirdik. 
+
+Bu islemi yapmadan önce 'un degeri suydu hatirlarsaniz:sys.stdout = fsys.stdout
+
+ <  _io  .  TextIOWrapper  name  =  '<stdout>'  mode  =  'w'  encoding  =  'cp1254'  >
+
+Ama komutundan sonra her sey degisti. Control noble:sys.stdout = f
+
+ >>>  print  (  sys  .  Stdout  ,  flush  =  True  )
+
+Elbette bu komuttan herhangi bir çikti almadiniz. Çiktinin ne oldugunu görmek için dosya.txt adli dosyayi açin. 
+Orada su satiri göreceksiniz:
+
+ <  _io  .  TextIOWrapper  name  =  'dosya.txt'  mode  =  'w'  encoding  =  'cp1254'  >
+
+Gördügünüz gibi, özgün stdout çiktisindaki name = '<stdout>' degeri name = 'dosya.txt' olmus. 
+
+Dolayisiyla artik bütün çiktilar dosya.txt adli dosyaya gidiyor ...
+
+Bu arada, yukaridaki çiktida görünen name , fashion ve encoding degerlerine su sekilde ulasabilirsiniz:
+
+ >>>  sys  .  stdout  .  name
+>>>  sys  .  stdout  .  mode
+>>>  sys  .  stdout  .  encoding
+
+
+### Burada 
+
+***sys.stdout.name komutu standart çikti konumunun o anki adini verecektir. 
+
+***sys.stdout.mode komutu ise standart çikti konumunun hangi kipe sahip oldugunu gösterir. 
+
+Standard çikti konumu genellikle yazma kipinde ( w ) bulunur.
+
+***sys.stdout.encoding kodu ise standart çikti konumunun sahip oldugu kodlama biçimini gösterir. 
+
+Kodlama biçimi, standart çikti konumuna yazdiracaginiz karakterlerin hangi kodlama biçimi ile kodlanacagini belirler.
+
+Kodlama biçimi Windows'ta genellikle 'cp1254', GNU / Linux'ta ise 'utf-8'dir. 
+
+Eger bu kodlama biçimi yanlis olursa, mesela dosyaya yazdiracaginiz karakterler içindeki Türkçe harfler düzgün 
+görüntülenemez. 
+
+Eger burada söylediklerimiz size su anda anlasilmaz geliyorsa, söylediklerimizi dikkate almadan yolunuza devam 
+edebilirsiniz. 
+
+Birkaç bölüm sonra bu söylediklerimiz size daha fazla sey ifade etmeye baslayacak nasil olsa.
+
+Peki standart çikti konumunu eski haline döndürmek isterseniz ne yapacaksiniz? 
+
+Bunun için etkilesimli kabuktan çikip tekrar girebilirsiniz. 
+
+Etkilesimli kabugu tekrar açtiginizda fro seyin eski haline döndügünü göreceksiniz. Ayni sekilde, eger bu kodlari 
+bir program dosyasina yazmis olsaydiniz, programiniz kapandiginda her sey eski haline dönecekti.
+
+Peki standart çikti konumunu, etkilesimli kabuktan çikmadan veya programi kapatmadan eski haline döndürmenin bir 
+yolu var mi? Elbette var. Dikkatlice bakin:
+
+>>>  import  sys 
+>>>  f  =  open  (  "dosya.txt"  ,  "w"  ) 
+>>>  sys  .  stdout  ,  f  =  f  ,  sys  .  stdout 
+>>>  print  (  "deneme"  ,  flush  =  true  ) 
+>>>  f  ,  sys  .  stdout  =  sys  .  stdout  ,  f 
+>>>  print  (  "deneme"  )
+
+Eger yukaridaki kodlari çalistiramiyorsaniz, ayni etkilesimli kabuk oturumunda önceden verdiginiz kodlar bu kodlarin 
+dogru çikti vermesini engelliyor olabilir. Bu sorunu asmak için, etkilesimli kabugu kapatip tekrar açin ve 
+yukaridaki komutlari tekrar verin.
+
+### Aslinda burada anlayamayacaginiz hiçbir sey yok. Burada yaptigimiz seyi geçen bölümlerde degiskenlerin degerini 
+nasil takas edecegimizi anlatirken de yapmistik. Hatirlayalim:
+
+ >>>  osman  =  "Arastirma Gelistirme Müdürü" 
+>>>  mehmet  =  "Proje Sorumlusu" 
+>>>  osman  ,  mehmet  =  mehmet  ,  osman
+
+Bu kodlarla Osman ve Mehmet'in unvanlarini birbiriyle takas etmistik. Iste yukarida yaptigimiz sey de bununla 
+aynidir. dedigimizde f degerini sys.stdout 'a, sys.stdout ' un degerini ise f 'ye vermis oluyoruz. dedigimizde ise, 
+bu islemin tam tersini yaparak her seyi eski haline getirmis oluyoruz.
+
+sys.stdout, f = f, sys.stdout, f, sys.stdout = sys.stdout, f
+
+Python'in bize sundugu bu kolayliktan faydalanarak degiskenlerin degerini birbiriyle kolayca takas edebiliyoruz. 
+Eger böyle bir kolaylik olmasaydi yukaridaki kodlari söyle yazabilirdik:
+
+ >>>  import  sys 
+>>>  f  =  open  (  "dosya.txt"  ,  "w"  ) 
+>>>  özgün_stdout  =  sys  .  stdout 
+>>>  sys  .  stdout  =  f 
+>>>  print  (  "deneme"  ,  flush  =  true  ) 
+>>>  sys  .  stdout  =  özgün_stdout 
+>>>  print  (  "deneme"  )
+
+### Gördügünüz gibi, sys.stdout 'un degerini kaybetmemek için, sys.stdout degerini f adli dosyaya göndermeden önce su 
+kod yardimiyla yedekliyoruz:
+
+ >>>  özgün_stdout  =  sys  .  stdout
+
+sys.stdout 'un özgün degerini özgün_stdout degiskenine atadigimiz için, bu degere sonradan tekrar ulasabilecegiz. 
+Zaten yukaridaki kodlardan da gördügünüz gibi, sys.stdout 'un özgün degerine dönmek istedigimizde su kodu yazarak 
+istegimizi gerçeklestirebiliyoruz:
+
+ >>>  sys  .  stdout  =  özgün_stdout
+
+Boylece stdout degeri eski haline dönmüs oluyor ve bundan sonra yazdirdigimiz her sey yeniden ekrana basilmaya 
+basliyor.
+
+... ve böylece uzun bir bölümü daha geride biraktik. Bu bölümde hem print()fonksiyonunu bütün ayrintilariyla 
+incelemis olduk, hem de Python programlama diline dair baska çok önemli kavramlardan söz ettik. Bu bakimdan bu 
+bölüm bize epey sey ögretti. Artik ögrendigimiz bu bilgileri de küfemize koyarak basimiz dik bir sekilde yola 
+devam edebiliriz.
+
+
+<<<<< KACIS DIZELERI (escape sequences)>>>>>  burda kaldik
+
+Kaçis dizileri,Python’da özel anlam tasiyan isaret veya karakterleri,sahip olduklari bu özel anlam disinda
+bir amaçla kullanmamizi saglayan birtakim araçlardir.
+
+
+Mesela yukaridada örneklerini verdigimiz gibi,tirnak isaretleri Python açisindan özel anlam tasiyan isaretlerdir. 
+Normalde Python bu isaretleri karakter dizilerini tanimlamak için kullanir. Ama egersiz mesela bir metin 
+içinde bu tirnak isaretlerini farkli bir amaçla kullanacaksaniz Python’i bu durumdan haberdar etmeniz gerekiyor.
+ 
+Iste kaçis dizileri, Python’i böyle bir durumdan haberdar etmemize yarayan araçlardir. 
+
+
+<<< TERS TAKSIM (\) >>>
+
+
+>>> print ('Yarin Adana\'ya gidiyorum.')
+
+Yarin Adana'ya gidiyorum. 
+
+### Normalde hata vermesi gerekirken "ya"dan onceki "\" isareti "'" tek tirnak isaretinin fonksiyonunu söndürdü.
+
+>>> print ("\"book\" kelimesi Türkçede \"kitap\" anlamina gelir.")
+
+"book" kelimesi Türkçede "kitap" anlamina gelir. 
+
+### Bu kaçis dizisini, uzun karakter dizilerini bölmek içinde kullanabiliriz.
+
+>>> print("Python 1990 yilinda Guido Van Rossum \ 
+... tarafindan gelistirilmeye baslanmis, oldukça \ 
+... güçlü ve yetenekli bir programlama dilidir.")
+
+
+Python 1990 yilinda Guido Van Rossum tarafindan gelistirilmeye 
+baslanmis, oldukça güçlü ve yetenekli bir programlama dilidir. 
+
+Iste \ kaçis dizisi bizim burada olasi bir hatadan kaçmamizi saglar. Eger Enter tusuna basmadan önce bu isareti kullanirsak 
+Python tipki üç tirnak isaretlerinde sahit oldugumuz gibi,hata vermeden bir alt satira geçecektir. Bu sirada, yani \ 
+kaçis dizisini koyup Enter tusuna bastigimizda
+
+>>>isaretinin... isaretine dönüstügünü görüyorsunuz. Bu isaretin,Python’in bize verdigi bir ‘Yazmaya devam et!’ mesaji 
+oldugunu biliyorsunuz. 
+
+
+<<< SATIR BASI (\n) >>>
+
+Python’daki en temel kaçis dizisi biraz önce örneklerini verdigimiz \ isaretidir. Bu kaçis dizisi baska karakterlerle 
+birleserek, farkli islevlere sahip yeni kaçis dizileride olusturabilir. End parametresinin ön tanimli degerinin \n , yani
+satir basi karakteri oldugunu söylemistik. 
+
+
+>>> print ("birinci satir \n ikinci satir \n üçüncü satir")
+
+birinci satir 
+ikinci satir 
+üçüncü satir 
+
+### Gördügünüz gibi,\n adli kaçis dizisi,bir alt satira geçilmesini sagliyor.Iste aslinda \n kaçis diziside,
+\ ile‘n’har?nin birlesmesinden olusmus bir kaçis dizisidir.
+
+baslik =  "Alisveris Listesi" 
+>>> print(baslik, "\n", "-"*len(baslik), sep="")
+
+1. Burada öncelikle baslik adli degiskeni print() fonksiyonunun parantezleri içine yazdik. Böylece baslik degiskeninin 
+degeri ekrana yazdirilacak. 
+
+2. print() fonksiyonunun ikinci parametresinin \n adli kaçis dizisi oldugunu görüyoruz. Bu kaçis dizisini eklememiz sayesinde
+Python ilk parametreyi çikti olarak verdikten sonra bir alt satira geçiyor.
+
+Bu parametrenin tam olarak ne ise yaradigini anlamak için, yukaridaki satiri birde o parametre olmadan çalistirmayi 
+deneyebilirsiniz: 
+
+
+>>> print(baslik, "-"*len(baslik), sep="")
+
+Alisveris Listesi----------------
+
+3. print() fonksiyonunun üçüncü parametresinin ise su oldugunu görüyoruz: 
+
+"-"*len(baslik). 
+
+Iste baslik degiskeninin altina gerekli sayida çizgiyi çizen kodlar bunlardir. 
+
+Burada len() fonksiyonunu nasil kullandigimiza çok dikkat edin. Bu kod sayesinde baslik degiskeninin uzunlugu 
+(len(baslik)) sayisinca - isaretini ekran açikti olarak verebiliyoruz. 
+
+Yukaridaki kodlarda print() fonksiyonunun son parametresi ise sep=’‘. Peki bu ne ise yariyor? Her zaman oldugu gibi, 
+bu kod parçasinin ne ise yaradigini anlamak için programi birde o kodlar olmadan çalistirmayi deneyebilirsiniz: 
+
+>>> print (baslik, "\n", "-"*len (baslik))
+
+Alisveris Listesi 
+  ----------------
+
+Gördügünüz gibi,baslik degiskeninin tam altina gelmesi gereken çizgi isaretleri saga kaymis.
+Bunun nedeni sep parametresinin ön tanimli degerinin bir adet bosluk karakteri olmasidir.
+
+Iste biz yukaridaki kodlarda sep parametresinin ön tanimli degerini degistirip, bosluk karakteri yerine bos bir karakter dizisi 
+yerlestiriyoruz. Böylece çizgiler çikti da saga kaymiyor.  
+
+Ayrica bu kaçis dizisini (ve tabii öteki kaçis dizilerini) taniyip ögrenmeniz, yazacaginiz programlarin selameti açisindan 
+da büyük önem tasir. 
+
+Eger bir karakter dizisi içinde geçen kaçis dizilerini ayirt edemezseniz Python size hiç beklemediginiz
+çiktilar verebilir. Hatta yazdiginiz programlar kaçis dizilerini tanimiyor olmanizdan ötürü bir anda hata verip çökebilir.
+Diyelim ki bilgisayarinizin
+
+‘C:\’dizinindeki‘nisan’adli bir klasörün içinde yer alan masra?ar.txt adli bir dosyayi yazdiginiz bir program içinde 
+kullanmaniz gerekiyor. Mesela bu dosyayi,tam adresiyle birlikte kullanicilariniza göstermek istiyorsunuz. 
+
+Ilk denememizi yapalim: 
+
+>>> print("C:\nisan\masraflar.txt") Buradan söyle bir çikti aldik: 
+
+C: isan\masraflar.txt
+
+Birde open ile dosyayi acip islem yapmak icin kullanmayi deneyelim:
+
+open("C:\nisan\masraflar.txt")
+
+Traceback (most recent call last):
+ File "<stdin>", line 1, in <module> 
+OSError: [Errno 22] Invalid argument: 'C:\nisan\\masraflar.txt' 
+
+Bu sorunun birkaç farkli çözüm yolu var.Biz simdilik sadece ikisini görecegiz.
+
+Yukaridaki problemi, ilgili kaçis dizisi içindeki ters taksim isaretini çiftleyerek çözebilirsiniz: 
+
+>>> open("C:\\nisan\masraflar") 
+
+Tabii tutarlilik açisindan karakter dizisi içindeki bütün ters taksim isaretlerini çiftlemek mantikli olacaktir: 
+
+>>> open("C:\\nisan\\masraflar") 
+
+
+Bunun disinda,bu örnek için, dizin adlarini ters taksim yerine düz taksim isaretiyle ayirmayi tercih edebilirsiniz: 
+
+>>> open("C:/nisan/masraflar")
+
+
+<<< SEKME (\t) >>>
+
+\isaretini ‘t’har?yle birlestirerek yine özel bir anlam ifade eden bir kaçis dizisi elde edebiliriz: 
+
+>>> print("abc\tdef")
+
+abc def 
+
+Burada\t adli kaçis dizisi, “abc” ifadesinden sonra sanki Tab (sekme) tusuna basilmis gibi bir etki olusturarak 
+“def” ifadesini saga dogru itiyor.
+
+
+Örnekler:
+
+>>> print("bir", "iki", "üç", sep="\t")
+
+bir iki üç 
+
+Bir örnek daha: 
+
+>>> print(*"123456789", sep="\t")
+
+1 2 3 4 5 6 7 8 9
+
+
+### Tipki\n kaçis dizisinde oldugu gibi, karakter dizilerinde \t kaçis dizisinin varligina karsida uyanik olmaliyiz: 
+
+>>> open("C:\nisan\masraflar\toplam_masraf.txt")
+
+Traceback (most recent call last):
+ File "<stdin>", line 1, in <module> 
+OSError: [Errno 22] Invalid argument: 'C:\nisan\\masraflar\toplam_masraf.txt' 
+
+
+Buradada \n ile yasadigimiz soruna benzer bir durum var. Biz toplam_masraf.txt adli bir dosyaya atifta bulunmaya çalisiyoruz,
+ama Python bu ifadenin basindaki ‘t’ har?nin, kendisinden önce gelen \ isareti ile birlesmesinden ötürü,bunu \t kaçis dizisi 
+olarak algiliyor ve ona göre davraniyor. 
+
+Örnek: 
+
+>>> print("C:\nisan\masraflar\toplam_masraf.txt")
+
+C: isan\masraflar	 oplam_masraf.txt 
+
+Bu durumu düzeltmek icin ya //(cift ters) kullanacaz yada \ tek düz ayrac kullanacaz.
+
+
+<<< ZIL SESI (\a) >>>
+
+
+\isaretinin birlestiginde farkli bir anlam türettigi bir baska harfde ‘a’ har?dir. 
+
+\ isareti ‘a’ har?yle birleserek !bip! benzeri bir zil sesi üretilmesini saglayabilir: 
+
+>>> print("\a")
+
+!bip!
+
+Isterseniz yukaridaki komutu su sekilde yazarak, kafa sisirme katsayisini artirabilirsiniz: 
+
+>>> print("\a" * 10) 
+
+Bu sekilde !bip! sesi10 kez tekrar edilecektir. (Linuxta calismaz ama windowsta da calismayabilir)
+
+
+
+
+<<< AYNI SATIR BASI (\r) >>>
+
+Bu kaçis dizisi, bir karakter dizisinde ayni satirin en basina dönülmesini saglar. Bu kaçis dizisinin islevini tanimina 
+bakarak anlamak biraz zor olabilir. 
+
+
+Bu kaçis dizisinin bulundugu konumdan itibaren ayni satirin basina dönülecek ve \r kaçis dizisinden sonra gelen bütün 
+karakterler satir basindaki karakterlerin üzerine yazacaktir.Su örnek daha açiklayici olabilir:
+
+>>> print("Merhaba\rDünya")
+
+Dünyaba 
+
+Burada, “Merhaba” karakter dizisi ekrana yazdirildiktan sonra \r kaçis dizisinin etkisiyle satir basina dönülüyor ve bu kaçis 
+dizisinden sonra gelen “Dünya” karakter dizisi “Merhaba” karakter dizisinin üzerine yaziyor.Tabii “Dünya” karakter dizisi 
+içinde 5 karakter, “Merhaba” karakter dizisi içinde ise 7 karakter oldugu için,“Merhaba” karakter dizisinin son iki karakteri 
+(“ba”) disarda kaliyor.
+
+Böylece ortaya “Dünyaba” gibi birsey çikiyor. 
+
+
+>>> print("C:\ülke\türkiye\iller\rize\nüfus.txt") 
+
+
+izeülke 	ürkiye\iller 
+üfus.txt 
+
+
+<<< DÜSEY SEKME (\v) >>>
+
+
+Eger \ isaretini ‘v’ har?yle birlikte kullanirsak düsey sekme denen seyi elde ederiz. Hemen bir örnek verelim: 
+
+>>> print("düsey\vsekme")
+düsey
+     sekme 
+
+
+### Yalniz bu \v adli kaçis dizisi her isletim sisteminde çalismayabilir. 
+
+
+<<< IMLEC KAYDIRMA (\b) >>>
+
+
+\b kaçis dizisinin görevi, imleci o anki konumundan sola kaydirmaktir. Bu tanim pek anlasilir degil.
+
+O yüzden bir örnek verelim:
+
+>>> print ("yahoo.com\b") 
+
+Bu kodu çalistirdiginiz da herhangi bir degisiklik görmeyeceksiniz. Ama aslinda en sonda gördügümüz \b kaçis dizisi, 
+imleci bir karakter sola kaydirdi. Dikkatlice bakin: 
+
+>>> print("yahoo.com\b.uk") 
+
+Gördügünüz gibi, \b kaçis dizisinin etkisiyle imleç bir karakter sola kaydigi için, 
+‘com’ kelimesinin son har? silindi ve bunun yerine \b kaçis dizisinden sonra gelen.uk karakterleri yerlestirildi.
+ 
+Dolayisiyla bizde su çiktiyi aldik: 
+
+yahoo.co.uk
+
+
+Bir örnek daha verelim... Bildiginiz gibi, print() fonksiyonu, kendisine verilen parametreler arasina birer bosluk yerlestirir: 
+
+>>> print('istihza', '.', 'com')
+istihza . com Biz bu ögeleri birbirine bitistirmek için söyle bir yol izleyebilecegimizi biliyoruz: 
+
+>>> print('istihza', '.', 'com', sep='')
+istihza.com  
+
+
+Iste ayni etkiyi \b kaçis dizisini kullanarak da elde edebiliriz:
+
+>>> print('istihza', '\b.', '\bcom') 
+istihza.com 
+
+### * Unutma print komutu elemanlar arasina otomatik bosluk koyar. 
+
+Bu kaçis dizisini kullanarak söyle gereksiz isler pesindede kosabilirsiniz: 
+
+>>> print('istihza\b\b\bsn')
+istisna Burada \b kaçis dizisini üstüste birkaç kez kullanarak imleci birkaç karakter sola kaydirdik ve ‘sn’har?erini‘hz’ 
+har?erinin üzerine bindirdik. Böylece‘istihza’ kelimesi‘istisna’ kelimesine dönüsmüs oldu... 
+
+
+<<< KÜCÜK UNICODE (\u) >>>
+
+Örnegin söyle bir çikti vermek istediginizi düsünün: 
+Dosya konumu:C:\users\zeynep\gizli\dosya.txt 
+
+Bu çiktiyi normal yollardan vermeye çalisirsak Python bize bir hata mesajig österecektir: 
+
+>>> print("Dosya konumu: C:\users\zeynep\gizli\dosya.txt")
+File "<stdin>", line 1 SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in 
+position 16-18: truncated \uXXXX escape 
+
+Belki sagda solda ‘UNICODE’ diye bir sey duymussunuzdur. Eger simdiye kadar böyle birsey duymadiysaniz veya duyduysaniz
+bile ne oldugunu bilmiyorsaniz hiç ziyani yok. Birkaç bölüm sonra bunun ne anlama geldigini bütün ayrintilariyla anlatacagiz.
+Biz simdilik sadece sunu bilelim: UNICODE, karakterlerin, har?erin, sayilarin ve bilgisayar ekranin da gördügümüz öteki bütün 
+isaretlerin herbiri için tek ve benzersiz bir numaranin tanimlandigi bir sistemdir. Bu sistemde,‘kod konumu’(code point) 
+adi verilen bu numaralar özel bir sekilde gösterilir. 
+
+Örnegin ‘i’ har? UNICODE sisteminde su sekilde temsil edilir:
+u+0131
+
+Ayni sekilde ‘a’ har? bu sistemde su kod konumu ile gösterilir: 
+u+0061 
+
+Python programlama dilinde ise, yukaridaki kod konumu düzeni söyle gösterilir: 
+\\u0131
+
+
+Gördügünüz gibi,Python UNICODE sistemindeki herbir kod konumunu gösterebilmek için, önce \u seklinde birkaçis 
+dizisi tanimliyor, ardindan UNICODE sisteminde + isaretinden sonra gelen sayiyi bu kaçis dizisinin hemen sagina 
+ekliyor. Gelin kendi kendimize birkaç deneme yapalim: 
+
+
+>>> '\u0130'
+'I'
+
+>>> '\u0070'
+'p'
+
+>>> "\ufdsf"
+File "<stdin>", line 1 
+SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in 
+position 0-4: truncated \uXXXX escape 
+
+
+Bu hata mesajinin, biraz önce print ("Dosya konumu: C:\users\zeynep\gizli\dosya.txt") kodunu yazdiktan sonra 
+aldigimiz hata ile ayni olduguna dikkat edin.Tipki \ufdsf örneginde oldugu gibi,\users ifadesi de varolan bir 
+UNICODE kod konumuna karsilik gelmedigi için, Python’in hata vermekten baska çaresi kalmiyor.
+
+PekPeki biz bu kaçis dizisi yüzünden, yazdigimiz programlarda Dosya konumu: C:\users\zeynep\gizli\dosya.txt”) gibi bir çikti 
+veremeyecekmiyiz? Verebilecegimizi, ama bunun bir yolu yordami oldugunu biliyorsunuz. Biz yine de tekrar edelim: 
+
+>>> print("Dosya konumu: C:\\users\\zeynep\\gizli\\dosya.txt")
+Dosya konumu: C:\users\zeynep\gizli\dosya.txt 
+
+Gördügünüz gibi, karakter dizisi içinde geçen bütün\ isaretlerini çiftleyerek sorunumuzu çözdük. Buradaki gibi bir sorunla 
+karsilasmamak için, dizin adlarini ayirirken ters taksim isareti yerine düz taksim isaretini kullanmayi da tercih edebilirsiniz: 
+
+>>> print("Dosya konumu: C:/users/zeynep/gizli/dosya.txt") Biraz sonra bu sorunu halletmenin üçüncü ve daha kolay bir 
+yönteminden daha söz edecegiz.
+
+
+<<< BÜYÜK UNICODE (\U) >>>
+
+Bu kaçis dizisi biraz önce gördügümüz \u adli kaçis dizisiyle hemen hemen ayni anlama gelir.Bu kaçis diziside, tipki \u 
+gibi, UNICODE kod konumlarini temsiletmek için kullanilir.
+
+
+Ancak U ile gösterilen kod konumlari u ile gösterilenlere göre biraz daha uzundur. Örnegin, hatirlarsaniz u kaçis dizisini 
+kullanarak ‘i’ har?nin UNICODE kod konumunu söyle temsil ediyorduk: 
+>>> '\u0131'
+
+'i' Eger ayni kod konumunu U adli kaçis dizisi ile göstermek istersek söyle bir seyy azmamiz gerekir: 
+>>> '\U00000131' Gördügünüz gibi, burada \U kaçis dizisinden sonra gelen kisim toplam 8 haneli bir sayidan olusuyor. 
+u kaçis dizisinde ise bu kismi toplam 4 haneli bir sayi olarak yaziyorduk. Iste \u kaçis dizisi ile U kaçis dizisi 
+arasindaki fark budur.u kaçis dizisi hakkinda söyledigimiz öteki hersey U kaçis dizisi içinde geçerlidir.
+
+
+<<< Uzun Ad (\N) >>>
+
+UNICODE sistemin de her karakterin tek ve benzersiz bir kod konumu oldugu gibi,tek ve benzersiz bir de uzun adi vardir. 
+Örnegin‘a’ har?nin UNICODE sistemindeki uzun adi sudur: LATIN SMALL LETTER A Bir karakterin UNICODE sistemindeki uzun 
+adini ögrenmek için unicodedata adli bir modülden yararlanabilirsiniz: 
+
+>>> import unicodedata >>> unicodedata.name('a')
+LATIN SMALL LETTER A
+
+>>> unicodedata.name('S')
+LATIN CAPITAL LETTER S WITH CEDILLA
+
+
+Iste \N kaçis dizisi bu uzun isimleri, Python programlarimizda kullanma imkani verir bize. Bu kaçis dizisini, karakterlerin 
+UNICODE sistemindeki uzun adlari ile birlikte kullanarak asil karakterleri elde edebiliriz. Dikkatlice bakin: 
+
+>>> print("\N{LATIN SMALL LETTER A}")
+a
+
+>>> print("\N{LATIN CAPITAL LETTER S WITH CEDILLA}")
+s
+
+>>> print("\Nisan")
+File "<stdin>", line 1 SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in 
+position 0-1: malformed \N character escape 
+
+Gördügünüz gibi, herhangi bir karsiligi olmayan bir uzun ad belirttigimizde Python bize bir hata mesaji gösteriyor. 
+Çünkü Python \N kaçis dizisinin hemen ardindan { isaretinin getirilmesini ve sonra da UNICODE sistemi dahilinde geçerli bir uzun
+ad belirtilmesini bekliyor.
+
+
+### Bildiginiz gibi Windows7’ de kullanicinin dosyalarini içeren dizin adi C:\Users\kullanici_adi seklinde gösteriliyor. 
+Dolayisiyla Windows kullananlar UNICODE kaçis dizilerinden kaynaklanan bu tuzaga her an düsebilir. Yada eger adiniz ‘u’ veya ‘n’ 
+har? ile basliyorsa yine bu tuzaga düsme ihtimaliniz epey yüksek olacak, C:\Users\umut veya C:\Users\Nihat gibi bir dizin adi belirtirken çok dikkatli olmaniz gerekecektir.Zira özellikle dosyalar 
+üzerinde islem yaparken, bu tür dizin adlarini siksik kullanmak durumunda kalacaksiniz. Bu yüzden, alelade bir kelime yazdiginizi
+zannederken hiç farkinda olmadan bir kaçis dizisi tanimliyor olma ihtimalini her zaman gözönünde bulundurmali ve buna uygun 
+önlemleri almis olmalisiniz. 
+
+
+<<< ONALTILI KARAKTER (\x) >>>
+
+\x kaçis dizisini kullanarak, onaltili (hexadecimal) sayma sistemindeki bir sayinin karakter karsiligini gösterebilirsiniz. 
+Dikkatlice bakin: 
+
+>>> "\x41"
+'A' 
+
+Onaltili sayma sistemindeki 41 sayisi ‘A’ har?ne karsilik gelir. Eger hangi karakterlerin hangi sayilara karsilik geldigini 
+merak ediyorsaniz http://www.ascii.cl/ adresindeki tabloyu inceleyebilirsiniz. Bu tabloda ‘hex’ sütunu altinda gösterilen 
+sayilar onaltili sayilar olup, ‘symbol’ sütununda gösterilen karakterlere karsilik gelirler. Örnegin ‘hex’ sütunundaki 4E 
+sayisi ‘symbol’ sütunundaki ‘N’ har?ne karsilik gelir. Bu durumu Python’ la da teyit edebilirsiniz: 
+
+>>>"\x4E"
+N 
+
+
+
+Eger sayilarla karakterler arasindaki baglantinin tam olarak ne oldugunu bilmiyorsaniz hiç endise etmeyin. Birkaç bölüm sonra 
+sayilarla karakterler arasinda nasil bir bagoldugunu gayet ayrintili bir sekilde anlatacagiz. Biz simdilik yalnizca \x karakter
+dizisinin özel bir kaçis dizisine karsilik geldigini ve bu kaçis dizisini karakter dizileri içinde kullanirken dikkatli olmamiz
+gerektigini bilelim yeter: 
+
+>>> print("C:\Users\Ayse\xp_dosyalari")
+File "<stdin>", line 1 
+SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in 
+position 2-4: truncated \UXXXXXXXX escape 
+
+Gördügünüz gibi, Python \x ifadesinden sonra onaltili bir sayi belirtmenizi bekliyor. Halbuki biz burada \x ifadesini
+‘xp_dosyalari’  adli dizini gösterebilmek için kullanmistik. Ama görünüse göre yanlislikla Python için özel bir anlam ifade 
+eden bir karakter dizisi olusturmusuz... 
+
+
+<<< ETKISIZLESTIRME (r) >>>
+
+Python’da \ isaretinin disinda temel bir kaçis dizisi daha bulunur.Bu kaçis dizisi ‘r’ har?dir. 
+
+
+Kurulum dizini: C:\aylar\nisan\toplam masraf 
+
+Bildigimiz yoldan bu çiktiyi vermeye çalisirsak neler olacagini adiniz gibi biliyorsunuz: 
+
+>>> print("Kurulum dizini: C:\aylar\nisan\toplam masraf")
+
+Kurulum dizini: C:ylar 
+isan oplam masraf 
+
+Not: Eger Windows üzerinde çalisiyorsaniz bu komutu verdikten sonra bir !bip! seside duymus olabilirsiniz... 
+
+
+Python tabiiki, karakter dizisi içinde geçen ‘\aylar’, ‘\nisan’, ve ‘\toplam masraf’ ifadelerinin ilk karakterlerini yanlis 
+anladi! \a,\n ve\t gibi ifadeler Python’in gözünde birer kaçis dizisi. Dolayisiyla Python \a karakterlerini görünce bir !bip!
+sesi çikariyor, \n karakterlerini görünce satir basina geçiyor ve \t karakterlerini görüncede Tab tusuna basilmis gibi bir tepki veriyor. 
+Sonuç olarak da yukaridaki gibi bir çikti üretiyor. Daha önce bu durumu söyle bir kod yazarak engellemistik: 
+
+>>> print("Kurulum dizini: C:\\aylar\\nisan\\toplam masraf")
+Kurulum dizini: C:\aylar\nisan\toplam masraf 
+
+Burada,\ isaretlerinin her birini çiftleyerek sorunun üstesinden geldik. Yukaridaki yöntem dogru ve kabul görmüs bir çözümdür.
+Ama bu sorunun üstesinden gelmenin çok daha basit ve pratik bir yolu var. 
+
+Bakalim: 
+>>> print(r"Kurulum dizini: C:\aylar\nisan\toplam masraf")
+Kurulum dizini: C:\aylar\nisan\toplam masraf 
+
+
+Gördügünüz gibi, karakter dizisinin bas kisminin dis tarafina bir adet r har? yerlestirerek sorunun üstesinden geliyoruz. 
+Bu kaçis dizisinin, kullanim açisindan öteki kaçis dizilerinden farkli olduguna dikkat edin. Öteki kaçis dizileri karakter 
+dizisinin içinde yer alirken, bu kaçis dizisi karakter dizisinin disina yerlestiriliyor.
+
+Gördügünüz gibi, karakter dizisinin basina getirdigimiz r kaçis dizisi, karakter dizisi içinde geçen kaçis dizilerinin 
+islevlerini yerine getirmesine engel olarak, istedigimiz çiktiyi elde etmemizi sagliyor. 
+
+Bu arada bu kaçis dizisini,daha önceö grendigimiz \r adli kaçis dizisi ile karistirmamaya dikkat ediyoruz. 
+
+
+### Python’daki bütün kaçis dizilerinden söz ettigimize göre,konuyu kapatmadan önce önemli bir ayrintidan sözedelim. 
+Python’da karakter dizilerinin sonunda sadece çift sayida \ isareti bulunabilir. Teksayida \ isareti kullanildiginda karakter 
+dizisini bitiren tirnak isareti etkisizlesecegi için çakisma sorunu ortaya çikar. Bu etkisizlesmeyi, karakter dizisinin basina 
+koydugunuz ‘r’ kaçis dizisi de engelleyemez. 
+
+Yani: >>> print("Kaçis dizisi: \") 
+
+
+### Bu sekilde bir tanimlama yaptigimizda Python bize bir hata mesaji gösterir. Çünkü kapanis tirnaginin hemen öncesine yerlestirdigimiz
+ \ kaçis dizisi, Python’in karakter dizisini kapatan tirnak isaretini görmezden gelmesine yol açarak bu tirnagi etkisizlestiriyor.
+Böylece sanki karakter dizisini tanimlarken kapanis tirnagini hiç yazmamisiz gibi bir sonuç ortaya çikiyor.
+
+
+>>> print("Kaçis dizisi: \")
+ File "<stdin>", line 1
+
+Üstelik bu durumu, r adli kaçis dizisi de engelleyemiyor: 
+
+>>> print(r"Kaçis dizisi: \")
+File "<stdin>", line 1 
+
+print(r"Kaçis dizisi: \") 
+SyntaxError: EOL while scanning string literal 
+
+Çözüm olarak birkaç farkli yöntemden yararlanabilirsiniz. Mesela karakter dizisini kapatmadan önce karakter dizisinin sonundaki 
+\ isaretinin sagina bir adet bosluk karakteri yerlestirmeyi deneyebilirsiniz: 
+>>> print("Kaçis dizisi: \ ") 
+
+Veya kaçis dizisini çiftleyebilirsiniz: 
+>>> print("Kaçis dizisi: \\") 
+
+Yada karakter dizisi birlestirme yöntemlerinden herhangi birini kullanabilirsiniz: 
+>>> print("Kaçis dizisi: " + "\\") 
+>>> print("Kaçis dizisi:", "\\") 
+>>> print("Kaçis dizisi: " "\\") 
+
+Böyle bir durumla ilk kez karsilastiginizda bunun Python programlama dilinden kaynaklanan bir hata oldugunu düsünebilirsiniz, 
+ancak budurum Python’in resmi internet sitesinde ‘Sikça Sorulan Sorular’ bölümüne alinacak kadar önemli bir tasarim tercihidir:
+http://goo.gl/i3tkk 
+
+
+<<< SAYFA BASI (\f) >>>
+
+ Bu kaçis dizisinin görevi, özellikle eski yazicilarda, bir sayfanin sona erip yeni bir sayfanin basladigini göstermektir. 
+Dolayisiyla eski model yazicilar, bu karakteri gördükleri noktada mevcut sayfayi sona erdirip yeni bir sayfaya geçer. 
+Bu kaçis dizisinin tam olarak ne ise yaradigini testetmek için su kodlari çalistirin: 
+
+>>> f = open("deneme.txt", "w") 
+>>> print("deneme\fdeneme", file=f) 
+>>> f.close() 
+
+Simdi bu kodlarla olusturdugunuz deneme.txt adli dosyayi LibreO?ce veya Microsoft Word gibi bir programla açin. ‘deneme’ 
+satirlarinin iki farkli sayfaya yazdirildigini göreceksiniz. Bu arada, eger Microsoft Word dosyayi açarken bir hata mesaji gösterirse, 
+o hata mesajina birkaç kez‘tamam’ diyerek hata penceresini kapatin. Dosya normal bir sekilde açilacaktir. 
+
+Dedigimiz gibi, bu kaçis dizisi artik pek kullanilmiyor. Ama yinede bu kaçis dizisine karsi da uyanik olmalisiniz. Çünkü bu kaçis 
+dizisi de beklemediginiz çiktilar almaniza yol açabilir. 
+
+
+<<< KACIS DIZILERINE TOPLU BAKIS >>>
+
+Kaçis Dizisi	Anlami 
+
+\’ 		Karakter dizisi içinde tek tirnak isaretini kullanabilmemizi saglar. 
+
+\” 		Karakter dizisi içinde çift tirnak isaretini kullanabilmemizi saglar. 
+
+\\ 		Karakter dizisi içinde \ isaretini kullanabilmemizi saglar. 
+
+\n 		Yeni bir satira geçmemizi saglar. 
+
+\t 		Karakterler arasinda sekme boslugu birakmamizi saglar. 
+
+\u 		UNICODE kod konumlarini gösterebilmemizi saglar. 
+
+\U 		UNICODE kod konumlarini gösterebilmemizi saglar. 
+
+\N 		Karakterleri UNICODE adlarina göre kullanabilmemizi saglar. 
+
+\x 		Onaltili sistemdeki bir sayinin karakter karsiligini gösterebilmemizi saglar. 
+
+\a 		Destekleyen sistemlerde, kasa hoparlöründen bir ‘bip ’sesi verilmesini saglar.
+
+\r 		Ayni satirin basina dönülmesini saglar. 
+
+\v 		Destekleyen sistemlerde düsey sekme olusturulmasini saglar. 
+
+\b 		Imlecin sola dogru kaydirilmasini saglar 
+
+\f 		Yeni bir sayfaya geçilmesini saglar. 
+
+r 		Karakter dizisi içinde kaçis dizilerini kullanabilmemizi saglar. 
+
+
+
+
+
+<<< PROGRAMLARI KAYDETME VE CALISTIRMA >>>
+
+
+Bu konuyu cikti alabilirsin. Cunku LINUX ve WINDOWS isletim sistemlerinde farkli prosedurler izlemek gerek.
+
+
+<<< YORUM VE ACIKLAMA CUMLELERI >>>
+
+### Python’la kod yazarken, mesela kodlarimizdaki her bir satirin uzunlugunun 79 karakteri geçmemesine özen gösteriyoruz. 
+Bunu saglamak için, kodlarimizi yukarida görüldügü sekilde belli noktalardan bölmemiz gerekebilir. 
+
+
+
+### Bir program yazarken kodlarin olabildigince okunakli olmasini saglamanin birkaç yolu vardir. Biz bunlardan bazilarini 
+yukarida gördük. Ancak bir programi okunakli hale getirmenin en iyi yolu kodlar içine bazi yorum cümleleri ekleyerek 
+kodlari açiklamaktir. 
+
+### Python’da yazdigimiz kodlari baskalarininda anlayabilmesini saglamak için, programimizin yorumlarla desteklenmesi 
+tavsiye edilir. Elbette programinizi yorumlarla desteklemeseniz de programiniz sorunsuz bir sekilde çalisacaktir. 
+Ama programi yorumlarla desteklemek en azindan nezaket geregidir.
+
+
+### Yukarida yorum (#) isaretini kullanarak, yazdigimiz Python kodlarini nasil açiklayacagimizi ögrendik. Python’da yorum 
+isaretleri çogunlukla bu amaç için kullanilir. Yani kodlari açiklamak, bu kodlari hem kendimiz hemde kodlari okuyan 
+baskalari için daha anlasilir hale getirmek için...
+
+Ama Python’da # isareti asil amacinin disinda bazi baska amaçlara da hizmet edebilir.
+
+<< Etkisizlestirme Amaçli Kullanim >>
+
+
+ 
+isim = "Firat" 
+soyisim = "Özgül" 
+issis = "Ubuntu" 
+sehir = "Istanbul" 
+#uyrugu = "T.C"
+
+print("isim : ", isim, "\n", 
+	"soyisim : ", soyisim, "\n", 
+	"isletim sistemi: ", issis, "\n", 
+	"sehir : ", sehir, "\n", 
+	#"uyrugu : ", uyrugu, "\n", sep="") 
+
+Burada, programa henüz eklemek istemedigimiz bir özelligi, yorum içine alarak simdilik iptal ediyoruz. Yani etkisizlestiriyoruz
+(Ingilizcede bu yorum içine alma islemine comment out deniyor). 
+
+Python yorum içinde bir kod bile yer alsa o kodlari çalistirmayacaktir. Çünkü Python # isareti ile baslayan satirlarin 
+içerigini görmez:
+
+Sunlar Hariç ---> (#!/usr/bin/env python3ve# -*- coding: utf-8 -*-). 
+
+Yorum içine alarak iptal ettiginiz bu kodlari programa ekleme vakti geldiginde yapacaginiz tek sey, kodlarin basindaki # 
+isaretlerini kaldirmak olacaktir. Hatta bazi metin düzenleyiciler bu islemi tek bir tusa basarak da gerçeklestirme yetenegine
+sahiptir. Örnegin IDLE ile çalisiyorsaniz, yorum içine almak istediginiz kodlari fare ile seçtikten sonra Alt+3 tuslarina
+basarak ilgili kodlari yorum içine alabilirsiniz. Bu kodlari yorumdan kurtarmak için ise ilgili alani seçtikten sonra Alt+4
+tuslarina basmaniz yeterli olacaktir (yorumdan kurtarma islemine Ingilizce de uncomment diyorlar). 
+
+
+<< SüslemeAmaçli >>
+
+Bütün bunlarin disinda, isterseniz yorum isaretini kodlarinizi süslemek için dahi kullanabilirsiniz: 
+
+####################################################### 
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+# FALANCA v.1 					      # 
+# Yazan: Google				      # 
+# Lisans: Goo V343				      # 
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~# 
+#######################################################
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+burdan basla 
+
+
+<<< KULLANICIDAN BILGI ALMAK >>>
+
+Python’da kullanicidan herhangi bir veri alip, yazdigimiz programlari tek tara?i olmaktan kurtarmak için input() adli 
+bir fonksiyondan faydalaniyoruz. 
+
+<< INPUT FONKSIYONU >>
+
+isim = input ("Isminiz nedir? ")
+
+print ("Merhaba", isim, end="!\n") 
+
+Bu programi kaydedip çalistirdiginizda, sorulan soruya verdiginiz cevaba göre çikti farkli olacaktir. Örnegin eger bu 
+soruya ‘Niyazi’ cevabini vermisseniz çiktiniz Merhaba Niyazi! seklinde olacaktir. Görüyorsunuz ya, tipki daha önce 
+gördügümüz fonksiyonlarda oldugu gibi, input() fonksiyonunda da parantez içine bir parametre yaziyoruz.
+
+Bu fonksiyona verilen parametre, kullanicidan veri alinirken kullaniciya sorulacak soruyu gösteriyor.Gelin isterseniz 
+bir örnek daha yapalim elimizin  alismasi için: 
+
+yas = input("Yasiniz: ")
+
+print("Demek", yas, "yasindasin.") 
+print("Genç mi yoksa yasli mi olduguna karar veremedim.")
+
+
+Bir diger örnek;
+
+
+### Kullanicidan dairenin çapini girmesini istiyoruz. 
+
+çap = input("Dairenin çapi: ")
+
+### Kullanicinin verdigi çap bilgisini kullanarak 
+### yariçapi hesaplayalim. Buradaki int() fonksiyonunu 
+### ilk kez görüyoruz. Biraz sonra bunu açiklayacagiz 
+
+yariçap = int(çap) / 2
+
+### pi sayimiz sabit 
+
+pi = 3.14159
+
+###Yukaridaki bilgileri kullanarak artik 
+###dairenin alanini hesaplayabiliriz 
+
+alan = pi * (yariçap * yariçap)
+
+###Son olarak, hesapladigimiz alani yazdiriyoruz 
+
+print("Çapi", çap, "cm olan dairenin alani: ", alan, "cm2'dir") 
+
+
+Yukarida yaricapi hesaplarken int () fonksiyonunu kullandik. Aksi halde hata alacaktik.
+Cunku input ile sisteme girilen degerler direk olarak stinger olarak yani metin formatinda taninir. 
+Bunu mecburen sayiya integer'a cevirmemiz gerekli.
+
+
+
+
+<<< TIP DÖNÜSÜMLERI >>>
+
+
+sayi = input("Lütfen bir sayi girin: ")
+
+###Girilen sayinin karesini bulmak için sayi degiskeninin 2. kuvvetini aliyoruz. Ayni seyi pow() fonksiyonu ile de 
+yapabilecegimizi biliyorsunuz. 
+
+Örn.: pow(sayi, 2) 
+
+print("Girdiginiz sayinin karesi: ", sayi ** 2) 
+
+
+Bu kodlari çalistirdigimiz zaman, programimiz kullanicidan bir sayi girmesini isteyecek, ancak kullanici bir sayi girip 
+Enter tusuna bastiginda söyle bir hata mesajiyla karsilasacaktir: 
+
+Traceback (most recent call last):
+ File "test.py", line 5, in <module>
+ print("Girdiginiz sayinin karesi: ", sayi ** 2) 
+TypeError: unsupported operand type(s) for ** or pow(): 'str' and 'int' 
+
+
+Hata mesajina baktiginizda, ‘TypeError’ ifadesinden, bunun veri tipine iliskin bir hata oldugunu tahmin edebilirsiniz.
+Eger Ingilizce biliyorsaniz yukaridaki hata mesajinin anlamini rahatlikla çikarabilirsiniz. Ingilizce bilmesenizde en 
+sondaki ‘str’ ve ‘int’ kelimeleri size karakter dizisi ve sayi adli veri tiplerini hatirlatacaktir. 
+
+Demek ki ortada veri tiplerini ilgilendiren bir sorun var... Peki burada tam olarak neler dönüyor? 
+
+Hatirlayacaksiniz, geçen derslerden birinde len() fonksiyonunu anlatirken söyle birsey söylemistik:
+
+Biz henüz kullanicidan nasil veri alacagimizi bilmiyoruz. 
+
+Ama simdilik sunu söyleyebiliriz: Python’ da kullanicidan herhangi bir veri aldigimizda, bu veri bize bir karakter dizisi 
+olarak gelecektir.
+
+Yukarida anlattigimiz durumu teyit eden bir program yazalim: 
+
+###Kullanicidan herhangi bir veri girmesini istiyoruz 
+
+sayi = input("Herhangi bir veri girin: ")
+
+###Kullanicinin girdigi verinin tipini bir 
+###degiskene atiyoruz 
+
+tip = type(sayi)
+
+###Son olarak kullanicinin girdigi verinin tipini 
+###ekrana basiyoruz. 
+
+print("Girdiginiz verinin tipi: ", tip)
+
+Bu programi çalistirdigimizda ne tür bir veri girersekg irelim, girdigimiz verinin tipi str, yani karakter dizisi olacaktir. 
+
+Demek ki gerçektende, kullanicidan veri almak için kullandigimiz input()fonksiyonu bize her kosulda bir karakter dizisi 
+veriyormus. 
+
+### Python’da, o anda elinizde bulunan bir verinin hangi tipte oldugunu bilmek son derece önemlidir. Cünkü bir verinin
+ait oldugu tip, o veriyle neler yapip neler yapamayacaginizi belirler.
+
+Asagidaki ornekte:
+
+sayi1 = input("Toplama islemi için ilk sayiyi girin: ") 
+sayi2 = input("Toplama islemi için ikinci sayiyi girin: ")
+
+print(sayi1, "+", sayi2, "=", sayi1 + sayi2) 
+
+sistem hata vermeyecek ama istenen sonuctan ziyade yanlis bir sonucu bize sunacaktir.
+
+sonuc beklendigi gibi sayilarin toplami "12 + 34 = 46" degil, aksine 1234 seklinde ekrana yansiyacaktir.
+
+
+Bu son örnekten ayrica sunu çikariyoruz: Yazdiginiz bir programin herhangi bir hata vermemesi o programin dogru 
+çalistigi anlamina gelmeyebilir. Dolayisiyla bu tür durumlara karsi her zaman uyanik olmanizda fayda var. Peki yukaridaki 
+gibi durumlarla karsilasmamak için ne yapacagiz? 
+
+
+
+<< int () >>
+
+Dedigimiz gibi, input() fonksiyonundan gelen veri her zaman bir karakter dizisidir. Dolayisiyla bu fonksiyondan gelen 
+veriyle herhangi bir aritmetik islem yapabilmek için öncelikle bu veriyi bir sayiya dönüstürmemiz gerekir. 
+
+Bu dönüstürme islemi için int() adli özel bir dönüstürücü fonksiyondan yararlanacagiz.
+
+
+>>> karakter_dizisi = "23" 
+>>> sayi = int(karakter_dizisi) 
+>>> print(sayi)
+
+23 
+
+Burada öncelikle “23” adli bir karakter dizisi tanimladik. Ardindan da int()fonksiyonunu kullanarak bu karakter dizisini 
+bir tamsayiya (integer) dönüstürdük. Isminden de anlayacaginiz gibi int() fonksiyonu Ingilizce integer (tamsayi) 
+kelimesinin kisaltmasidir ve bu fonksiyonun görevi bir veriyi tam sayiya dönüstürmektir. 
+
+Ancak burada dikkat etmemiz gereken bir sey var. Herhangi bir verinin sayiya dönüstürülebilmesi için o verinin sayi 
+degerli bir veri olmasi gerekir.
+
+Örnegin “23" ,sayi degerli bir karakter dizisidir. Ama mesela “elma” sayi degerli bir karakter dizisi degildir.
+Bu yüzden “elma” karakter dizisi sayiya dönüstürülemez.
+
+
+Bu kodlarin hata verecegini biliyoruz. Ama artik, ögrendigimiz int() dönüstürücüsünü kullanarak programimizi hata vermeyecek
+sekilde yeniden yazabiliriz: 
+
+veri = input("Lütfen bir sayi girin: ")
+
+###input() fonksiyonundan gelen karakter dizisini sayiya dönüstürüyoruz. 
+
+sayi = int(veri)
+
+print("Girdiginiz sayinin karesi: ", sayi ** 2) 
+
+
+Artik programimiz hatasiz bir sekilde çalisiyor. 
+
+Birde öteki örnegimizi ele alalim: 
+
+sayi1 = input("Toplama islemi için ilk sayiyi girin: ") 
+sayi2 = input("Toplama islemi için ikinci sayiyi girin: ")
+
+print(sayi1, "+", sayi2, "=", sayi1 + sayi2) 
+
+Bu kodlarin bekledigimiz çiktiyi vermeyecegini biliyoruz. Ama eger bu kodlari söyle yazarsak isler degisir: 
+
+v1 = input("Toplama islemi için ilk sayiyi girin: ") 
+v2 = input("Toplama islemi için ikinci sayiyi girin: ") 
+
+sayi1 = int(v1) #v1 adli karakter dizisini sayiya dönüstürüyoruz. 
+sayi2 = int(v2) #v2 adli karakter dizisini sayiya dönüstürüyoruz.
+print(sayi1, "+", sayi2, "=", sayi1 + sayi2) 
+
+
+Gördügünüz gibi, input() fonksiyonundan gelen karakter dizilerini sayiya dönüstürerek istedigimiz çiktiyi alabiliyoruz. 
+
+
+
+<<< str() >>>
+
+Python’daki tip dönüstürücüleri elbette sadece int() fonksiyonuyla sinirli degildir. Gördügünüz gibi, int() fonksiyonu 
+sayi degerli verileri (mesela karakter dizilerini) tam sayiya dönüstürüyor. Bunun birde tersi mümkündür. Yani karakter 
+dizisi olmayan verileri karakter dizisine dönüstürmemizde mümkündür. Bu islemiçin str() adli baska bir tip dönüstürücüden
+yararlaniyoruz: 
+
+>>> sayi = 23 
+>>> kardiz = str(sayi) 
+>>> print(kardiz)
+
+23
+>>> print(type(kardiz))
+
+<class 'str'> 
+
+
+Peki acaba hangi durumlarda bunun tersini yapmamiz, yani sayilari karakter dizilerine çevirmemiz gerekir? 
+
+
+Mesela len() fonksiyonunu anlatirken, bu fonksiyonun sayilarla birlikte kullanilamayacagini söylemistik: 
+
+
+>>> len(12343423432)
+
+Traceback (most recent call last):
+ File "<stdin>", line 1, in <module> 
+TypeError: object of type 'int' has no len() 
+
+Böyle bir durumda str () fonksiyonundan yararlanabilirsiniz: 
+
+>>> sayi = 12343423432 
+>>> kardiz = str (sayi) 
+>>> len (kardiz)
+
+Unutma len () sadece karakter dizileri ile ilgili hesaplama yapar. O yüzden str () ile sayiyi string e donusturduk.
+Ve su sonucu aldik:
+
+>>> len(str(12343423432))
+11 
+
+
+<<< float () >>>
+
+
+Eger bir tam sayiyi veya sayi degerli bir karakter dizisini kayan noktali sayiya dönüstürmek istersek float() adli baska bir 
+dönüstürücüden yararlanacagiz: 
+
+>>> a = 23 
+>>> type(a)
+
+<class 'int'>
+
+>>> float(a)
+
+23.0 
+
+
+Ayni seyi, sayi degerli karakter dizileri üzerine uygulamak da mümkündür: 
+
+>>> b = "23" 
+>>> type(b)
+
+<class 'str'>
+
+>>> float(b)
+
+23.0 
+
+
+<<< complex() >>>
+
+>>> type(12+0j)
+
+<class 'complex'> 
+
+Iste eger herhangibir sayiyi karmasik sayiya dönüstürmeniz gerekirse complex() adli bir fonksiyondan yararlanabilirsiniz.
+
+Örnegin: 
+
+>>> complex(15)
+
+(15+0j) 
+
+### Eger kayan noktali bir sayiyi tam sayiya çevirmek istersek su komutu veriyoruz. Mesela kayan noktali sayimiz, 56.5 olsun: 
+
+>>> int(56.5)
+56 
+
+
+### Dönüstürme islemini sayilar arasinda yapabilecegimiz gibi, sayilar ve karakter dizileri arasindada yapabiliriz. 
+Örnegin su bir karakter dizisidir: 
+
+>>> nesne = "45" 
+
+### Yukaridaki degeri tirnak içinde belirttigimiz için bu deger bir karakter dizisidir. Simdi bunu bir tam sayiya çevirecegiz: 
+
+>>> int(nesne)
+45 
+
+### Dilersek, ayni karakter dizisini kayan noktali sayiya da çevirebiliriz: 
+
+>>> float(nesne)
+45.0 
+
+
+### Hatta bir sayiyi karakter dizisi ne de çevirebiliriz. Bunun için string (karakter dizisi) kelimesinin kisaltmasi olan str
+ifadesini kullanacagiz: 
+
+>>> s = 6547 
+>>> str(s)
+
+'6547' 
+
+### Bir örnek de kayan noktali sayilarla yapalim: 
+
+>>> s = 65.7 
+>>> str(s)
+
+'65.7' 
+
+
+Yalniz sunu unutmayin: Bir karakter dizisinin sayiya dönüstürülebilmesi için o karakter dizisinin sayi degerli olmasi lazim. 
+Yani “45” degerini sayiya dönüstürebiliriz. Çünkü “45” degeri, tirnaklardan ötürü bir karakter dizisi de olsa, netice de sayi
+degerli bir karakter dizisidir. Ama mesela“ elma” karakter dizisi böyle degildir. Dolayisiyla, söyle bir maceraya girismek bizi
+hüsrana ugratacaktir: 
+
+>>> nesne = "elma" 
+>>> int(nesne)
+
+Traceback (most recent call last):
+ File "<stdin>", line 1, in <module> 
+ValueError: invalid literal for int() with base 10: 'elma' 
+
+
+Bu bölümde dikkatinizi çektigimiz baska bir konuda sayilar ve karakter dizileri arasindaki iliskiydi. input() fonksiyonuyla elde
+edilen çiktinin bir karakter dizisi oldugunu ögrendik. Bildigimiz gibi, aritmetik islemler ancak sayilar arasinda yapilabilir. 
+Dolayisiyla input() fonksiyonuyla gelen karakter dizisini bir sayiyla çarpmaya kalkarsak hata aliyoruz. Burada yapmamiz gereken
+sey, elimizdeki verileri dönüstürmek. Yani input () fonksiyonundan gelen karakter dizisini bir sayiyla çarpmak istiyorsak, öncelikle
+aldigimiz karakter dizisini sayiya dönüstürmemiz gerekiyor. 
+
+Dönüstürme islemleri için kullandigimiz fonksiyonlar sunlardi: 
+
+int() Sayi degerli bir karakter dizisini veya kayan noktali sayiyi tamsayiya (integer)çevirir. 
+
+float() Sayi degerli bir karakter dizisini veya tam sayiyi kayan noktali sayiya (?oat)çevirir. 
+
+str() Bir tam sayi veya kayan noktali sayiyi karakter dizisine (string) çevirir. 
+
+complex() Herhangi bir sayiyi veya sayi degerli karakter dizisini karmasik sayiya (complex)çevirir.
+
+
+Önceki derslerimizin birinde verdigimiz dogalgaz faturasi hesaplayan programi hatirlarsiniz.
+
+Iste artik input() fonksiyonu sayesinde bu dogalgaz faturasi hesaplama programini da daha ilginç bir hale getirebiliriz: 
+
+#Her bir ayin kaç gün çektigini tanimliyoruz 
+
+ocak = mart = mayis = temmuz = agustos = ekim = aralik = 31 
+nisan = haziran = eylül = kasim = 30 
+subat = 28
+
+#Dogalgazin vergiler dahil metreküp fiyati 
+birimFiyat = 0.79
+
+#Kullanici ayda ne kadar dogalgaz tüketmis? 
+aylikSarfiyat = input("Aylik dogalgaz sarfiyatinizi metreküp olarak giriniz: ")
+
+#Kullanici hangi aya ait faturasini ögrenmek istiyor? 
+dönem = input("""Hangi aya ait faturayi hesaplamak istersiniz? (Lütfen ay adini tamami küçük harf olacak sekilde giriniz)\n""")
+
+#Yukaridaki input() fonksiyonundan gelen veriyi #Python'in anlayabilecegi bir biçime dönüstürüyoruz 
+ay = eval(dönem)
+
+#Kullanicinin günlük dogalgaz sarfiyati 
+günlükSarfiyat = int(aylikSarfiyat) / ay
+
+#Fatura tutari 
+fatura = birimFiyat * günlükSarfiyat * ay
+
+print("günlük sarfiyatiniz: \t", günlükSarfiyat, " metreküp\n", 
+"tahmini fatura tutari: \t", fatura, " TL", sep="") 
+
+
+<<< eval()veexec()Fonksiyonlari >>>
+
+eval () SEYTANI GÜÇLERI OLAN BIR FONKSIYONDUR! 
+
+Dilerseniz ise basit bir eval() örnegi vererek baslayalim: 
+
+print(""" Basit bir hesap makinesi uygulamasi.
+
+Isleçler:
+
++ toplama 
+- çikarma 
+* çarpma 
+/ bölme
+
+Yapmak istediginiz islemi yazip ENTER tusuna basin. 
+(Örnegin 23 ve 46 sayilarini çarpmak için 23 * 46 
+yazdiktan sonra ENTER tusuna basin.) """)
+
+veri = input("Isleminiz: ") 
+hesap = eval(veri)
+
+print(hesap) 
+
+
+### Ingilizce de evaluate diye bir kelime bulunur. Bu kelime,‘degerlendirmeye tabi tutmak, isleme sokmak, islemek’gibi 
+anlamlar tasir.Iste eval() fonksiyonundaki eval kelimesi bu evaluate kelimesinin kisaltmasidir. Yani bu fonksiyonun görevi,
+kendisine verilen karakter dizilerini degerlendirmeye tabi tutmak yada islemektir.
+ 
+### Aslinda yukaridaki örnek programi çalistirdigimiz da bu sorunun yanitini kendi kendimize verebiliyoruz. Bu programi 
+çalistirarak, “Isleminiz: “ifadesinden sonra, örnegin, 45 * 76 yazip Enter tusuna basarsak programimiz bize 3420 çiktisi 
+verecektir. Yani programimiz hesap makinesi islevini yerine getirip 45 sayisi ile 76 sayisini çarpacaktir. Dolayisiyla, 
+yukaridaki programi kullanarak her türlü aritmetik islemi yapabilirsiniz. Hatta bu program, son derece karmasik aritmetik 
+islemlerin yapilmasina dahi müsaade eder.
+
+Peki programimiz bu islevi nasil yerine getiriyor? Isterseniz kodlarin üzerinden tektek geçelim. Öncelikle programimizin
+en basina kullanim kilavuzuna benzer bir metin yerlestirdik ve bu metni print() fonksiyonu yardimiyla ekrana bastik.
+
+Daha sonra kullanicidan alacagimiz komutlari veri adli bir degiskene atadik. Tabii ki kullaniciyla iletisimi her zaman 
+oldugu gibi input() fonksiyonu yardimiyla sagliyoruz. Ardindan, kullanicidan gelen veriyi eval() fonksiyonu yardimiyla 
+degerlendirmeye tabi tutuyoruz. Yani kullanicinin girdigi komutlari isleme sokuyoruz. 
+
+Örnegin, kullanici 46 / 2 gibi bir veri girdiyse, biz eval() fonksiyonu yardimiyla bu 46 / 2 komutunu isletiyoruz. Bu 
+islemin sonucunu da hesap adli baska bir degisken içinde depoluyoruz. 
+
+Eger burada eval() fonksiyonunu kullanmazsak, programimiz, kullanicinin girdigi 45 * 76 komutunu hiçbir isleme sokmadan 
+dümdüz ekrana basacaktir.Yani: 
+
+
+print(""" Basit bir hesap makinesi uygulamasi.
+
+Isleçler:
+
++ toplama 
+- çikarma 
+* çarpma 
+/ bölme
+
+Yapmak istediginiz islemi yazip ENTER tusuna basin. 
+(Örnegin 23 ve 46 sayilarini çarpmak için 23 * 46 
+yazdiktan sonra ENTER tusuna basin.) """)
+
+veri = input("Isleminiz: ")
+
+print(veri) 
+
+Eger programimizi yukaridaki gibi, eval() fonksiyonu olmadan yazarsak, kullanicimiz 45 * 76 gibi bir komut girdiginde 
+alacagi cevap dümdüz bir 45*76 çiktisi olacaktir. Iste eval() fonksiyonu, kullanicinin girdigi her veriyi bir Python komutu
+olarak algilar ve bu veriyi isleme sokar. Yani 45 * 76 gibi birsey gördügünde, bu seyi dogrudan ekrana yazdirmak yerine, 
+islemin sonucu olan 3420 sayisini verir. 
+
+
+eval() fonksiyonunun, yukarida anlattigimiz özelliklerini okuduktans onra, ‘Ne güzel bir fonksiyon! Her isimi görür bu!’ 
+dediginizi duyar gibiyim. Ama aslinda durum hiçde öyle degil. Neden mi? Simdi yukaridaki programi tekrar çalistirin ve 
+“Isleminiz: “ifadesinden sonra su cevabi verin: 
+
+print("Merhaba Python!") 
+
+Bu komut söyle bir çikti vermis olmali: 
+
+Merhaba Python! None 
+
+Gördügünüz gibi, yazdigimiz program, kullanicinin girdigi Python komutunun isletilmesine sebep oldu.Bu noktada, ‘Eee, ne
+olmus!’ demis olabilirsiniz. Gelin birde suna bakalim. Simdi programi tekrar çalistirip su cevabi verin.
+
+
+open("deneme.txt", "w") 
+
+Bu cevap, bilgisayarinizda deneme.txt adli bir dosya olusturulmasina sebep oldu. Belki farkindasiniz, belki farkinda 
+degilsiniz, ama aslinda su anda kendi yazdiginiz program sizin kontrolünüzden tamamen çikti. Siz aslinda bir hesap makinesi
+programi yazmistiniz. Ama eval() fonksiyonu nedeniyle kullaniciya rastgele Python komutlarini çalistirma imkani verdiginiz
+için programiniz sadece aritmetik islemleri hesaplamak için kullanilmayabilir. Böyle bir durumda kötü niyetli (ve bilgili)
+bir kullanici size çok büyük zarar verebilir. Mesela kullanicinin, yukaridaki programa söyle bir cevap verdigini düsünün: 
+
+__import__("os").system("dir")
+
+
+Artik bu asamadan sonra bu programi seytani bir amaca yönelik olarak kullanmak tamamen programi kullanan kisiye kalmis...
+
+
+Eger SQL Injection kavramini biliyorsaniz, yukaridaki kodlarin yol açtigi güvenlik açigini gayet iyi anlamis olmalisiniz. 
+
+Zaten internet üzerinde yaygin bir sekilde kullanilan ve web sitelerini hedef alan SQL Injection tarzi saldirilarda ayni mantik
+üzerinden gerçeklestiriliyor. SQL Injection metoduyla bir websitesine saldiran cracker‘lar, o websitesini programlayan kisinin 
+(çogunlukla farkinda olmadan) kullaniciya verdigi rastgele SQL komutu isletme yetkisini kötüye kullanarak gizli ve özel bilgileri
+ele geçirebiliyorlar. Örnegin SQL Injection metodu kullanilarak, bir websitesine ait veri tabaninin içerigi tamamen silinebilir.
+Ayni sekilde, yukaridaki eval() fonksiyonu da kullanicilariniza rastgele Python komutlarini çalistirma yetkisi verdigi için kötü
+niyetli bir kullanicinin programiniza sizmasina yol açabilecek potansiyele sahiptir. 
+
+Peki eval() fonksiyonunu asla kullanmayacakmiyiz? Elbette kullanacagiz. Bu fonksiyonun kullanimini gerektiren durumlarla da 
+karsilasabilirsiniz. Ama sunu asla aklinizdan çikarmayin: eval()fonksiyonu her ne kadar son derece yetenekli ve güçlü bir araç
+da olsa yanlis ellerde yikici sonuçlar dogurabilir. Program yazarken, eger eval() kullanmanizi gerektiren bir durumla karsi 
+karsiya oldugunuzu düsünüyorsaniz, bir kez daha düsünün. eval()ile elde edeceginiz etkiyi muhtemelen baska ve çok daha iyi 
+yöntemlerle de elde edebilirsiniz. Üstelik performans açisindan eval() pek iyi bir tercih degildir,çünkü bu fonksiyon (çogu 
+durumda farketmesenizde) aslinda yavas çalisir. O yüzden,eval () fonksiyonunu kullanacaginiz zaman, bunun arti ve eksilerini çok
+iyi tartin: Bu fonksiyonu kullanmak size ne kazandiriyor,ne kaybettiriyor? Ayrica eval() fonksiyonu kullanilacagi zaman, 
+kullanicidan gelen veri bu fonksiyona parametre olarak verilmeden önce siki bir kontrolden geçirilir. Yani kullanicinin girdigi
+veri eval()araciligiyla dogrudan degerlendirmeye tabi tutulmaz.Araya bir kontrol mekanizmasi yerlestirilir. Örnegin, 
+yukaridaki hesap makinesi programinda kullanicinin girecegi verileri sadece sayilar ve isleçlerle sinirlandirabilirsiniz.
+Yani kullanicinizin, izin verilen degerler harici bir deger girmesini engelleyebilirsiniz. Bu durumu somutlastirmak için söyle 
+bir diyagram çizebiliriz: 
+
+
+VERI >>> KONTROL >>> eval () >>> CIKTI
+
+
+Python’da eval() fonksiyonuna çok benzeyen exec() adli baska bir fonksiyon daha bulunur. eval()ile yapamadigimiz bazi seyleri 
+exec()ile yapabiliriz. Bu fonksiyon yardimiyla, karakter dizileri içindeki çok kapsamli Python kodlarini isletebilirsiniz. 
+Örnegin eval() fonksiyonu bir karakter dizisi içindeki degisken tanimlama islemini yerine getiremez. Yani eval() ile söyle 
+birsey yapamazsiniz: 
+
+>>> eval("a = 45") 
+Ama exec() ile böyle bir islem yapabilirsiniz: >>> exec("a = 45") Böylece a adli bir degisken tanimlamis olduk. 
+
+Kontrol edelim: 
+
+>>> print(a)
+
+45 eval() ve exec() fonksiyonlari özellikle kullanicidan alinan verilerle dogrudan islem yapmak gereken durumlarda isinize yarar.
+Örnegin bir hesap makinesi yaparken eval() fonksiyonundan yararlanabilirsiniz. Ayni sekilde mesela insanlara Python programlama 
+dilini ögreten bir program yaziyorsaniz exec() fonksiyonunu söyle kullanabilirsiniz:
+
+
+
+d1 = """
+
+Python'da ekrana çikti verebilmek için print() adli bir fonksiyondan yararlaniyoruz.
+Bu fonksiyonu söyle kullanabilirsiniz:
+
+>>> print("Merhaba Dünya")
+
+Simdi de ayni kodu siz yazin!
+
+>>> """
+
+girdi = input(d1)
+
+exec(girdi)
+
+d2 = """
+
+Gördügünüz gibi print() fonksiyonu, kendisine parametre olarak verilen degerleri ekrana basiyor.
+
+Böylece ilk dersimizi tamamlamis olduk. Simdi bir sonraki dersimize geçebiliriz."""
+
+print(d2) 
+
+
+Burada exec() ile yaptigimiz isi eval() ile de yapabiliriz. Ama mesela eger bir sonraki derste ‘Python’ da degiskenler’konusunu 
+ögretecekseniz, eval() yerine exec() fonksiyonunu kullanmak durumunda kalabilirsiniz. eval() fonksiyonunu anlatirken güvenlik ile 
+ilgili olarak söyledigimiz her sey exec() fonksiyonu içinde geçerlidir.Dolayisiyla bu iki fonksiyonu çok dikkatli  birsekilde 
+kullanmaniz ve bu fonksiyonlarin dogurdugu güvenlik açiginin bilincinde olmaniz gerekiyor. 
+
+
+<<< format () Metodu >>>
+
+
+Karakter dizisi biçimlendirme’ islemleri için Python bize çok faydali bir araç sunuyor.Bu aracin adi format().
+
+#Öncelikle kullanicidan bir internet adresi girmesini istiyoruz 
+url = input("Lütfen ulasmak istediginiz sitenin adresini yazin: ")
+
+#Simdi de bu adresin bulunamadigi konusunda kullaniciyi bilgilendiriyoruz 
+print("Hata! Google Chrome {} sitesini bulamadi".format(url)) 
+
+
+Birde bulunamayan internet adresini tirnak içine alalim: 
+
+print("Hata! Google Chrome '{}' sitesini bulamadi".format(url)) 
+
+Görüyorsunuz ya, biraz önce karakter dizisi birlestirme yöntemini kullanarak gerçeklestirdigimiz islemi, çok daha basit bir yolla 
+gerçeklestirme imkani sunuyor bize bu format()denen araç... 
+
+
+Yoksa kendimiz elle bu fonksiyonu yazacaktik.
+
+url = input("Lütfen ulasmak istediginiz sitenin adresini yazin: ")
+print("Hata! Google Chrome", url, "sitesini bulamadi") 
+
+yada 
+
+url = input("Lütfen ulasmak istediginiz sitenin adresini yazin: ")
+print("Hata! Google Chrome", "'" + url + "'", "sitesini bulamadi") yazacaktik.
+
+Peki format() nasil çalisiyor? Bunu anlamak için su basit örneklere bir bakalim: 
+
+>>> print("{} ve {} iyi bir ikilidir".format("Python", "Django"))
+
+'Python ve Django iyi bir ikilidir'
+
+>>> print("{} {}'yi seviyor!".format("Ali", "Ayse"))
+
+'Ali Ayse'yi seviyor!'
+
+>>> print("{} {} yasinda bir {}dur".format("Ahmet", "18", "futbolcu"))
+
+'Ahmet 18 yasinda bir futbolcudur' 
+
+
+Elbette bu örnekleri söylede yazabilirdik: 
+
+>>> metin = "{} ve {} iyi bir ikilidir" 
+>>> metin.format("Python", "Django")
+
+'Python ve Django iyi bir ikilidir'
+
+>>> metin = "{} {}'yi seviyor!" 
+>>> metin.format("Ali", "Ayse")
+
+'Ali Ayse'yi seviyor!'
+
+>>> metin = "{} {} yasinda bir {}dur" 
+>>> metin.format("Ahmet", "18", "futbolcu")
+
+'Ahmet 18 yasinda bir futbolcudur' 
+
+
+Burada taslak metni dogrudan format() metoduna parametre olarak vermeden önce bir degiskene atadik.Böylece bu metni daha kolay 
+bir sekilde kullanabildik. Bu örneklerin, format() denen araci anlamak konusunda size epey ?kir verdigini zannediyorum. Ama 
+isterseniz bu aracin ne oldugunu ve nasil çalistigini daha ayrintili olarak incelemeye geçmeden önce baska bir örnek daha verelim. 
+Varsayalim ki kullanicidan aldigi bilgiler dogrultusunda, özel bir konu üzerine dilekçe olusturan bir program yazmak istiyorsunuz.
+ 
+Dilekçe taslagimiz su sekilde olsun: 
+
+Varsayalim ki kullanicidan aldigi bilgiler dogrultusunda, özel bir konu üzerine dilekçe olusturan bir program yazmak istiyorsunuz. 
+
+Dilekçe taslagimiz su sekilde olsun: 
+								tarih:
+T.C. 
+... ÜNIVERSITESI 
+... Fakültesi Dekanligina
+
+
+Fakülteniz ..........Bölümü ......... numarali ögrencisiyim. Ekte sundugum belgede belirtilen mazeretim geregince
+....... Egitim-Ögretim Yili ......... yariyilinda ögrenime ara izni (kayit dondurma) istiyorum.
+
+Bilgilerinizi ve geregini arz ederim.
+
+Imza
+
+Ad-Soyadi : 
+T.C. Kimlik No. : 
+Adres : 
+Tel. 
+Ekler : 
+
+
+Amaciniz bu dilekçedeki bosluklara gelmesi gereken bilgileri kullanicidan alip, eksiksiz bir dilekçe ortaya çikarmak. Kullanicidan 
+bilgi alma kismi kolay. input() fonksiyonunu kullanarak gerekli bilgileri kullanicidan alabilecegimizi biliyorsunuz: 
+
+tarih = input("tarih: ") 
+üniversite = input("üniversite adi: ") 
+fakülte = input("fakülte adi: ") 
+bölüm = input("bölüm adi: ") 
+ögrenci_no = input("ögrenci no. :") 
+ögretim_yili = input("ögretim yili: ") 
+yariyil = input("yariyil: ") 
+ad = input("ögrencinin adi: ") 
+soyad = input("ögrencinin soyadi: ") 
+tc_kimlik_no = input("TC Kimlik no. :") 
+adres = input("adres: ") 
+tel = input("telefon: ") 
+ekler = input("ekler: ") 
+
+
+Bilgileri kullanicidan aldik. Peki ama bu bilgileri dilekçe taslagi içindeki bosluklara nasil yerlestirecegiz? Su ana kadar 
+ögrendigimiz print() fonksiyonunu ve \t ve\n gibi kaçis dizilerini kullanarak istediginiz çiktiyi elde etmeyi deneyebilirsiniz. 
+
+Ama denediginizde sizde göreceksiniz ki, bu tür yöntemleri kullanarak yukaridaki dilekçe taslagini doldurmak inanilmaz zor ve 
+vakit alici olacaktir. Halbuki bunlarin hiçbirine gerek yok.Çünkü Python bize bu tür durumlarda kullanilmak üzere çok pratik bir 
+araç sunuyor.Simdi çok dikkatlice inceleyin su kodlari: 
+
+
+dilekçe = """
+								tarih: {}
+T.C. 
+{} ÜNIVERSITESI 
+{} Fakültesi Dekanligina
+
+
+Fakülteniz {} Bölümü {} numarali ögrencisiyim. Ekte sundugum belgede belirtilen mazeretim geregince {} Egitim-Ögretim Yili
+{}. yariyilinda ögrenime ara izni (kayit dondurma) istiyorum.
+
+Bilgilerinizi ve geregini arz ederim. 
+
+		Imza
+
+
+Ad : {} 
+Soyad : {} 
+T.C. Kimlik No. : {} 
+Adres : {} 
+Tel. : {} 
+Ekler : {} """
+
+
+tarih = input("tarih: ") 
+üniversite = input("üniversite adi: ") 
+fakülte = input("fakülte adi: ") 
+bölüm = input("bölüm adi: ") 
+ögrenci_no = input("ögrenci no. :") 
+ögretim_yili = input("ögretim yili: ") 
+yariyil = input("yariyil: ") 
+ad = input("ögrencinin adi: ") 
+soyad = input("ögrencinin soyadi: ") 
+tc_kimlik_no = input("TC Kimlik no. :") 
+adres = input("adres: ") 
+tel = input("telefon: ") 
+ekler = input("ekler: ")
+
+print(dilekçe.format(tarih, üniversite, fakülte, bölüm, 
+	ögrenci_no, ögretim_yili, yariyil, 
+	ad, soyad, tc_kimlik_no, 
+	adres, tel, ekler)) 
+
+
+
+Bu kodlara (ve bundan önceki örneklere) bakarak birkaç tespitte bulunalim: 
+
+1.Taslak metinde kullanicidan alinacak bilgilerin oldugu yerlere birer {} isareti yerlestirdik. 
+2.Taslaktaki eksiklikleri tamamlayacak verileri input() fonksiyonu yardimiyla kullanicidan tektek aldik. 
+3.Son olarak, print() fonksiyonu yardimiyla metni tam bir sekilde ekrana çikti olarak verdik.
+
+Simdi son tespitimizi biraz açiklayalim. Gördügünüz gibi, print() fonksiyonu içinde dilekçe.format() gibi bir yapi var. 
+Burada dilekçe degiskenine nokta isareti ile baglanmis format() adli,fonksiyon benzeri bir araç görüyoruz. Bu araca 
+teknik dilde‘metot’ adi verilir. format() metodunun parantezleri içinde ise, kullanicidan alip birer degiskene 
+atadigimiz veriler yer aliyor. Dilerseniz yukarida olan biteni daha net anlayabilmek için bu konunun basina verdigimiz 
+örneklere geri dönelim. 
+
+Ilk olarak söyle bir örnek vermistik:
+
+#Öncelikle kullanicidan bir internet adresi girmesini istiyoruz 
+url = input("Lütfen ulasmak istediginiz sitenin adresini yazin: ")
+
+#Simdi de bu adresin bulunamadigi konusunda kullaniciyi bilgilendiriyoruz 
+print("Hata! Google Chrome {} sitesini bulamadi".format(url)) 
+
+Burada kullanicinin girecegi internet adresinin yerini tutmasi için {} isaretlerinden yararlanarak söyle bir karakter
+dizisi olusturduk: 
+
+"Hata! Google Chrome {} sitesini bulamadi"
+
+Gördügünüz gibi, {} isareti karakter dizisi içinde URL’nin gelecegi yeri tutuyor. Bu{} isaretinin yerine neyin gelecegini 
+format() metodunun parantezleri içinde belirtiyoruz. 
+
+Dikkatlice bakin: 
+
+print("Hata! Google Chrome {} sitesini bulamadi".format(url))
+
+
+Elbette eger istersek yukaridaki örnegi söylede yazabilirdik: 
+
+url = input("Lütfen ulasmak istediginiz sitenin adresini yazin: ")
+
+#Kullaniciya gösterilecek hata için bir taslak metin olusturuyoruz 
+hata_taslagi = "Hata! Google Chrome {} sitesini bulamadi"
+
+print(hata_taslagi.format(url))
+
+Burada hata metnini içeren karakter dizisini dogrudan format() metoduna baglamak yerine, bunu bir degiskene atayip, 
+format() metodunu bu degiskene bagladik. Bunun disinda su örnekleri de vermistik:
+
+ 
+>>> metin = "{} ve {} iyi bir ikilidir" 
+>>> metin.format("Python", "Django")
+
+'Python ve Django iyi bir ikilidir
+
+>>> metin = "{} {}'yi seviyor!" 
+>>> metin.format("Ali", "Ayse")
+
+'Ali Ayse'yi seviyor!'
+
+>>> metin = "{} {} yasinda bir {}dur"
+>>> metin.format("Ahmet", "18", "futbolcu")
+
+'Ahmet 18 yasinda bir futbolcudur' 
+
+
+Buradada, gördügünüz gibi, öncelikle bir karakter dizisi tanimliyoruz. Bu karakter dizisi içindeki degisken degerleri ise 
+{} isaretleri ile gösteriyoruz. Daha sonra format() metodunu alip bu karakter dizisine bagliyoruz. Karakter dizisi 
+içindeki{} isaretleri ile gösterdigimiz yerlere gelecek degerleride format() metodunun parantezleri içinde gösteriyoruz.
+ 
+Yalniz burada suna dikkat etmemiz lazim: 
+
+Karakter dizisi içinde kaç tane{} isareti varsa, format() metodunun parantezleri içinde de o sayi da deger olmasi 
+gerekiyor. Bu yapinin, yazdigimiz programlarda isimizi ne kadar kolaylastiracagini tahmin edebilirsiniz. 
+
+Kisa karakter dizilerinde pek belli olmayabilir, ama özellikle çok uzun ve bosluklu karakter dizilerini biçimlendirirken 
+format() metodunun hayat kurtardigina kendiniz de sahit olacaksiniz. Ilerleyen derslerimizde format() metodunu ve 
+karakter dizisi biçimlendirme konusunu çok daha ayrintili bir sekilde inceleyecegiz. 
+Ancak yukarida verdigimiz bilgiler format() metodunu verimli bir sekilde kullanabilmenizi saglamaya yetecek düzeydedir.
+
+
+
+<<<<< KOSUL DEYIMLERI >>>>>
+
+Python programlama dilinde kosullu durumlari belirtmek için üç adet deyimden yararlaniyoruz: 
+
+• if 
+• elif 
+• else
+
+
+<<< IF >>>
+
+Ingilizce bir kelime olan ‘if‘ ,Türkçede ‘eger’ anlamina gelir. Anlamindan da çikarabilecegimiz gibi, bu kelime bir kosul 
+bildiriyor. Yani ‘eger birsey falanca ise... ‘yada‘ eger birsey ?lanca ise...‘gibi...
+
+Iste biz Python’da bir kosula baglamak istedigimiz durumlari if deyimi araciligiyla gösterecegiz.
+
+Gelin isterseniz bu deyimi nasil kullanacagimiza dair ufacik bir örnek vererek ise baslayalim: 
+
+Öncelikle elimizde söyle bir degisken olsun: 
+
+n = 255 
+
+Yukari da verdigimiz degiskenin degerinin bir karakter dizisi degil, aksine bir sayi oldugunu görüyoruz. Simdi bu degiskenin
+degerini sorgulayalim: 
+
+if n > 10: 
+
+Burada sayinin 10’dan büyük olup olmadigina bakiyoruz. Hepimizin bildigi ‘büyüktür’ isareti Python’da da aynen bildigimiz
+sekilde kullaniliyor. Mesela ‘küçüktür’ demek isteseydik, < isaretini kullanacaktik. Isterseniz hemen surada araya girip bu 
+isaretleri yeniden hatirlayalim:
+
+Isleç		Anlami 
+> 		büyüktür 
+< 		küçüktür 
+>= 		büyük esittir 
+<= 		küçük esittir 
+== 		esittir 
+!= 		esit degildir
+
+
+En sondaki ‘esittir’ (==) ve ‘esit degildir’ (!=) isaretleri biraz degisik gelmis olabilir. 
+
+Burada ‘esittir’ isaretinin = olmadigina dikkat edin. Python’da = isaretini deger atama islemleri için kullaniyoruz. 
+== isaretini ise iki adet degerin birbirine esit olup olmadigini denetlemek için...
+
+Mesela: 
+>>> a = 26 
+
+Burada degeri 26 olana adli bir degisken belirledik. Yani a degiskenine deger olarak 26 sayisini atadik. Ayrica burada, deger
+atama isleminin ardindan Enter tusuna bastiktan sonra Python hiçbirsey yapmadan bir alt satira geçti.
+
+
+>>> a == 26
+True 
+
+Burada ise yaptigimiz sey a degiskeninin degerinin 26 olup olmadigini sorgulamak. 
+
+a == 26 komutunu verdikten sonra Python bize True diye bir cikti verdi. Bu çiktinin anlamini biraz sonra ögrenecegiz. Ama
+simdi isterseniz konuyu daha fazla dagitmayalim. Biz simdilik sadece = ve == isaretlerinin birbirinden tamamen farkli anlamlara 
+geldigini bilelim yeter.
+
+
+if n > 10: Bu ifadeyle Python’a söyle birsey demis oluyoruz: 
+
+Eger n sayisinin degeri 10’dan büyükse... Burada kullandigimiz isaretlere dikkat edin. En sonda bir adet ":" isaretinin oldugunu
+gözden kaçirmiyoruz. Bu tür isaretler Python için çok önemlidir. Bunlari yazmayi unutursak Python gözümüzün yasina bakmayacaktir.
+Dedik ki, if n > 10: ifadesi, ‘eger n degiskeninin degeri 10’dan büyükse...’ anlamina gelir. Bu ifadenin eksik oldugu apaçik 
+ortada. Yani belli ki bu cümlenin bir de devami olmasi gerekiyor. Ohal de bizde devamini getirelim: 
+
+if n > 10: 
+print("sayi 10'dan büyüktür!")
+
+
+Burada çok önemli bir durumla karsi karsiyayiz. Dikkat ederseniz, ikinci satiri ilk satira göre girintili yazdik. Elbette bunu
+sirinlik olsun diye yapmadik. Python programlama dilinde girintiler çok büyük önem tasir. Hatta ne kadarlik bir girinti verdiginiz 
+bile önemlidir. Eger Python kodlarina duyarli bir metin düzenleyici kullaniyorsaniz, kullandiginiz metin düzenleyici çogu durumda
+sizin yerinize uygun bir sekilde girintilemeyi yapacaktir. Mesela IDLE adli gelistirme ortamini kullananlar, ilk satirdaki : 
+isaretini koyup Enter tusuna bastiklarinda otomatik olarak girinti verildigini fark edeceklerdir. Eger kullandiginiz metin 
+düzenleyici, satirlari otomatik olarak girintilemiyorsa sizin bu girintileme islemini elle yapmaniz gerekecektir. Yalniz elle 
+girintilerken, ne kadar girinti verecegimize dikkat etmeliyiz. Genel kural olarak 4 boslukluk bir girintileme uygun olacaktir. 
+Girintileme islemini klavyedeki sekme (Tab) tusuna basarak dayapabilirsiniz. Ama ayni program içinde sekmelerle bosluklari 
+karistirmayin. Yani eger girintileme islemini klavyedeki bosluk (Space) tusuna basarak yapiyorsaniz, program boyunca ayni sekilde yapin.
+(Ben size girinti verirken Tab tusu yerine Space tusunu kullanmanizi tavsiye ederim). Kisaca söylemek gerekirse; Python’da 
+girintileme ve girintileme de tutarlilik çok önemlidir.
+
+Özellikle büyük programlarda, girintilemeler açisindan tutarsizlik gösterilmesi programin çalismamasina sebep olabilir. 
+
+
+Eger yukaridaki if blogunu bir metin düzenleyici içine degilde dogrudan etkilesimli kabuga yazmissaniz bazi seyler dikkatinizi çekmis
+olmali. Etkilesimli kabukta if sayi > 10: satirini yazip Enter tusuna bastiginizda söylebir görüntüyle karsilasmis olmalisiniz: 
+
+>>> if n > 10: ... 
+
+Dikkat ederseniz, >>> isareti, ... isaretine dönüstü. Eger bu noktada herhangi birsey yazmadan Enter tusuna basacak olursaniz 
+Python size söyle bir hata mesaji verecektir: 
+
+File "<stdin>", line 2 ^ 
+IndentationError: expected an indented block 
+
+Hata mesajindada söylendigi gibi, Python bizden girintilenmis bir blok beklerken, biz onun bu beklentisini karsilamamisiz. 
+Dolayisiyla bize yukaridaki hata mesajini göstermis....isaretini gördükten sonra yapmamiz gereken sey,dört kez bosluk (Space) 
+tusuna basarak girinti olusturmak ve if blogunun devamini yazmak olmaliydi. Yani söyle: 
+
+>>> if n > 10: 
+... print("sayi 10'dan büyüktür!") 
+... 
+
+Gördügünüz gibi, print () fonksiyonunu yazip Enter tusuna bastiktan sonra yine... isaretini gördük. Python burada bizden yeni 
+bir satir daha bekliyor. Ama bizim yazacak baska bir kodumuz olmadigi için tekrar Enter tusuna basiyoruz ve nihai olarak söyle 
+bir görüntü elde ediyoruz: 
+
+>>> if n > 10: 
+... print("sayi 10'dan büyüktür!") 
+... 
+sayi 10'dan büyüktür! 
+>>>
+
+Degiskeni biz belirlemek yerine kullaniciya belirletecegiz: 
+
+sayi = int(input("Bir sayi giriniz: "))
+
+if sayi > 10: 
+	print("Girdiginiz sayi 10'dan büyüktür!")
+
+if sayi < 10: 
+	print("Girdiginiz sayi 10'dan küçüktür!")
+
+if sayi == 10: 
+	print("Girdiginiz sayi 10'dur!") 
+
+
+Gördügünüz gibi, artarda üç adet if blogu kullandik. Bu kodlara göre,eger kullanicinin girdigi sayi 10‘dan büyükse, ilk if 
+blogu isletilecek; eger sayi 10‘dan küçükse ikinci if blogu isletilecek; eger sayi10’a esitise üçüncü if blogu isletilecektir. 
+Peki ya kullanici muziplik yapip sayi yerine harf yazarsa ne olacak? Böyle bir ihtimal için programimiza herhangi bir 
+denetleyici yerlestirmedik. Dolayisiyla eger kullanici sayi yerine harf girerse programimiz hata verecek, yani çökecektir.
+
+ 
+Yukaridaki örnekte input() ile gelen karakter dizisini, int () fonksiyonu yardimiyla bir sayiya dönüstürdügümüze dikkat edin. 
+Kullanicidan gelen veriyi büyüklük - küçüklük ölçütüne göre inceleyecegimiz için, gelen veriyi bir sayiya dönüstürmemiz gerekiyor.
+
+Elbette yukaridaki dönüstürme islemini söylede yapabilirdik: 
+
+sayi = input("Bir sayi giriniz: ") 
+sayi = int(sayi)  
+
+
+Burada önce input() fonksiyonuyla veriyi aldik,daha sonra bu veriyi ayri bir yerde sayiya dönüstürüp tekrar sayi adli degiskene 
+atadik. 
+
+if deyimlerini kullanici adi veya parola denetlerkende kullanabiliriz. Mesela söyle bir program taslagi yazabiliriz:
+
+
+print (""" Dünyanin en gelismis e.posta hizmetine 
+hosgeldiniz. Yalniz hizmetimizden yararlanmak için 
+önce sisteme giris yapmalisiniz. 
+""")
+
+parola = input("Parola: ")
+
+if parola == "12345678": 
+	print("Sisteme Hosgeldiniz!")
+
+
+Mantik olarak bunun tersini yapmakda mümkündür. 
+
+Yani: 
+
+if parola != "12345678": 
+	print("Ne yazik ki yanlis parola girdiniz!") 
+
+Burada ise bir önceki örnegin mantigini ters çevirdik. Önceki örnekte parola degiskeni “12345678” adli karakter dizisine 
+esitse(if parola == "12345678") bir islem yapiyorduk. Yukaridaki örnekte ise parola degiskeni “12345678” adli karakter dizisine 
+esit degilse(if parola != "12345678") bir islem yapiyoruz. 
+
+
+Daha öncede söyledigimiz gibi,if deyimi disinda Python’da kosullu durumlari ifade etmek için kullandigimiz, elif ve else adli iki 
+deyim daha vardir. Bunlar if ile birlikte kullanilirlar. Gelin isterseniz bu iki deyimden, adi elif olana bakalim.
+
+
+<<< ELIF >>>
+
+
+Python’da, if deyimleriyle birlikte kullanilan ve yine kosul belirten bir baska deyimde elif deyimidir.Buna söyle bir örnek 
+verebiliriz: 
+
+yas = int(input("Yasiniz: "))
+
+if yas == 18: 
+	print("18 iyidir!")
+
+elif yas < 0: 
+	print("Yok canim, daha neler!...")
+
+elif yas < 18: 
+	print("Genç bir kardesimizsin!")
+
+elif yas > 18: 
+	print("Eh, artik yas yavas yavas kemale eriyor!") 
+
+Yukaridaki örnegi söyle yazmayida deneyebilirsiniz: 
+
+yas = int(input("Yasiniz: "))
+
+if yas == 18:
+	print("18 iyidir!")
+if yas < 0: 
+	print("Yok canim, daha neler!...")
+if yas < 18: 
+	print("Genç bir kardesimizsin!")
+if yas > 18: 
+	print("Eh, artik yas yavas yavas kemale eriyor!")
+
+Bu iki programinda ayni islevi gördügünü düsünebilirsiniz. Ancak ilk bakista pek belli olmasa da, aslinda yukaridaki iki 
+program birbirinden farkli  eger kullanici eksi degerli bir sayi girerse hem if yas < 0 blogu, hemde if yas < 18 blogu 
+çalisacaktir. Isterseniz yukaridaki programi çalistirip, cevap olarak eksi degerli bir sayi verin. Ne demek istedigimiz gayet 
+net anlasilacaktir.
+
+
+Bu durum if ile elif arasindaki çok önemli bir farktan kaynaklanir. 
+
+### Buna göre if bize olasi bütün sonuçlari listeler, elif ise sadece dogru olan ilk sonucu verir. 
+
+Bu soyut tanimlamayi biraz daha somutlastiralim: 
+
+
+a = int(input("Bir sayi giriniz: "))
+
+if a < 100: 
+	print("verdiginiz sayi 100'den küçüktür.")
+if a < 50: 
+	print("verdiginiz sayi 50'den küçüktür.")
+if a == 100: 
+	print("verdiginiz sayi 100'dür.")
+if a > 100: 
+	print("verdiginiz sayi 100'den büyüktür.")
+if a > 150: 
+	print("verdiginiz sayi 150'den büyüktür.") 
+
+
+Yukaridaki kodlari çalistirdigimizda, dogru olan bütün sonuçlar listelenecektir. Yani mesela kullanici 40 sayisini girmisse, 
+ekrana verilecek çikti söyle olacaktir: 
+
+verdiginiz sayi 100'den küçüktür. 
+verdiginiz sayi 50'den küçüktür. 
+
+Burada 40 sayisi hem 100‘den, hemd 50‘den küçük oldugu için iki sonuçta çikti olarak verilecektir. Ama eger yukaridaki kodlari 
+söyle yazarsak: 
+
+a = int(input("Bir sayi giriniz: "))
+
+if a < 100: 
+	print("verdiginiz sayi 100'den küçüktür.")
+elif a < 50: 
+	print("verdiginiz sayi 50'den küçüktür.")
+elif a == 100: 
+	print("verdiginiz sayi 100'dür.")
+elif a > 150: 
+	print("verdiginiz sayi 150'den büyüktür.")
+elif a > 100: 
+	print("verdiginiz sayi 100'den büyüktür.") 
+
+
+Kullanicinin 40 sayisini girdigini varsaydigimizda, bu defa programimimiz yalnizca su çiktiyi verecektir: 
+
+verdiginiz sayi 100'den küçüktür.
+
+Gördügünüz gibi, elif deyimlerini kullandigimiz zaman,ekrana yalnizca dogru olan ilk sonuç veriliyor. Yukarida 40 sayisi hem 
+100‘den hemde 50‘den küçük oldugu halde, Python bu sayinin 100‘den küçük oldugunu görür görmez sonucu ekrana basip, öteki kosul
+bloklarini incelemeyi birakiyor. if deyimlerini arka arkaya siraladigimizda ise, Python bütün olasiliklari tek tek degerlendirip, 
+geçerli olan bütün sonuçlari ekrana döküyor.
+
+Simdiye kadar verdigimiz örneklerdende rahatlikla anlayabileceginiz gibi,ilk kosul blogunda asla elif deyimi kullanilamaz.Bu
+deyimin kullanilabilmesi için kendisinden önce en az bir adet if blogu olmalidir. Yani Python’da kosullu durumlari ifade ederken
+ilk kosul blogumuz her zaman if deyimi ile baslamalidir. 
+
+
+
+<<< ELSE >>>
+
+if ile elif arasindaki farki biliyoruz. Eger if deyimlerini art arda siralayacak olursak, Python dogru olan bütün sonuçlari
+listeleyecektir. Ama eger if deyiminden sonra elif deyimini kullanirsak, Python dogru olan ilk sonucu listelemekle yetinecektir.
+
+Bu bölümde görecegimiz else deyimi, yukaridaki tabloya bambaska bir boyut kazandiriyor.
+
+Ancak her durum için bir if blogu yazmak bir süre sonra yorucu ve sikici olacaktir. Iste bu noktada devreye else deyimi girecek.
+else‘in anlami kabaca sudur: 
+
+Eger yukaridaki kosullarin hiçbiri gerçeklesmezse...
+
+  
+soru = input("Bir meyve adi söyleyin bana:")
+
+if soru == "elma": 
+	print("evet, elma bir meyvedir...")
+
+elif soru == "karpuz": 
+	print("evet, karpuz bir meyvedir...")
+
+elif soru == "armut": 
+	print("evet, armut bir meyvedir...")
+
+else: 
+	print(soru, "gerçekten bir meyve midir?") 
+
+
+
+Burada else deyimi, programimiza su anlami katiyor: Eger kullanici yukarida belirlenen meyve adlarindan hiçbirini girmez, 
+bunlarin yerine bambaska birsey yazarsa, o zaman else blogu içinde belirtilen islemi gerçeklestir. 
+
+
+Dikkat ederseniz yukaridaki kodlarda if deyimlerini art arda siralamak yerine ilk if‘ten sonra elif ile devam ettik. 
+Peki söyle birsey yazarsak ne olur?  
+
+soru = input("Bir meyve adi söyleyin bana:")
+
+if soru == "elma": 
+	print("evet, elma bir meyvedir...")
+
+if soru == "karpuz": 
+	print("evet, karpuz bir meyvedir...")
+
+if soru == "armut": 
+	print("evet, armut bir meyvedir...")
+
+else: 
+	print(soru, "gerçekten bir meyve midir?") 
+
+
+Eger yukarida oldugu gibi if deyimlerini art arda siralar ve son olarakta bir else blogu tanimlarsak, ekrana ilk bakista 
+anlamsiz gibi görünen bir çikti verilecektir: 
+
+evet, elma bir meyvedir... 
+elma gerçekten bir meyve midir? 
+
+Soruya ‘elma’ cevabini verdigimizi düsünelim. Bu durumda, Python ilk olarak ilk if blogunu degerlendirecek ve soruya verdigimiz
+cevap ‘elma’ oldugu için "evet, elma bir meyvedir..." çiktisini verecektir. 
+
+
+if ile elif arasindaki farki anlatirken, hatirlarsaniz art arda gelen if bloklarinda Python’in olasi bütün sonuçlari 
+degerlendirecegini söylemistik. Iste burada da böyle bir durum söz konusu. Gördügünüz gibi, ilk if blogundan sonra yine bir if 
+blogu geliyor. Bu nedenle Python olasi bütün sonuçlari degerlendirebilmek için bloklari okumaya devam edecek ve sorunun cevabi
+'karpuz' olmadigi için ikinci if blogunu atlayacaktir. Sonra ki blok yine bir if blogu oldugu için Python kodlari okumaya devam
+ediyor. Ancak sorunun cevabi‘armut’da olmadigi için, Python sonraki if blogunu da geçiyor ve böylece else bloguna ulasiyor.
+
+ 
+Yukarida verdigimiz örnekteki gibi art arda if deyimlerinin siralanip en sona else deyiminin yerlestirildigi durumlarda else 
+deyimi sadece bir önceki if deyimini dikkate alarak islem yapar. Yani yukaridaki örnekte kullanicinin verdigi cevap ‘armut’ 
+olmadigi için else deyiminin oldugu blok çalismaya baslar. Yukaridaki örnege ‘armut’ cevabini verirseniz ne demek istedigimi
+biraz daha iyi anlayabilirsiniz. ‘armut’ cevabi verilmesi durumunda sadece if soru == "armut" ifadesinin oldugu blok çalisir,
+else blogu ise çalismaz.
+
+Çünkü dedigim gibi, eger else blogundan önce art arda gelen if bloklari varsa, else deyimi yalnizca kendisinden önceki son if 
+blogunu dikkate alir ve sanki yukaridaki örnek söyleymis gibi davranir:
+
+
+if soru == "armut": 
+	print("evet, armut bir meyvedir...")
+else: 
+	print(soru, "gerçekten bir meyve midir?") 
+
+Bu tür durumlarda else deyimi bir önceki if blogundan önce gelen bütün if bloklarini görmezden gelir ve böylece su anlamsiz
+görünen çikti elde edilir: 
+
+evet, elma bir meyvedir... 
+elma gerçekten bir meyve midir? 
+
+Sözün özü,kullanicinin cevabi ‘elma’ oldugu için, yukaridaki çiktida yer alan ilk cümle ilk if blogunun çalismasi sonucu ekrana
+basiliyor. Ikinci cümle ise else blogundan bir önceki if blogu kullanicinin cevabiyla uyusmadigi için ekrana basiliyor. Yalniz 
+bu dedigimizden, else ifadesi if ile birlikte kullanilmaz, anlami çikarilmamali. 
+
+Mesela söyle bir örnek yapilabilir: 
+
+soru = input("Programdan çikmak istediginize emin misiniz? \ 
+Eminseniz 'e' harfine basin : ")
+
+if soru == "e": 
+	print("Güle güle!")
+else: 
+	print("Peki, biraz daha sohbet edelim!") 
+
+Eger yukaridaki örnege bir if blogu daha eklerseniz isler beklediginiz gibi gitmez:
+
+
+soru = input("Programdan çikmak istediginize emin misiniz? \ 
+Eminseniz 'e' harfine basin : ")
+
+if soru == "e": 
+	print("Güle güle!")
+
+if soru == "b": 
+	print("Kararsiz kaldim simdi!")
+
+else: 
+	print("Peki, biraz daha sohbet edelim!") 
+
+
+Bu soruya ‘e’ cevabi verdigimizi düsünelim. Bu cevap ilk if bloguyla uyusuyor ve böylece ekrana Güle güle! çiktisi veriliyor.
+Ilk if blogundan sonra tekrar bir if blogu daha geldigi için Python bütün olasiliklari degerlendirmek amaciyla bloklari 
+okumaya devam ediyor ve cevap ‘b’olmadigi için ikinci if blogunu atliyor ve böylece else bloguna ulasiyor. Bir önceki örnekte
+de söyledigimiz gibi, else blogu art arda gelen if bloklari gördügünde sadece bir önceki if blogunu dikkate aldigi ve 
+kullanicinin cevabida ‘b’ olmadigi için ekrana Peki, biraz daha sohbet edelim! çiktisini veriyor ve ilk bakista tuhaf 
+görünen söyle bir çikti üretiyor: 
+
+Güle güle! 
+Peki, biraz daha sohbet edelim! 
+
+Dolayisiyla, eger programinizda bir else bloguna yer verecekseniz, ondan önce gelen kosullu durumlarin ilkini if ile sonrakileri
+ise elif ile baglayin. 
+
+Yani:
+
+if kosul_1: sonuç_1
+elif kosul_2: sonuç_2
+elif kosul_3: sonuç_3
+else: sonuç_4 
+
+Ama eger else blogundan önce sadece tek bir kosul blogu yer alacaksa bunu if ile baglayin. 
+
+Yani: if kosul_1: sonuç_1
+else: sonuç_2 
+
+
+Bir önceki bölümde elif deyiminin tam olarak ne ise yaradigini anlamamizi saglayacak bir örnek verecegimizi söylemistik. 
+Simdi bu örnege bakalim: 
+
+boy = int(input("boyunuz kaç cm?"))
+if boy < 170: 
+    print("boyunuz kisa")
+elif boy < 180: 
+    print("boyunuz normal")
+else: 
+    print("boyunuz uzun") 
+
+Yukarida yedi satirla hallettigimiz isi sadece if deyimleriyle yapmaya çalisirsaniz bunun ne kadar zor oldugunu göreceksiniz. 
+Diyelimki kullanici ‘165’ cevabini verdi. Python bu 165 sayisinin 170‘ten küçük oldugunu görünce boyunuz kisa cevabini verecek,
+öteki satirlari degerlendirmeyecektir. 165 sayisi, elif ile gösterdigimiz kosullu durumada uygun oldugu halde (165 < 180), 
+kosul ilk blokta karsilandigi için ikinci blok degerlendirmeye alinmayacaktir. Kullanicinin ‘175’ cevabini verdigini varsayalim:
+Python 175 sayisini görünce önce ilk kosula bakacak, verilen 175 sayisinin ilk kosulu karsilamadigini görecektir (175 > 170). 
+Bunun üzerine Python kodlari incelemeye devam edecek ve elif blogunu degerlendirmeye alacaktir. 
+
+175 sayisinin 180‘den küçük oldugunu görüncede çikti olarak boyunuz normal cevabini verecektir. Peki ya kullanici ‘190’ 
+cevabini verirse ne olacak? Python yine önce ilk if bloguna bakacak ve 190 cevabinin bu bloga uymadigini görecektir. 
+
+Dolayisiyla ilk blogu birakip ikinci bloga bakacaktir. 190 cevabinin bu blogada uymadigini görünce, bir sonraki blogu 
+degerlendirmeye alacaktir. Bir sonraki blokta ise else deyimimiz var. Bu bölümde ögrendigimiz gibi, else deyimi, ‘eger 
+kullanicinin cevabi yukaridaki kosullarin hiçbirine uymazsa bu blogu çalistir,’ anlamina geliyor. Kullanicinin girdigi 190 
+cevabi ne birinci ne de ikinci bloktaki kosula uydugu için, normal bir sekilde else blogu isletilecek, dolayisiyla da ekrana
+boyunuz uzun çiktisi verilecektir. 
+
+
+
+<<< ÖRNEK UYGULAMA >>>
+
+
+Diyelim ki sisteme kayit için kullanici adi ve parola belirlenmesini isteyen bir program yaziyorsunuz. Yazacaginiz bu 
+programda, belirlenebilecek kullanici adi ve parolanin toplam uzunlugu 40 karakteri geçmeyecek. 
+
+
+kullanici_adi = input("Kullanici adiniz: ") 
+parola = input("Parolaniz : ")
+
+toplam_uzunluk = len(kullanici_adi) + len(parola)
+
+mesaj = "Kullanici adi ve parolaniz toplam {} karakterden olusuyor!"
+
+print(mesaj.format(toplam_uzunluk))
+
+if toplam_uzunluk > 40: 
+    print("Kullanici adiniz ile parolanizin ", "toplam uzunlugu 40 karakteri geçmemeli!") 
+
+else: print("Sisteme hosgeldiniz!") 
+
+
+
+<<<<< ISLECLER >>>>>
+
+Ingilizce’de operator adi verilen isleçler, saginda ve solunda bulunan degerler arasinda bir iliski kuran isaretlerdir. 
+Bir islecin saginda ve solunda bulunan degerlere ise islenen (operand) adi veriyoruz. 
+
+Biz bu bölümde isleçleri alti baslik altinda inceleyecegiz: 
+
+1.Aritmetik Isleçler 
+2.Karsilastirma Isleçleri 
+3.Bool Isleçleri 
+4.Deger Atama Isleçleri 
+5.Aitlik Isleçleri 
+6.Kimlik Isleçleri 
+
+
+1.Aritmetik Isleçler 
+
+
++ 	toplama 
+- 	çikarma 
+* 	çarpma 
+/ 	bölme 
+** 	kuvvet 
+
+% 	modülüs 
+// 	taban bölme 
+
+
+<<< MODULUS >>>
+
+Modülüs isleci (%) gerçektende bölme isleminden kalan sayiyi gösteriyor... Peki bu bilgine isimize yarar? 
+
+Mesela bu bilgiyi kullanarak bir sayinin tek mi yoksa çift mi oldugunu tespit edebiliriz.
+
+Mesela bu bilgiyi kullanarak bir sayinin tek mi yoksa çift mi oldugunu tespit edebiliriz: 
+
+sayi = int(input("Bir sayi girin: "))
+
+if sayi % 2 == 0: 
+    print("Girdiginiz sayi bir çift sayidir.") 
+
+else:
+    print("Girdiginiz sayi bir tek sayidir.") 
+
+Bir sayinin tek mi yoksa çiftmi oldugunu tespit etme islemini küçümsememenizi tavsiye ederim. Bir sayinin tek mi yoksa çift mi
+oldugu bilgisinin, arayüz gelistirirken dahi isinize yarayacagindan emin olabilirsiniz. Elbette modülüs islecini bir sayinin
+yalnizca 2‘ye tam bölünüp bölünmedigini denetlemek için kullanmiyoruz.
+Bu isleci kullanarak herhangi bir sayinin herhangi bir sayiya tam bölünüp bölünmedigini de denetleyebilirsiniz.
+
+Örnegin: >>> 45 % 4
+1
+>>> 36 % 9
+0 
+
+Bu bilgiyi kullanarak mesela söyle bir program yazabilirsiniz: 
+
+bölünen = int(input("Bir sayi girin: ")) 
+
+bölen = int(input("Bir sayi daha girin: "))
+
+sablon = "{} sayisi {} sayisina tam".format(bölünen, bölen)
+
+if bölünen % bölen == 0: 
+    print(sablon, "bölünüyor!") 
+
+else:
+    print(sablon, "bölünmüyor!") 
+
+
+<<< TABAN BÖLME ISLECI >>>
+
+
+>>> 5 / 2
+2.5
+
+Burada, bildigimiz bölme islecini (/) kullanarak basit bir bölme islemi yaptik. Elde ettigimiz sonuç dogal olarak 2.5. 
+
+Matematikte bölme isleminin sonucunun kesirli olmasi durumuna ‘kesirli bölme’ adi verilir. Bunun tersi ise tamsayili bölme
+veya taban bölmedir. Eger herhangi bir sebeple kesirli bölme islemi degilde taban bölme islemi yapmaniz gerekirse // 
+islecinden yararlanabilirsiniz: 
+
+>>> 5 // 2
+2 
+
+Gördügünüz gibi, // isleci sayesinde bölme isleminin sonucu kesirli degil, tam sayi olarak elde ediliyor. Yukarida yaptigimiz
+taban bölme islemi sununla ayni anlama gelir: 
+
+>>> int(5 / 2)
+2 
+
+Daha açik ifade etmemiz gerekirse: 
+
+>>> a = 5 / 2 
+>>> a
+
+2.5
+
+>>> int(a)
+
+2
+
+
+Burada olan su: 5 / 2 isleminin sonucu bir kayan noktali sayidir (2.5). Bunu su sekilde teyit edebiliriz: 
+
+>>> a = 5 / 2 
+>>> type(a)
+
+<class 'float'> Buradaki ?oat çiktisinin ?oating point number, yani kayan noktali sayi anlamina geldigini biliyorsunuz. 
+
+Bu kayan noktali sayinin sadece tabanini elde etmek için bu sayiyi tamsayiya (integer) çevirmemiz yeterli olacaktir.
+
+Yani: >>> int(a)
+2 
+
+Bu arada yeri gelmisken round() adli bir gömülü fonksiyondan bahsetmeden geçmeyelim. Eger bir sayinin degerini yuvarlamaniz
+gerekirse round() fonksiyonundan yararlanabilirsiniz. Bu fonksiyon söyle kullanilir:
+
+>>> round(2.55)
+3 
+
+Gördügünüz gibi,round() fonksiyonuna parametre olarak bir sayi veriyoruz. Bu fonksiyonda bize o sayinin yuvarlanmis halini
+döndürüyor. Bu fonksiyonu kullanarak yuvarlanacak sayinin noktadan sonraki hassasiyetini de belirleyebilirsiniz.
+
+Örnegin: >>> round(2.55, 1)
+2.5 
+
+Burada ikinci parametre olarak 1 sayisini verdigimiz için, noktadan sonraki bir basamak görüntüleniyor.
+
+Birde suna bakalim: 
+
+>>> round(2.68, 1)
+
+2.7 
+
+Buradada yuvarlama islemi yapilirken noktadan sonra bir basamak korunuyor. Eger 1 sayisi yerine 2 sayisini kullanirsaniz, 
+yukaridaki örnek su çiktiyi verir: 
+
+>>> round(2.68, 2)
+2.68 
+
+
+### pow () da bu gruba girer. Önceki konularda gerekli aciklamalar yapilmisti.
+
+
+
+<<<<< Karsilastirma Isleçleri >>>>>
+
+
+== 	esittir 
+!= 	esit degildir 
+> 	büyüktür 
+< 	küçüktür 
+>= 	büyük esittir
+<=	küçük esittir 
+
+
+Örn.:
+
+parola = "xyz05"
+
+soru = input("parolaniz: ")
+
+if soru == parola: 
+    print("dogru parola!")
+
+elif soru != parola: 
+    print("yanlis parola!") 
+
+Örn2.:
+
+
+sayi = input("sayi: ")
+
+if int(sayi) <= 100: 
+    print("sayi 100 veya 100'den küçük") 
+
+elif int(sayi) >= 100: 
+    print("sayi 100 veya 100'den büyük") 
+
+
+
+<<<<< Bool Isleçleri >>>>>
+
+ 
+Bool isleçleri herhangi bir ifadenin dogrulugunu veya yanlisligini sorgulamak için kullanilabiliyor. Buna göre, eger bir 
+sorgulamanin sonucu dogru ise True, eger yanlis ise False çiktisi aliyoruz.
+
+Bool isleçleri sadece yukarida verdigimiz örneklerdeki gibi, salt bir dogruluk-yanlislik sorgulamaya yarayan araçlar degildir. 
+Bilgisayar biliminde herseyin bir bool degeri vardir. 
+
+Bununla ilgili genel kuralimiz su: "0 degeri ve bos veri tipleri False‘tur".
+Bunlar disinda kalan hersey ise True‘dur. Bu durumu bool() adli özel bir fonksiyondan yararlanarak teyit edebiliriz: 
+
+>>> bool(3)
+True
+
+>>> bool("elma")
+True
+
+>>> bool(" ")
+True
+
+>>> bool("		 ")
+True
+
+>>> bool("fdsdfsdg")
+True
+
+>>> bool("0")
+True
+
+>>> bool(0)
+False
+
+>>> bool("")
+False 
+
+Belki kendinizde farketmissinizdir; bool degerleri Python’da kosul belirten if,elif ve else deyimlerinin de temelini olusturur.
+Su örnegi ele alalim mesela: 
+
+isim = input("Isminiz: ")
+
+if isim == "Ferhat": 
+    print("Ne güzel bir isim bu!") 
+else: 
+    print(isim, "ismini pek sevmem!") 
+
+Burada if isim == "Ferhat" dedigimizde, aslinda Python’a su emri vermis oluyoruz: 
+
+Eger isim == "Ferhat" ifadesi True ise...
+
+Bunu teyit etmek için söyle bir kod yazabilirsiniz:
+
+isim = input("Isminiz: ")
+print(isim == "Ferhat") 
+
+Eger burada kullanici ‘Ferhat’ ismini girecek olursa programimiz True çiktisi verir. Ama eger kullanici baska bir isim girerse
+bu kez False çiktisini aliriz.
+
+
+Içi bos veri tiplerinin bool degerinin her zaman False olacagi bilgisini kullanarak söyle bir uygulama yazabiliriz: 
+
+kullanici = input("Kullanici adiniz: ")
+
+if bool(kullanici) == True: 
+    print("Tesekkürler!") 
+
+else: 
+    print("Kullanici adi alani bos birakilamaz!") 
+
+“Eger kullanici degiskeninin bool degeri True ise Tesekkürler! çiktisi ver! Degilse Kullanici adi alani bos birakilamaz! 
+uyarisini göster! 
+
+Yukaridaki komutlar söz dizimi açisindan tamamen dogru olsada, etrafta yukaridakine benzer bir kullanimi pek görmezsiniz. 
+Ayni is için genellikle söyle birseyler yazilir: 
+
+kullanici = input("Kullanici adiniz: ")
+
+if kullanici: 
+    print("Tesekkürler!") 
+
+Gördügünüz gibi, 
+
+if bool(kullanici) == True: 
+
+kodunu 
+
+if kullanici: 
+
+seklinde kisaltabiliyoruz. Bu ikisi tamamen ayni anlama gelir. Yani ikiside ‘kullanici degiskeninin bool degeri True ise...’demektir
+
+<<< BOOL ISLECLERI 1.AND >>>
+
+kullanici_adi = input("Kullanici adiniz: ") 
+parola = input("Parolaniz: ")
+
+if kullanici_adi == "aliveli": 
+    if parola == "12345678": 
+        print("Programa hosgeldiniz") 
+    else: 
+        print("Yanlis kullanici adi veya parola!")
+
+else: 
+    print("Yanlis kullanici adi veya parola!")
+
+
+Burada if deyimlerini iç içe kullandik. Python’da istediginiz kadar iç içe geçmis if deyimi kullanabilirsiniz. Ancak yazdiginiz
+bir programda eger üçten fazla iç içe if deyimi kullandiysaniz, benimsediginiz yöntemi yeniden gözden geçirmenizi tavsiye 
+ederim. Çünkü iç içe geçmis if deyimleri bir süre sonra anlasilmasi güç bir kod yapisi ortaya çikarabilir.
+
+Yukaridaki yöntem dolambaçlidir. Halbuki ayni islevi yerine getirmenin, Python’da çok daha kolay bir yolu var.
+
+kullanici_adi = input("Kullanici adiniz: ") 
+parola = input("Parolaniz: ")
+
+if kullanici_adi == "aliveli" and parola == "12345678": 
+    print("Programa hosgeldiniz")
+
+else: 
+    print("Yanlis kullanici adi veya parola!") 
+
+
+
+<<< BOOL ISLECLERI 2.OR >>>
+
+"OR" islecinin True çiktisi verebilmesi için ise or isleciyle baglanan önermelerden herhangi birinin True çiktisi vermesi 
+yeterli olacaktir. 
+
+>>> a = 23 
+>>> b = 10 
+>>> a == 23
+
+True
+
+>>> b == 10
+True
+
+>>> a == 11
+False
+
+>>> a == 11 or b == 10
+True 
+
+a == 11 ifadesinin bool degeri False oldugu halde, b == 10 ifadesinin bool degeri True oldugu için a == 11 or b == 10 
+ifadesi True degerini veriyor.
+
+
+
+<<< BOOL ISLECLERI 3.NOT >>>
+
+>>> a = 23 
+>>> not a
+
+False
+
+>>> a = "" 
+>>> not a
+
+True 
+
+Bu isleç,özellikle kullanici tarafindan bir degiskene veri girilip girilmedigini denetlemek için kullanilabilir. 
+
+Örnegin: 
+
+parola = input("parola: ")
+
+if not parola: 
+    print("Parola bos birakilamaz!")
+
+
+Eger kullanici herhangi bir parola belirlemeden dogrudan Enter tusuna basacak olursa parola degiskeninin degeri bos bir 
+karakter dizisi olacaktir. Yani parola = "". 
+
+Bosveri tiplerinin bool degerinin False olacagini biliyoruz. Dolayisiyla, yukaridaki gibi bir örnekte, kullanici parolayi 
+bos geçtiginde not parola kodu True verecek ve böylece ekrana “Parolabos birakilamaz!” karakter dizisi yazdirilacaktir. 
+
+
+Anlamayanlar icin:
+
+>>> parola = "" 
+>>> bool(parola)
+
+False
+
+>>> bool(not parola)
+
+True
+
+>>> parola = "1243" 
+>>> bool(parola)
+
+True
+
+>>> bool(not parola)
+
+False 
+
+
+Aslinda yukaridaki örneklerde suna benzer sorular sormus gibi oluyoruz: 
+
+>>> parola = "" 
+>>> bool(parola) #parola bos birakilmamis, degil mi?
+
+>>> False #Hayir, parola bos birakilmis.
+
+>>> bool(not parola) #parola bos birakilmis, degil mi?
+
+>>> True #Evet, parola bos birakilmis 
+
+
+
+<<<<< DEGER ATAMA ISLECLERI >>>>>
+
+<<< += isleci>>>
+
+Bu islecin ne ise yaradigini anlamak için söyle bir örnek düsünün: 
+
+>>> a = 23 a degerine mesela 5 ekleyip bu degeri 28‘e esitlemek için ne yapmamiz lazim? Tabiiki sunu: 
+
+>>> a = a + 5 
+>>> print(a)
+
+28 
+
+Burada yaptigimiz sey çok basit: a degiskeninin tasidigi degere 5 ilave ediyoruz ve daha sonra bu degeri tekrar a degiskenine 
+atiyoruz.
+
+
+>>> a += 5 
+>>> print(a)
+
+28 
+
+Bu kod, yukaridakiyle tamamen ayni. Ama bir önceki koda göre çok daha verimlidir. 
+
+Çünkü a += 5 kodunda Python a degiskeninin degerini sadece bir kez kontrol ettigi için, islemi a = a + 5 koduna göre daha
+hizli yapacaktir. 
+
+
+<<< -=isleci >>>
+
+
+Bir önceki += isleci toplama islemi yapip, ortaya çikan degeri tekrar ayni degiskene atiyordu. -= isleci de cikarma yapip 
+deger atiyor.
+
+>>> a = 23 
+>>> a -= 5 
+
+>>> print(a)
+
+18 
+
+
+<<< /= isleci  >>>
+
+
+Yukaridakiler ile ayni mantik.
+
+>>> a = 30 
+>>> a /= 3 
+>>> print(a)
+
+10
+
+
+<<< *= isleci  >>>
+
+Ayni mantik.
+
+>>> a = 20 
+>>> a *= 2 
+>>> print(a)
+
+40
+
+
+<<< %= isleci  >>>
+
+Bu islecimiz ise bölme isleminden kalan sayiyi ayni degiskene atar: 
+
+>>> a = 40 
+>>> a %= 3 
+
+>>> print(a)
+
+1
+
+Bu isleçde suna esdegerdir: 
+
+>>> a = 40 
+>>> a = a % 3 
+>>> print(a)
+
+1
+
+
+<<< **= isleci >>>
+
+ 
+Sayinin kuvvetini alir.
+
+
+>>> a = 12 
+>>> a **= 2 
+>>> print(a)
+
+144 
+
+Esdegeri: 
+
+>>> a = 12 
+>>> a = a ** 2 
+>>> print(a)
+
+144
+
+
+<<< //= isleci  >>>
+
+Deger atama isleçlerinin sonuncusu olan //= islecinin görevi ise taban bölme isleminin sonucunu ayni degiskene atamaktir: 
+
+>>> a = 5 
+>>> a //= 2 
+>>> print(a)
+
+2 
+
+Esdegeri: 
+>>> a = 5 
+>>> a = a // 2 
+>>> print(a)
+
+2
+
+
+Eger ki bu isleçleri kullanirken mesela += mi yoksa =+ mi yazacaginizi karistiriyorsaniz, söyle düsünebilirsiniz: 
+
+Burada degeri 5 olan bir a degiskenine 5 daha ekleyip, çikan sonucu tekrar a degiskenine atadik. 
+
+Böylece degeri 10 olan bir a degiskeni elde ettik. += islecinin dogru kullanimi yukaridaki gibidir.
+
+
+<<<<< Aitlik Isleçleri >>>>> 
+
+Aitlik isleçleri, bir karakter dizisi ya da sayinin, herhangi bir veri tipi içinde bulunup bulunmadigini sorgulamamizi 
+saglayan isleçlerdir. Python’da bir tane aitlik isleci bulunur. Bu isleç de in islecidir. Bu isleci söyle kullaniyoruz: 
+
+>>> a = "abcd" 
+>>> "a" in a
+
+True
+
+>>> "f" in a
+
+False 
+
+Gördügünüz gibi, in adli bu isleç, bir ögenin, veri tipi içinde bulunup bulunmadigini sorguluyor. Eger bahsedilen
+öge, veri tipi içinde geçiyorsa True çiktisi, eger geçmiyorsa False çiktisi aliyoruz. 
+
+
+<<< Kimlik Islecleri >>>
+
+Python’da herseyin (yada baska bir deyisle her nesnenin) bir kimlik numarasi( identity) vardir. Kabaca söylemek gerekirse,
+bu kimlik numarasi denen sey esasinda o nesnenin bellekteki adresini gösterir. Peki bir nesnenin kimlik numarasina nasil
+ulasiriz? Python’da bu isi yapmamizi saglayacak id () adli bir fonksiyon bulunur (Ingilizcedeki identity (kimlik) 
+kelimesinin kisaltmasi).
+
+>>> a = 100 
+>>> id(a)
+
+137990748
+
+Çiktida gördügümüz 137990748 sayisi a degiskeninin tuttugu 100 sayisinin kimlik numarasini gösteriyor. Birde su örneklere
+bakalim: 
+
+>>> a = 50 
+>>> id(a)
+
+505494576
+
+>>> kardiz = "Elveda Zalim Dünya!" 
+>>> id(kardiz)
+
+14461728
+
+Gördügünüz gibi, Python’daki her nesnenin kimligi essiz,tek ve benzersizdir. Yukarida verdigimiz ilk örnekte bir a 
+degiskeni tanimlayip bunun degerini 100 olarak belirlemis ve id(a) komutuyla da bu nesnenin kimlik numarasina ulasmistik.
+
+Yani: >>> a = 100 
+>>> id(a)
+
+137990748
+
+Python a ve b degiskenlerinin degeri için ayni kimlik numarasini gösterdi. Bu demek oluyorki, Python iki adet 100 sayisi
+için bellekte iki farkli nesne olusturmuyor. Ilk kullanimda önbellegine aldigi sayiyi, ikinci kez ihtiyaç oldugunda 
+bellekten alip kullaniyor. Bu tür bir önbellekleme mekanizmasinin gerekçesi performansi artirmaktir.
+
+Ama birde su örneklere bakalim: 
+
+>>> a = 1000 
+>>> id(a)
+
+15163440
+
+>>> b = 1000 
+>>> id(b)
+
+14447040
+
+>>> id(1000)
+15163632 
+
+
+Bu defa Python a degiskeninin tuttugu 1000 sayisi, b degiskeninin tuttugu 1000 sayisi ve tek basina yazdigimiz 1000 sayisi için farkli kimlik numaralari gösterdi. Bu demek oluyor ki, Python a degiskeninin 
+tuttugu 1000 sayisi için, b degiskeninin tuttugu 1000 sayisi için ve dogrudan girdigimiz 1000 sayisi için bellekte üç 
+farkli nesne olusturuyor. Yani bu üç adet 1000 sayisi Python açisindan birbirinden farkli...
+
+
+Yukaridaki durumu görebilecegimiz baska bir yöntemde Python’daki is adli kimlik islecini kullanmaktir. 
+Deneyelim: 
+
+>>> a is 1000
+
+False
+
+>>> b is 1000
+
+False 
+
+
+Demekki görünüste ayni olan iki nesne aslinda birbirinin ayni olmayabiliyor. Bunun neden bu kadar önemli oldugunu 
+ilerleyen derslerde çok daha iyi anlayacagiz. 
+
+Yukaridaki durumun bir baska yansimasi daha vardir. Özellikle Python’a yeni baslayip da bu dilde yer alan "is" islecini
+ögrenenler, bu islecin == isleciyle ayni isleve sahip oldugu yanilgisina kapilabiliyor ve "is" islecini kullanarak iki 
+nesne arasinda karsilastirma islemi yapmaya kalkisabiliyor. 
+
+
+Ancak Python’da is islecini kullanarak iki nesne arasinda karsilastirma yapmak güvenli degildir. Yani is ve == isleçleri 
+birbirleriyle ayni islevi görmez. Bu iki isleç nesnelerin farkli yönlerini sorgular: 
+
+is isleci nesnelerin kimliklerine bakip o nesnelerin ayni nesneler olup olmadigini kontrol ederken, == isleci nesnelerin
+içerigine bakarak o nesnelerin ayni degere sahip olup olmadiklarini sorgular. Bu iki tanim arasindaki ince farka dikkat 
+edin. 
+
+
+Yani: 
+
+>>> a is 1000
+
+False 
+
+>>> a == 1000
+
+True 
+
+Burada is isleci a degiskeninin tuttugu veri ile 1000 sayisinin ayni kimlik numarasina sahip olup olmadigini sorgularken, 
+== isleci a degiskeninin tuttugu verinin 1000 olup olmadigini denetliyor. Yani is islecinin yaptigi sey kabaca su oluyor:
+
+>>> id(a) == id(1000)
+
+False
+
+Simdiye kadar denedigimiz örnekler hep sayiydi. Simdi isterseniz birde karakter dizilerinin durumuna bakalim: 
+
+>>> a = "python" 
+>>> a is "python"
+
+True 
+
+Burada True çiktisini aldik. 
+
+Birde == isleci ile bir karsilastirma yapalim: 
+
+>>> a == "python"
+
+True 
+
+Bu da normal olarak True çiktisi veriyor. Ama su örnege bakarsak: 
+
+>>> a = "python güçlü ve kolay bir programlama dilidir" 
+>>> a is "python güçlü ve kolay bir programlama dilidir"
+
+False 
+
+Ama: 
+
+>>> a == "python güçlü ve kolay bir programlama dilidir"
+
+True 
+
+Peki neden Python, örnegin, 100 sayisini ve “python” karakter dizisini önbelleklerken 1000 sayisini ve “python güçlü ve 
+kolay bir programlama dilidir” karakter dizisini önbellege almiyor. 
+
+Sebebi su: Python kendi iç mekanizmasinin isleyisi geregince ‘ufak’ nesneleri önbellege alirken ‘büyük’ nesneler için 
+her defasinda yeni bir depolama islemi yapiyor. Peki ufak ve büyük kavramlarinin ölçütü nedir?
+
+Isterseniz Python açisindan ufak kavraminin sinirinin ne olabilecegini söyle bir kod yardimiyla sorgulayabiliriz: 
+
+>>> for k in range(-1000, 1000): 
+
+... for v in range(-1000, 1000): 
+... if k is v: 
+... print(k)
+
+
+Bu kod -1000 ve 1000 araligindaki iki sayi grubunu karsilastirip, kimlikleri ayni olan sayilari ekrana döküyor. Yani bir 
+bakima Python’un hangi sayiya kadar önbellekleme yaptigini gösteriyor. 
+
+Buna göre -5 ile 257 arasinda kalan sayilar Python tarafindan ufak olarak degerlendiriliyor ve önbellege aliniyor.Bu 
+araligin disinda kalan sayilar için ise bellekte her defasinda ayri bir nesne olusturuluyor. 
+
+Burada aldigimiz sonuca göre söyle bir denetleme islemi yapalim: 
+
+>>> a = 256 
+>>> a is 256
+
+True
+
+>>> a = 257 
+>>> a is 257
+
+False
+
+>>> a = -5 
+>>> a is -5
+
+True
+
+>>> a = -6 
+>>> a is -6
+
+False
+
+Böylece Python’daki kimlik isleçlerini de incelemis olduk. Belki programcilik maceraniz boyunca id() fonksiyonunu hiç 
+kullanmayacaksiniz, ancak bu fonksiyonun arkasindaki mantigi anlamak, Python’in kimi yerlerde alttan alta neler 
+çevirdigini çok daha kolay kavramanizi saglayacaktir. 
+
+<<<<< UYGULAMA ÖRNEKLERI >>>>>
+
+
+169 - 179 arasini cikti olarak al! Cünkü konu özetlenecek seviyede degil. 
+
+
+<<<<< DÖNGÜLER >>>>>
+
+tuttugum_sayi = 23
+
+bilbakalim = int(input("Aklimdan bir sayi tuttum. Bil bakalim kaç tuttum? "))
+
+if bilbakalim == tuttugum_sayi: 
+    print("Tebrikler! Bildiniz...")
+
+else: 
+    print("Ne yazik ki tuttugum sayi bu degildi...")
+
+Yukarida ki kodda programa sadece tek seferlik girdi yapabiliyoruz ve islem sonrasinda python otomatik olarak kapaniyor. 
+Uygulamayi tekrar tekrar kullanabilmek ve programinin kapanmamasi icin loop (döngüye) ihtiyacimiz var. 
+
+
+Python da 2 Döngü var. While ve For...
+
+
+
+<<< While Döngüsü >>>
+
+Basit bir while döngüsü kabaca suna benzer: 
+
+a = 1
+
+while a == 1: 
+
+Anlami: a degiskeninin degeri 1 oldugu sürece... 
+
+
+a = 1
+
+while a == 1: 
+    print("bilgisayar çildirdi!") 
+
+Burada Python’a su emri vermis olduk: a degiskeninin degeri 1 oldugu sürece, ekrana ‘bilgisayar çildirdi!’ yazisini dök!
+
+Bu programi çalistirdigimizda Python verdigimiz emre sadakatle uyacak ve a degiskeninin degeri 1 oldugu müddetçe de 
+bilgisayarimizin ekranina ‘bilgisayar çildirdi!’ yazisini dökecektir. Programimizin içinde a degiskeninin degeri 1 oldugu
+ve bu degiskenin degerini degistirecek herhangi birsey bulunmadigi için Python hiç sikilmadan ekrana ‘bilgisayar çildirdi!’
+yazisini basmaya devam edecektir. Eger siz durdurmazsaniz bu durum sonsuza kadar devam edebilir. Bu çilginliga bir son 
+vermek için klavyenizde Ctrl+C veya Ctrl+Z tuslarina basarak programi durmaya zorlayabilirsiniz. 
+
+
+Burada programimizi sonsuz bir döngüye sokmus olduk (infinite loop). Esasinda sonsuz döngüler genellikle bir program 
+hatasina isaret eder. Yani çogu durumda programcinin arzu ettigi sey bu degildir.O yüzden dogru yaklasim, döngüye 
+soktugumuz programlarimizi durduracak bir ölçüt belirlemektir. Yani öyle bir kod yazmaliyiz ki, a degiskeninin 1 olan 
+degeri bir noktadan sonra artik 1 olmasin ve böylece o noktaya ulasildiginda programimiz dursun.
+
+a = 1 Burada normal bir şekilde a değişkenine1değeriniatadık.Şimdidevamediyoruz: a = 1
+while a < 10: whileileverdiğimizilkörnektewhile a == 1gibibirifadekullanmıştık.Buifade; a‘nındeğeri1olduğumüddetçe... gibibiranlamageliyordu. while a < 10ifadesiise; a‘nındeğeri10‘danküçükolduğumüddetçe... anlamınagelir.İşteburadaprogramımızınsonsuzdöngüyegirmesiniengelleyecekbirölçüt koymuşolduk.Bunagöre,adeğişkenininşimdikideğeri1‘dir.Biz,a‘nındeğeri10‘danküçük olduğumüddetçebirişlemyapacağız
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
