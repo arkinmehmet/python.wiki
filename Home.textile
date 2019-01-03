@@ -4112,3 +4112,14 @@ Satırı es geçilecek ve döngünün en başına gidilecektir. Eğer kullanıc�
 En fazla üç haneli bir sayı girebilirsiniz. Cümlesi yazdirilacaktir.
 
 Dolayısıyla buradan anladığımıza göre, continue deyiminin görevi kendisinden sonra gelen herşeyin es geçilip döngünün başına dönülmesini sağlamaktır. Bu bilgiye göre,yukarıdaki programda eğer kullanıcı,uzunluğu üç karakterden az bir sayı girerse continue deyiminin etkisiyle programımız döngünün en başına geri gidiyor…
+
+
+<<< Örnek Uygulamalar >>>
+ 
+201-212
+
+Cikti al. 
+
+
+
+<<<<< HATA AYIKLAMA >>>>>
