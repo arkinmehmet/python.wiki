@@ -1,5 +1,6 @@
 <<<<< PYTHON >>>>>
 
+
 Komut Satiri degil - Interactive Shell - Etkilesimli Kabuk
 
 <<<<< STRING >>>>>
@@ -3930,37 +3931,184 @@ for i in range(3):
     else: 
         print("parola 8 karakterden uzun 3 karakterden kısa olmamalı")
 
+Burada if i == 2 kodu sayesinde for döngüsü içinde belirttiğimizi adlı değişkenin değeri 2 olduğu anda ‘parolayı 3 kez yanlış girdiniz...’ uyarısı gösterilecektir. Daha öncede birkaç yerde ifade ettiğimiz gibi, eğer yukarıdaki kodların çalışma mantığını anlamakta zorlanıyorsanız, programın uygun yerlerine print() fonksiyonu yerleştirerek arka planda Python’ın neler çevirdiğini daha net görebilirsiniz.Örneğin:
+
+for i in range(3): 
+    print(i) 
+    parola = input("parola belirleyin: ") 
+    if i == 2: 
+        print("parolayı 3 kez yanlış girdiniz.", "Lütfen 30 dakika sonra tekrar deneyin!")
+
+    elif not parola:   
+        print("parola bölümü boş geçilemez!")
+
+    elif len(parola) in range(3, 8): 
+        print("Yeni parolanız", parola) 
+        break
+
+    else: 
+        print("parola 8 karakterden uzun 3 karakterden kısa olmamalı")
 
 
+Gördüğünüz gibi, i değişkeninin başlangıçtaki değeri 0. Bu değer her döngüde 1 artıyor ve bu değişkenin değeri 2 olduğu anda if i == 2 bloğu devreye giriyor.
+
+range() fonksiyonunun yetenekleri yukarıda anlattıklarımızla sınırlı değildir.Bu fonksiyonun bazı başka maharetleride bulunur. Hatırlarsanız yukarıda bu fonksiyonun formülünü şöyle vermiştik: 
+
+range (ilk_sayı, son_sayı) 
+
+Buna göre range() fonksiyonu iki parametre alıyor. Ama aslında bu fonksiyonun üçüncü bir parametresi daha vardır. 
+
+range(ilk_sayı, son_sayı, atlama_değeri)
+
+Formüldeki son parameter olan atlama_değeri, aralıktaki sayıların kaçar kaçar ilerleyeceğini gösterir. 
+
+>>> for i in range(0, 10, 2):
+... print(i) 
+...
+
+0 
+2 
+4 
+6 
+8
+
+Eğer range() fonksiyonunda üçüncü parametreyide kullanacaksak, yani range (0, 10, 2) gibi bir komut vereceksek, üç parametrenin tamamını da belirtmemiz gerekiyor.
+
+0‘ dan 10‘a kadar olan sayıları ikişer ikişer atlayarak ekrana dökmek için şöyle birşey yazmaya çalıştığımızı düşünün: 
+
+>>> for i in range(10, 2): ...  # normalde (0, 10, 2) yazmak gerek. 
+print(i)
+
+Burada Python ne yapmaya çalıştığınızı anlayamaz. Parantez içinde ilk değer olarak 10, ikinci değer olarak ise 2 yazdığınız için, Python bu 10 sayısını başlangıç değeri; 2 sayısını ise bitiş değeri olarak algılayacaktır. Dolayısıyla da Python bu durumda sizin 10‘dan 2‘ye kadar olan sayıları listelemek istediğinizi zannedecek, range () fonksiyonuyla bu şekilde geriye doğru sayamayacağımız içinde boş bir çıktı verecektir. Bu yüzden, Python’un şaşırmaması için yukarıdaki örneği şu şekilde yazmalıyız: 
+
+>>> for i in range(0, 10, 2): ... 
+print(i)
 
 
+Eger range() fonksiyonunun kaçar kaçar sayacağını da belirtmek istiyorsak, parantez içinde, gerekli bütün parametreleri belirtmeliyiz.
+
+Gördüğünüz gibi, range() fonksiyonunu kullanarak belirli bir aralıktaki sayıları alabiliyoruz. Peki bu sayıları tersten alabilirmiyiz.
+
+>>> for i in range(10, 0, -1): 
+.. print(i)
+... 
+10 
+9 
+8 
+7 
+6 
+5 
+4 
+3 
+2 
+1
+
+Sayıları hem tersten, hem de mesela 3’er 3’er atlayarak yazmak isterseniz şöyle bir komut verebilirsiniz:
+
+>>> for i in range(10, 0, -3): 
+... print(i) 
+... 
+10 
+7 
+4 
+1
+
+0-10 aralığındaki sayıları görebilmek için range( 10) ifadesi üzerinde bir for döngüsü kurmamız gerekiyor. Range (10) ifadesinin taşıdığı sayıları görebilmek için for döngüsü kurmak tek seçenek değildir. Bu işlem için yıldızlı parametrelerden de yararlanabiliriz.
+
+>>> print(*range(10))
+0 1 2 3 4 5 6 7 8 9
+
+Mesela çıktıdaki sayıları birbirlerinden virgule ayırmak için şöyle bir komut verebiliyoruz: 
+
+>>> print( * range(10), sep = ", " )
+
+0, 1, 2, 3, 4, 5, 6, 7, 8, 9
 
 
+<<< pass Deyimi >>>
+
+Pass, görmezden gel, pas gec anlaminda kullaniliyor. 
+
+while True: 
+    parola = input("parola belirleyin: ")
+
+    if not parola: 
+        pass
+
+        elif len(parola) in range(3, 8): #eğer parolanın uzunluğu 3 ile 8 karakter aralığında ise... 
+            print("Yeni parolanız", parola) 
+            break
+
+        else: 
+            print("parola 8 karakterden uzun 3 karakterden kısa olmamalı")
+
+Yukarida „pass“ anlami: eğer kullanıcı parolayı boş geçerse görmezden gel. Hiçbir şey yapmadan yoluna devam et! 
+
+while True: 
+    sayı = int(input("Bir sayı girin: "))
+    
+    if sayı == 0: 
+        break
+
+    elif sayı < 0: 
+        pass
+    
+    else: 
+        print(sayı)
+
+Burada eğer kullanıcı 0 sayısını girerse programımız sona erer. Eğer kullanıcı 0‘dan küçük bir sayı girerse, pass deyimininin etkisiyle programımız hiçbirşey yapmadan yoluna devam eder. Bu koşulların dışındaki durumlarda ise programımız kullanıcının girdiği sayıları ekrana yazdıracaktır.
+
+pass deyimini kodlarınız henüz taslak aşamasında olduğu zamanda kullanabilirsiniz. Örneğin, diyelimki bir kod yazıyorsunuz. Programın gidişatına göre,bir noktada yapmanız gereken bir işlem var, ama henüz ne yapacağınıza karar vermediniz. Böyle bir durumda pass deyiminden yararlanabilirsiniz. Mesela bir takım if deyimleri yazmayı düşünüyor olun: 
+
+if .....: 
+böyle yap
+elif .....: 
+şöyle yap
+else: 
+pass
+
+Sözün özü,pass deyimlerini, herhangi bir işlem yapılmasının gerekli olmadığı durumlar için kullanıyoruz. 
 
 
+<<< break Deyimi >>>
+
+Bu deyim yardımıyla,devam eden bir süreci kesintiye uğratabiliriz.
+
+>>> while True:
+... 	parola = input("Lütfen bir parola belirleyiniz:") 
+... 	if len(parola) < 5: 
+... 		print("Parola 5 karakterden az olmamalı!") 
+ 	
+else: 
+…		print("Parolanız belirlendi!") ...
+…		break
 
 
+Kullanıcının girdiği parolanın uzunluğu 5 karakterden azsa, Parola 5 karakterden az olmamalı! Uyarısı gösterilecektir. Eğer kullanıcı 5 karakterden uzun bir parola belirlemişse, kendisine‘Parolanız belirlendi!’ mesajını gösterip, break deyimi yardımıyla programdan çıkıyoruz.
 
+Buradan anlayacağımız gibi,break ifadesinin her zaman bir döngü içinde yer alması gerekiyor. Aksi halde Python bize şöyle bir hata verecektir: Syntax Error: 'break' outside loop Yani: SözDizimiHatası: ``break`` döngü dışında. 
 
+<<< continue Deyimi >>>
 
+while True: 
+s = input("Bir sayı girin: ") 
+if s == "iptal": 
+break
+if len(s) <= 3: 
+continue
+print("En fazla üç haneli bir sayı girebilirsiniz.")
+Burada eğer kullanıcı klavyede iptaly azarsa programdan çıkılacaktır. Bunu; 
 
+if s == "iptal": 
+break 
 
+satırıyla sağlamayı başardık.
 
+Eğer kullanıcı tarafından girilen sayı üç haneli veya daha az haneli bir sayı ise, continue ifadesinin etkisiyle: 
 
+>>> print( "En fazla üç haneli bir sayı girebilirsiniz.") 
 
+Satırı es geçilecek ve döngünün en başına gidilecektir. Eğer kullanıcının girdiği sayıdaki hane üçten fazlaysa ekrana: 
+En fazla üç haneli bir sayı girebilirsiniz. Cümlesi yazdirilacaktir.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Dolayısıyla buradan anladığımıza göre, continue deyiminin görevi kendisinden sonra gelen herşeyin es geçilip döngünün başına dönülmesini sağlamaktır. Bu bilgiye göre,yukarıdaki programda eğer kullanıcı,uzunluğu üç karakterden az bir sayı girerse continue deyiminin etkisiyle programımız döngünün en başına geri gidiyor…
