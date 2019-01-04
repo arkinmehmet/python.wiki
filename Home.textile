@@ -4123,3 +4123,584 @@ Cikti al.
 
 
 <<<<< HATA AYIKLAMA >>>>>
+
+<<<<< ILGILI ARACLAR >>>>>
+
+Elbette döngüler tek başlarına bir şey ifade etmezler. Döngülerle işe yarar kodlar yazabilmemiz için bazı araçlara ihtiyacımız var. İşte bu bölümde döngüleri daha verimli kullanmamızı sağlayacak bazı fonksiyon ve deyimlerden söz edeceğiz. İlk olarak range() adlı bir fonksiyondan bahsedelim.
+
+<<< range Fonksiyonu >>>
+
+Range kelimesi İngilizcede ‘aralık’ anlamına gelir. Biz Python’da range() fonksiyonunu belli bir aralıkta bulunan sayıları göstermek için kullanıyoruz. Örneğin:
+
+>>> for i in range(0, 10): 
+... print(i) 
+... 
+0 
+1 
+2 
+3 
+4 
+5 
+6 
+7 
+8 
+9
+
+Yukarıdaki kodda range() fonksiyonuna 0 ve 10 olmak üzere iki adet parametre verdiğimizi görüyorsunuz. Burada 0 sayısı, aralıktaki ilk sayıyı, 10 sayısı ise aralıktaki son sayıyı gösteriyor.Yani range() fonksiyonunun formülü şöyledir:
+
+range(ilk_sayı, son_sayı)
+
+Önemli: ilk_sayının dahil olduğuna, ama son_sayının dahil olmadığına dikkat edin.
+
+Eğer range() fonksiyonunun ilk parametresi 0 olacaksa, bu parametreyi belirtmesek de olur. Yani mesela 0‘dan 10‘a kadar olan sayıları listeleyeceksek range () fonksiyonunu şöyle yazmamız yeterli olacaktır:
+
+>>> for i in range(10): 
+... print(i)
+
+range() fonksiyonunun ilk_sayı parametresi verilmediğinde Python ilk parametreyi 0 olarak alır. Yani range (10) gibi bir kodu Python range (0, 10) olarak algılar. Elbette, eğer aralıktaki ilksayı 0‘dan farklı olacaksa bu sayıyı açık açık belirtmek gerekir:
+
+Hatırlarsanız, biraz önce, kullanıcının 3 karakterden kısa, 8 karakterden uzun parola belirlemesini engelleyen bir uygulama yazmıştık. O uygulamayı range() fonksiyonunu kullanarak da yazabiliriz: 
+
+while True: 
+    parola = input("parola belirleyin: ")
+    
+    if not parola: 
+        print("parola bölümü boş geçilemez!")
+
+    elif len(parola) in range(3, 8): #eğer parolanın uzunluğu 3 ile 8 karakter aralığında ise... 
+        print("Yeni parolanız", parola) 
+        break
+
+    else: 
+        print("parola 8 karakterden uzun 3 karakterden kısa olmamalı")
+
+Bu fonksiyonu kullanarak bir döngünün kaç kez çalışacağını da belirleyebilirsiniz. Aşağıdaki kodları dikkatlice inceleyin: 
+
+for i in range(3): 
+    parola = input("parola belirleyin: ") 
+    if i == 2: 
+        print("parolayı 3 kez yanlış girdiniz.", "Lütfen 30 dakika sonra tekrar deneyin!")
+
+    elif not parola: 
+        print("parola bölümü boş geçilemez!")
+
+    elif len(parola) in range(3, 8): 
+        print("Yeni parolanız", parola) 
+        break
+    
+    else: 
+        print("parola 8 karakterden uzun 3 karakterden kısa olmamalı")
+
+Burada if i == 2 kodu sayesinde for döngüsü içinde belirttiğimizi adlı değişkenin değeri 2 olduğu anda ‘parolayı 3 kez yanlış girdiniz...’ uyarısı gösterilecektir. Daha öncede birkaç yerde ifade ettiğimiz gibi, eğer yukarıdaki kodların çalışma mantığını anlamakta zorlanıyorsanız, programın uygun yerlerine print() fonksiyonu yerleştirerek arka planda Python’ın neler çevirdiğini daha net görebilirsiniz.Örneğin:
+
+for i in range(3): 
+    print(i) 
+    parola = input("parola belirleyin: ") 
+    if i == 2: 
+        print("parolayı 3 kez yanlış girdiniz.", "Lütfen 30 dakika sonra tekrar deneyin!")
+
+    elif not parola:   
+        print("parola bölümü boş geçilemez!")
+
+    elif len(parola) in range(3, 8): 
+        print("Yeni parolanız", parola) 
+        break
+
+    else: 
+        print("parola 8 karakterden uzun 3 karakterden kısa olmamalı")
+
+
+Gördüğünüz gibi, i değişkeninin başlangıçtaki değeri 0. Bu değer her döngüde 1 artıyor ve bu değişkenin değeri 2 olduğu anda if i == 2 bloğu devreye giriyor.
+
+range() fonksiyonunun yetenekleri yukarıda anlattıklarımızla sınırlı değildir.Bu fonksiyonun bazı başka maharetleride bulunur. Hatırlarsanız yukarıda bu fonksiyonun formülünü şöyle vermiştik: 
+
+range (ilk_sayı, son_sayı) 
+
+Buna göre range() fonksiyonu iki parametre alıyor. Ama aslında bu fonksiyonun üçüncü bir parametresi daha vardır. 
+
+range(ilk_sayı, son_sayı, atlama_değeri)
+
+Formüldeki son parameter olan atlama_değeri, aralıktaki sayıların kaçar kaçar ilerleyeceğini gösterir. 
+
+>>> for i in range(0, 10, 2):
+... print(i) 
+...
+
+0 
+2 
+4 
+6 
+8
+
+Eğer range() fonksiyonunda üçüncü parametreyide kullanacaksak, yani range (0, 10, 2) gibi bir komut vereceksek, üç parametrenin tamamını da belirtmemiz gerekiyor.
+
+0‘ dan 10‘a kadar olan sayıları ikişer ikişer atlayarak ekrana dökmek için şöyle birşey yazmaya çalıştığımızı düşünün: 
+
+>>> for i in range(10, 2): ...  # normalde (0, 10, 2) yazmak gerek. 
+print(i)
+
+Burada Python ne yapmaya çalıştığınızı anlayamaz. Parantez içinde ilk değer olarak 10, ikinci değer olarak ise 2 yazdığınız için, Python bu 10 sayısını başlangıç değeri; 2 sayısını ise bitiş değeri olarak algılayacaktır. Dolayısıyla da Python bu durumda sizin 10‘dan 2‘ye kadar olan sayıları listelemek istediğinizi zannedecek, range () fonksiyonuyla bu şekilde geriye doğru sayamayacağımız içinde boş bir çıktı verecektir. Bu yüzden, Python’un şaşırmaması için yukarıdaki örneği şu şekilde yazmalıyız: 
+
+>>> for i in range(0, 10, 2): ... 
+print(i)
+
+
+Eger range() fonksiyonunun kaçar kaçar sayacağını da belirtmek istiyorsak, parantez içinde, gerekli bütün parametreleri belirtmeliyiz.
+
+Gördüğünüz gibi, range() fonksiyonunu kullanarak belirli bir aralıktaki sayıları alabiliyoruz. Peki bu sayıları tersten alabilirmiyiz.
+
+>>> for i in range(10, 0, -1): 
+.. print(i)
+... 
+10 
+9 
+8 
+7 
+6 
+5 
+4 
+3 
+2 
+1
+
+Sayıları hem tersten, hem de mesela 3’er 3’er atlayarak yazmak isterseniz şöyle bir komut verebilirsiniz:
+
+>>> for i in range(10, 0, -3): 
+... print(i) 
+... 
+10 
+7 
+4 
+1
+
+0-10 aralığındaki sayıları görebilmek için range( 10) ifadesi üzerinde bir for döngüsü kurmamız gerekiyor. Range (10) ifadesinin taşıdığı sayıları görebilmek için for döngüsü kurmak tek seçenek değildir. Bu işlem için yıldızlı parametrelerden de yararlanabiliriz.
+
+>>> print(*range(10))
+0 1 2 3 4 5 6 7 8 9
+
+Mesela çıktıdaki sayıları birbirlerinden virgule ayırmak için şöyle bir komut verebiliyoruz: 
+
+>>> print( * range(10), sep = ", " )
+
+0, 1, 2, 3, 4, 5, 6, 7, 8, 9
+
+
+<<< pass Deyimi >>>
+
+Pass, görmezden gel, pas gec anlaminda kullaniliyor. 
+
+while True: 
+    parola = input("parola belirleyin: ")
+
+    if not parola: 
+        pass
+
+        elif len(parola) in range(3, 8): #eğer parolanın uzunluğu 3 ile 8 karakter aralığında ise... 
+            print("Yeni parolanız", parola) 
+            break
+
+        else: 
+            print("parola 8 karakterden uzun 3 karakterden kısa olmamalı")
+
+Yukarida „pass“ anlami: eğer kullanıcı parolayı boş geçerse görmezden gel. Hiçbir şey yapmadan yoluna devam et! 
+
+while True: 
+    sayı = int(input("Bir sayı girin: "))
+    
+    if sayı == 0: 
+        break
+
+    elif sayı < 0: 
+        pass
+    
+    else: 
+        print(sayı)
+
+Burada eğer kullanıcı 0 sayısını girerse programımız sona erer. Eğer kullanıcı 0‘dan küçük bir sayı girerse, pass deyimininin etkisiyle programımız hiçbirşey yapmadan yoluna devam eder. Bu koşulların dışındaki durumlarda ise programımız kullanıcının girdiği sayıları ekrana yazdıracaktır.
+
+pass deyimini kodlarınız henüz taslak aşamasında olduğu zamanda kullanabilirsiniz. Örneğin, diyelimki bir kod yazıyorsunuz. Programın gidişatına göre,bir noktada yapmanız gereken bir işlem var, ama henüz ne yapacağınıza karar vermediniz. Böyle bir durumda pass deyiminden yararlanabilirsiniz. Mesela bir takım if deyimleri yazmayı düşünüyor olun: 
+
+if .....: 
+böyle yap
+elif .....: 
+şöyle yap
+else: 
+pass
+
+Sözün özü,pass deyimlerini, herhangi bir işlem yapılmasının gerekli olmadığı durumlar için kullanıyoruz. 
+
+
+<<< break Deyimi >>>
+
+Bu deyim yardımıyla,devam eden bir süreci kesintiye uğratabiliriz.
+
+>>> while True:
+... 	parola = input("Lütfen bir parola belirleyiniz:") 
+... 	if len(parola) < 5: 
+... 		print("Parola 5 karakterden az olmamalı!") 
+ 	
+else: 
+…		print("Parolanız belirlendi!") ...
+…		break
+
+
+Kullanıcının girdiği parolanın uzunluğu 5 karakterden azsa, Parola 5 karakterden az olmamalı! Uyarısı gösterilecektir. Eğer kullanıcı 5 karakterden uzun bir parola belirlemişse, kendisine‘Parolanız belirlendi!’ mesajını gösterip, break deyimi yardımıyla programdan çıkıyoruz.
+
+Buradan anlayacağımız gibi,break ifadesinin her zaman bir döngü içinde yer alması gerekiyor. Aksi halde Python bize şöyle bir hata verecektir: Syntax Error: 'break' outside loop Yani: SözDizimiHatası: ``break`` döngü dışında. 
+
+<<< continue Deyimi >>>
+
+while True: 
+s = input("Bir sayı girin: ") 
+if s == "iptal": 
+break
+if len(s) <= 3: 
+continue
+print("En fazla üç haneli bir sayı girebilirsiniz.")
+Burada eğer kullanıcı klavyede iptaly azarsa programdan çıkılacaktır. Bunu; 
+
+if s == "iptal": 
+break 
+
+satırıyla sağlamayı başardık.
+
+Eğer kullanıcı tarafından girilen sayı üç haneli veya daha az haneli bir sayı ise, continue ifadesinin etkisiyle: 
+
+>>> print( "En fazla üç haneli bir sayı girebilirsiniz.") 
+
+Satırı es geçilecek ve döngünün en başına gidilecektir. Eğer kullanıcının girdiği sayıdaki hane üçten fazlaysa ekrana: 
+En fazla üç haneli bir sayı girebilirsiniz. Cümlesi yazdirilacaktir.
+
+Dolayısıyla buradan anladığımıza göre, continue deyiminin görevi kendisinden sonra gelen herşeyin es geçilip döngünün başına dönülmesini sağlamaktır. Bu bilgiye göre,yukarıdaki programda eğer kullanıcı,uzunluğu üç karakterden az bir sayı girerse continue deyiminin etkisiyle programımız döngünün en başına geri gidiyor…
+
+
+<<< Örnek Uygulamalar >>>
+ 
+201-212
+
+Cikti al. 
+
+
+
+<<<<< HATA YAKALAMA  >>>>>
+
+Kullanici, kendisinden input () ile istedigimiz verilerde, deger hatasi yapabilir. String isteriz, integer girer, integer isteriz, string girer. Bu durumda suna benzer bi hata alir.
+
+Traceback (most recent call last):
+ File "deneme.py", line 2, in <module>
+ karekök = int(veri1) ** 0.5 
+ValueError: invalid literal for int() with base 10: 'fds'
+
+Yazdığınız programların bu tür hatalar vermesi normaldir. Ancak son kullanıcı açısından düşündüğümüzde, kullanıcının yukarıdaki gibi bir hata mesajı görmesi yerine, hatanın neden kaynaklandığını yada neyi yanlış yaptığını daha açık bir şekilde ifade eden bir mesaj alması çok daha mantıklı olacaktır. Zira yukarıdaki hata mesajı programcılar açısından anlamlı olabilir, ancak son kullanıcı açısından büsbütün anlaşılmazdır!
+
+<<< HATA TÜRLERI >>>
+
+Biz bu bölümde hataları üç farklı başlık altında ele alacağız: 
+
+1.Programcı Hataları(Error) / 2.Program Kusurları(Bug) / 3.İstisnalar(Exception)
+
+A.	Programci Hatalari:
+Programcıdan kaynaklanan hatalar doğrudan doğruya programı yazan kişinin dikkatsizliğinden ötürü ortaya çıkan bariz hatalardır. 
+
+Örneğin şu kod bir programcı hatası içerir: >>> print "Merhaba Python!"
+
+Bu kodu çalıştırdığınızda şöyle bir hata mesajı görürsünüz: 
+
+>>> print "Merhaba Python!"
+File "<stdin>", line 1 
+print "Merhaba Python!"
+SyntaxError: invalid syntax
+
+Bizi ilgilendiren bölüm, en sondaki SyntaxError, yani söz dizimi hatasi. Bu tür hataların tespiti diğer hatalara kıyasla kolaydır. Çünkü bu tür hatalar programınızın çalışmasını engellediği için bunları fark etmemek pek mümkün değildir...
+
+
+B.	Program Kusurlari (bug)
+
+Kusurlu programlar çoğu zaman herhangi bir hata vermeden çalışır. Ancak programın ürettiği çıktılar beklediğiniz gibi değildir. Örneğin yazdığınız programda bir formül hatası yapmış olabilirsiniz. Bu durumda programınız hiçbir şey yokmuş gibi çalışır, ancak formül hatalı olduğu için hesaplamaların sonuçları yanlıştır. Örneğin daha önceki derslerimizde yazdığımız şu program yukarıdaki gibi bir kusur içerir: 
+
+sayı1 = input("Toplama işlemi için ilk sayıyı girin: ") 
+sayı2 = input("Toplama işlemi için ikinci sayıyı girin: ")
+
+print(sayı1, "+", sayı2, "=", sayı1 + sayı2)1
+
+Aritmetik islec olan ‘+’ burda karakter dizisini birlestirme yapacaktir. Yani sayi1= 11, sayi2=25 olsun. Cevap 36 yerine 1125 olacaktir.
+
+Hatayi gidermek icin,
+print (sayı1, "+", sayı2, "=", int(sayı1) + int(sayı2)) yazmaliyiz.
+C.	Istisnalar (Exceptions)
+İstisnalar,adındanda az çok anlaşılacağı gibi, bir programın çalışması sırasında ortaya çıkan, normalden farklı, istisnai durumlardır. Örneğin şu programa bakalım: 
+ilk_sayı = input ("ilk sayı: ") ikinci_sayı = input("ikinci sayı: ")i
+lk_sayı = int (ilk_sayı) ikinci_sayı = int(ikinci_sayı)
+
+print (ilk_sayı, "/", ikinci_sayı, "=", ilk_sayı / ikinci_sayı)
+
+Program normalde birinci sayiyi ikinci sayiya bölüyor. Ama kullanici rakam yerine karakter iceren bir deger mesela “fdgd”  veya 0 rakimini girerse, program burda hata verecektir.
+
+1.	(ValueError)
+
+ilk sayı: 23 
+ikinci sayı: fdsfd 
+Traceback (most recent call last): 
+File "deneme.py", line 5, in <module> 
+ikinci_sayı = int(ikinci_sayı) 
+ValueError: invalid literal for int() with base 10: 'fdsfd'
+
+2. Durum; (ZeroDivisonError)
+
+ilk sayı: 23 ikinci sayı: 0 
+Traceback (most recent call last): 
+File "deneme.py", line 7, in <module> 
+print(ilk_sayı, "/", ikinci_sayı, "=", ilk_sayı / ikinci_sayı) 
+ZeroDivisionError: division by zero
+
+Genelde bu 3 hata türü, tek bir hata türü gibi kullanilir. Bunu anlamak icin özel caba gerekir.
+
+Peki bu hatalari nasil yakalayacagiz???
+
+<<< try… except… >>>
+
+ilk_sayı = input ("ilk sayı: ") 
+ikinci_sayı = input ("ikinci sayı: ")
+try:
+sayı1 = int (ilk_sayı) 
+sayı2 = int (ikinci_sayı) 
+print(sayı1, "/", sayı2, "=", sayı1 / sayı2) 
+except ValueError: 
+print ("Lütfen sadece sayı girin!")
+Biliyoruz ki, bir veriyi sayıya dönüştürmek istediğimizde eğer kullanıcı sayı değerli bir veri yerine harf değerli bir veri girerse programımız çöker. Dolayısıyla int (ilk_sayı) ve int (ikinci_sayı) kodları, kullanıcının gireceği veri türüne göre hata üretme potansiyeline sahiptir. O yüzden, burada hata vereceğini bildiğimiz o kodları try bloğu içine aldık. 
+
+Yine bildiğimiz gibi, veri dönüştürme işlemi sırasında kullanıcının uygun olmayan bir veri girmesi halinde üretilecek hata bir ValueError‘dır. Dolayısıyla except bloğu içine yazacağımız hata türünün adıda ValueError olacaktır. O yüzden ValueError adlı hatayı yakalayabilmek için şu satırları yazdık:
+
+except ValueError: 
+print("Lütfen sadece sayı girin!")
+
+
+Eğer try bloğu içinde belirtilen işlemler sırasında bir ValueError ile karşılaşırsan bunu görmezden gel ve normal şartlar altında kullanıcıya göstereceğin hata mesajını gösterme. Onun yerine kullanıcıya Lütfen sadece sayı girin! Uyarısını göster.
+
+Mantik söyle isliyor:
+
+try:
+hata verebileceğini bildiğimiz kodlar 
+
+except HataAdı: 
+hata durumunda yapılacak işlem
+
+
+ilk_sayı = input ("ilk sayı: ") 
+ikinci_sayı = input ("ikinci sayı: ")
+try:
+sayı1 = int (ilk_sayı) 
+sayı2 = int (ikinci_sayı) 
+print(sayı1, "/", sayı2, "=", sayı1 / sayı2) 
+except ZeroDivisionError: 
+print ("Bir sayiyi 0’a bölemezsiniz!")
+
+
+Peki her iki hatayi tek programda nasil engelleyecez?
+
+ilk_sayı = input ("ilk sayı: ") 
+ikinci_sayı = input ("ikinci sayı: ")
+
+try:
+sayı1 = int (ilk_sayı) sayı2 = int (ikinci_sayı) 
+print (sayı1, "/", sayı2, "=", sayı1 / sayı2) 
+except ZeroDivisionError: 
+print ("Bir sayıyı 0'a bölemezsiniz!") 
+except ValueError: 
+print ("Lütfen sadece sayı girin!")
+
+surekli calismasi icin:
+
+while True: 
+ilk_sayı = input("ilk sayı (Programdan çıkmak için q tuşuna basın): ")
+if ilk_sayı == "q": 
+break
+
+ikinci_sayı = input("ikinci sayı: ")
+
+try:
+sayı1 = int(ilk_sayı) 
+sayı2 = int(ikinci_sayı) 
+print(sayı1, "/", sayı2, "=", sayı1 / sayı2) 
+except (ValueError, ZeroDivisionError): 
+print("Bir hata oluştu!") 
+print("Lütfen tekrar deneyin!")
+
+
+Python’da hata yakalamanın en yaygın yolu yukarıda gösterdiğimiz gibi kodları try... except blokları içine almaktır. Programcılık maceranızın büyük bölümünde bu yapıyı kullanacaksınız. Ama bazen, karşı karşıya olduğunuz duruma veya ihtiyacınıza göre try... except bloklarının farklı varyasyonlarını kullanmanız gerekebilir. İşte şimdi bizde bu farklı varyasyonların neler olduğunu incelemeye çalışacağız. 
+
+<<< try… except… as… >>>
+
+Hata aciklamasinin bir bolumunu de ekrana yansitmak istedigimizde bu komutu kullaniyoruz. 
+
+Örnek:
+
+ilk_sayı = input("ilk sayı: ") 
+ikinci_sayı = input("ikinci sayı: ")
+
+try:
+sayı1 = int (ilk_sayı) 
+sayı2 = int (ikinci_sayı) 
+print (sayı1, "/", sayı2, "=", sayı1 / sayı2) 
+except ValueError as hata: 
+print (hata)
+
+Bu programı çalıştırıp sayı değerli olmayan bir veri girersek hata çıktısı şöyle olacaktır. 
+
+invalid literal for int() with base 10: ‘f’
+
+Bu defa çıktı da hata türünün adı (ValueError) görünmüyor. Onun yerine sadece hata açıklaması var. 
+
+Diyelimki kullanıcıya olası bir hata durumunda hem kendi yazdığınız hata mesajını, hem de özgün hata mesajını göstermek istiyorsunuz. İşte yukarıdaki yapı böyle durumlarda işe yarayabilir:
+
+ilk_sayı = input ("ilk sayı: ") 
+ikinci_sayı = input ("ikinci sayı: ")
+
+try:
+sayı1 = int (ilk_sayı) 
+sayı2 = int (ikinci_sayı) 
+print (sayı1, "/", sayı2, "=", sayı1 / sayı2) 
+except ValueError as hata: 
+print ("Sadece sayı girin!") 
+print ("orijinal hata mesajı: ", hata)
+
+Bu arada, biraz önce yaptığımız gibi, hata türlerini grupladığınızda da bu yöntemi kullanabilirsiniz:
+
+ilk_sayı = input("ilk sayı: ") 
+ikinci_sayı = input("ikinci sayı: ")
+
+try:
+sayı1 = int(ilk_sayı) 
+sayı2 = int(ikinci_sayı) 
+print(sayı1, "/", sayı2, "=", sayı1 / sayı2) 
+except (ValueError, ZeroDivisionError) as hata: 
+print("Bir hata oluştu!") 
+print("orijinal hata mesajı: ", hata)
+
+Burada except falancaHata as filanca yapısını kullanarak falancaHata‘yı ﬁlanca olarak isimlendiriyor ve daha sonar bu ismi istediğimiz gibi kullanabiliyoruz. Böylece bütün hata türleri için hem kendi yazdığınız mesajı görüntüleyebiliyor, hemde özgün hata mesajınıda çıktıya eklediğimiz için, kullanıcıya hata hakkında en azından bir ﬁkir sahibi olma imkanı vermis oluyoruz.
+
+
+<<< try… except… else… >>>
+
+try:
+bölünen = int(input("bölünecek sayı: ")) 
+bölen = int(input("bölen sayı: ")) 
+except ValueError: 
+print("Lütfen sadece sayı girin!") 
+else: 
+try: 
+print(bölünen/bölen) 
+except ZeroDivisionError: 
+print("Bir sayıyı 0'a bölemezsiniz!")
+
+İlk try... except... bloğu yardımıyla öncelikle int (input()) fonksiyonu ile kullanıcıdan gelecek verinin sayı olup olmadığını denetliyoruz. Ardından bir else... bloğu açarak, bunun içinde ikinci try... except... bloğumuzu devreye sokuyoruz. Buradada bölme işlemini gerçekleştiriyoruz. Kullanıcının bölme işlemi sırasında 0 sayısını girmesi ihtimaline karşıda except ZeroDivisionError ifadesi yardımıyla olası hatayı göğüslüyoruz. Bu şekilde bir kodlamanın bize getireceği avantaj, hatalar üzerinde belli bir control sağlamamıza yardımcı olmasıdır. Yukarıdaki kodlar sayesinde hatalara bir nevi ‘teker taker gelin!’ mesajı vermis oluyoruz. Böylelikle her blok içinde sadece almayı beklediğimiz hatayı karşılıyoruz.
+
+Bu yapı, her akla geldiğinde kullanılacak bir yapı değildir. Büyük programlarda bu tarz bir kullanım kodlarınızın darmadağın olmasına, kodlarınız üzerindeki denetimi tamamen kaybetmenizede yol açabilir. Sonundada elinizde bölük pörçük bir kod yığını kalabilir. Zaten açıkça söylemek gerekirse try... except... else... yapısının çok geniş bir kullanım alanı yoktur.Bu yapı ancak çok nadir durumlarda kullanılmayı gerektirebilir. Dolayısıyla bu üçlü yapıyı hiç kullanmadan bir ömrü rahatlıkla geçirebilirsiniz.
+
+<<< try...except...ﬁnally...>>>
+
+Nasil kullaniyoruz;
+
+try:
+...bir takım işler... 
+except birHata: 
+...hata alınınca yapılacak işlemler... 
+finally: 
+...hata olsa da olmasa da yapılması gerekenler...
+
+finally.. bloğunun en önemli özelliği, programın çalışması sırasında herhangibir hata gerçekleşse de gerçekleşmesede işletilecek olmasıdır. Eğer yazdığınız programda mutlaka ama mutlaka işletilmesi gereken bir kısım varsa, o kısmı finally... bloğu içine yazabilirsiniz. finally... bloğu özellikle dosya işlemlerinde işimize yarayabilir.
+
+Genel olarak Python’da dosyalarla çalışabilmek için öncelikle bilgisayarda bulunan bir dosyayı okuma veya yazma kipinde açarız. Dosyayı açtıktan sonra bu dosyayla ihtiyacımız olan bir takım işlemler gerçekleştiririz. Dosyayla işimiz bittikten sonra ise dosyamızı mutlaka kapatmamız gerekir. Ancak eğer dosya üzerinde işlem yapılırken bir hata ile karşılaşılırsa dosyamızı kapatma işlemini gerçekleştirdiğimiz bölüme hiç ulaşılamayabilir. İşte finally... bloğu böyle bir durumda işimize yarayacaktır:
+
+try:
+dosya = open("dosyaadı", "r") 
+...burada dosyayla bazı işlemler yapıyoruz... 
+...ve ansızın bir hata oluşuyor... 
+except IOError: 
+print("bir hata oluştu!") 
+finally: 
+dosya.close()
+
+Burada finally... bloğu içine yazdığımız dosya.close() ifadesi dosyamızı güvenli bir şekilde kapatmaya yarıyor. Bu blok, yazdığımız program hata verse de vermese de işletilecektir
+
+<<< raise >>>
+
+Bazen, yazdığımız bir programda, kullanıcının yaptığı bir işlem normal şartlar altında hata vermeyecek olsa bile biz ona ‘Python tarzı’ bir hata mesajı göstermek isteyebiliriz.
+
+bölünen = int(input("bölünecek sayı: "))
+
+if bölünen == 23: 
+raise Exception("Bu programda 23 sayısını görmek istemiyorum!")
+
+bölen = int (input ("bölen sayı: ")) 
+print (bölünen/bölen)
+
+
+Burada eğer kullanıcı 23 sayısını girerse, kullanıcıya bir hata mesajı gösterilip programdan çıkılacaktır. Biz bu kodlarda Exception adlı genel hata mesajını kullandık. Burada Exception yerine her istediğimizi yazamayız. Yazabileceklerimiz ancak Python’da tanımlı hata mesajları olabilir. Örneğin NameError, TypeError, ZeroDivisionError, IOError, vb…
+
+tr_karakter = "şçğüöıİ"
+
+parola = input("Parolanız: ")
+
+for i in parola: 
+if i in tr_karakter: 
+raise TypeError("Parolada Türkçe karakter kullanılamaz!") 
+else: 
+pass
+
+print ("Parola kabul edildi!")
+
+Bu kodlar çalıştırıldığında, eğer kullanıcı, içinde Türkçe karakter geçen bir parola yazarsa kendisine TypeError tipinde bir hata mesajı gösteriyoruz.
+
+Raise deyimini, bir hata mesajına ek olarak bir işlem yapmak istediğimizde de kullanabiliriz. 
+
+Örneğin: 
+
+try: 
+bölünen = int(input("bölünecek sayı: ")) 
+bölen = int(input("bölen sayı: ")) 
+print(bölünen/bölen) 
+except ZeroDivisionError: 
+print("bir sayıyı 0'a bölemezsiniz") 
+raise
+
+Burada, eğer kullanıcı bir sayıyı 0‘a bölmeye çalışırsa, normal bir şekilde ZeroDivisionError hatası verilecek ve programdan çıkılacaktır. Ama bu hata mesajıyla birlikte kullanıcıya ‘bir sayıyı 0’a bölemezsiniz, ’uyarısını da gösterme imkanını elde edeceğiz. Yani burada except ZeroDivisionError bloğunu herhangibir hatayı engellemek için değil, hataya ilave bilgi eklemek için kullanıyoruz. Bunu yapmamızı sağlayan şey tabii ki bu kodlar içinde görünen raise adlı deyimdir...
+
+<<< Bütün Hataları Yakalamak >>>
+
+Özel olarak except ile beraber bir hata türü belirtmezsek, tüm hatalari bulabiliriz. Örnek;
+
+try:
+....birtakım işler... 
+except: 
+...hata mesajı...
+
+Bu yöntem gözünüze çok Pratik görünmüş olabilir,ama aslında hiç de öyle sayılmaz. Hatta oldukça kötü bir yöntem olduğunu söyleyebiliriz bunun. Çünkü bu tarz bir kod yazımının bazı dezavantajları vardır. Örneğin bu şekilde bütün hata mesajlarını aynı kefeye koyarsak, programımızda ne tür bir hata oluşursa oluşsun, kullanıcıya hep aynı mesajı göstermek zorunda kalacağız. Bu da, herhangi bir hata durumunda kullanıcıyı ne yapması gerektiği konusunda doğru düzgün bilgilendiremeyeceğimiz anlamına geliyor. Yani kullanıcı bir hataya sebep olduğunda tersliğin nereden kaynaklandığını tam olarak kestiremeyecektir.
+
+Ayrıca,eğer kendimiz bir program geliştirirken sürekli olarak bu tarz bir yazımı benimsersek, kendi kodlarımızdaki hatalarıda maskelemiş oluruz. Dolayısıyla, Python yukarıdaki geniş kapsamlı except... bloğu nedeniyle programımızdaki bütün hataları gizleyeceği için, programımızdaki potansiyel aksaklıkları görme imkanımız olmaz. Dolayısıyla bu tür bir yapıdan olabildiğince kaçınmakta fayda var.Ancak elbette böyle bir kod yazmanızı gerektiren bir durumla da karşılaşabilirsiniz. Örneğin: 
+
+try: 
+birtakım kodlar 
+except ValueError: 
+print("Yanlış değer") 
+except ZeroDivisionError: 
+print("Sıfıra bölme hatası") 
+except: 
+print("Beklenmeyen bir hata oluştu!")
+Burada olası bütün hata türlerini yakaladıktan sonra, bunların dışında bizim o anda öngöremediğimiz bir hatanın oluşması ihtimaline karşı except: kodunu kullanarak kullanıcıya genel bir hata mesajı göstermeyi tercih edebiliriz. Böylece beklenmeyen bir hata meydana gelmesi durumundada programımız çökmek yerine çalışmaya devam edebilecektir
+
+<<< Örnek Uygulama >>>
+
+Sf. 224 – 225 cikti al.
+
+<<<<< Karakter Dizileri >>>>>
+
+
+
+
+
+
+
+
+
+
