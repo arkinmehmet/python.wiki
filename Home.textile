@@ -4122,266 +4122,6 @@ Cikti al.
 
 
 
-<<<<< HATA AYIKLAMA >>>>>
-
-<<<<< ILGILI ARACLAR >>>>>
-
-Elbette döngüler tek başlarına bir şey ifade etmezler. Döngülerle işe yarar kodlar yazabilmemiz için bazı araçlara ihtiyacımız var. İşte bu bölümde döngüleri daha verimli kullanmamızı sağlayacak bazı fonksiyon ve deyimlerden söz edeceğiz. İlk olarak range() adlı bir fonksiyondan bahsedelim.
-
-<<< range Fonksiyonu >>>
-
-Range kelimesi İngilizcede ‘aralık’ anlamına gelir. Biz Python’da range() fonksiyonunu belli bir aralıkta bulunan sayıları göstermek için kullanıyoruz. Örneğin:
-
->>> for i in range(0, 10): 
-... print(i) 
-... 
-0 
-1 
-2 
-3 
-4 
-5 
-6 
-7 
-8 
-9
-
-Yukarıdaki kodda range() fonksiyonuna 0 ve 10 olmak üzere iki adet parametre verdiğimizi görüyorsunuz. Burada 0 sayısı, aralıktaki ilk sayıyı, 10 sayısı ise aralıktaki son sayıyı gösteriyor.Yani range() fonksiyonunun formülü şöyledir:
-
-range(ilk_sayı, son_sayı)
-
-Önemli: ilk_sayının dahil olduğuna, ama son_sayının dahil olmadığına dikkat edin.
-
-Eğer range() fonksiyonunun ilk parametresi 0 olacaksa, bu parametreyi belirtmesek de olur. Yani mesela 0‘dan 10‘a kadar olan sayıları listeleyeceksek range () fonksiyonunu şöyle yazmamız yeterli olacaktır:
-
->>> for i in range(10): 
-... print(i)
-
-range() fonksiyonunun ilk_sayı parametresi verilmediğinde Python ilk parametreyi 0 olarak alır. Yani range (10) gibi bir kodu Python range (0, 10) olarak algılar. Elbette, eğer aralıktaki ilksayı 0‘dan farklı olacaksa bu sayıyı açık açık belirtmek gerekir:
-
-Hatırlarsanız, biraz önce, kullanıcının 3 karakterden kısa, 8 karakterden uzun parola belirlemesini engelleyen bir uygulama yazmıştık. O uygulamayı range() fonksiyonunu kullanarak da yazabiliriz: 
-
-while True: 
-    parola = input("parola belirleyin: ")
-    
-    if not parola: 
-        print("parola bölümü boş geçilemez!")
-
-    elif len(parola) in range(3, 8): #eğer parolanın uzunluğu 3 ile 8 karakter aralığında ise... 
-        print("Yeni parolanız", parola) 
-        break
-
-    else: 
-        print("parola 8 karakterden uzun 3 karakterden kısa olmamalı")
-
-Bu fonksiyonu kullanarak bir döngünün kaç kez çalışacağını da belirleyebilirsiniz. Aşağıdaki kodları dikkatlice inceleyin: 
-
-for i in range(3): 
-    parola = input("parola belirleyin: ") 
-    if i == 2: 
-        print("parolayı 3 kez yanlış girdiniz.", "Lütfen 30 dakika sonra tekrar deneyin!")
-
-    elif not parola: 
-        print("parola bölümü boş geçilemez!")
-
-    elif len(parola) in range(3, 8): 
-        print("Yeni parolanız", parola) 
-        break
-    
-    else: 
-        print("parola 8 karakterden uzun 3 karakterden kısa olmamalı")
-
-Burada if i == 2 kodu sayesinde for döngüsü içinde belirttiğimizi adlı değişkenin değeri 2 olduğu anda ‘parolayı 3 kez yanlış girdiniz...’ uyarısı gösterilecektir. Daha öncede birkaç yerde ifade ettiğimiz gibi, eğer yukarıdaki kodların çalışma mantığını anlamakta zorlanıyorsanız, programın uygun yerlerine print() fonksiyonu yerleştirerek arka planda Python’ın neler çevirdiğini daha net görebilirsiniz.Örneğin:
-
-for i in range(3): 
-    print(i) 
-    parola = input("parola belirleyin: ") 
-    if i == 2: 
-        print("parolayı 3 kez yanlış girdiniz.", "Lütfen 30 dakika sonra tekrar deneyin!")
-
-    elif not parola:   
-        print("parola bölümü boş geçilemez!")
-
-    elif len(parola) in range(3, 8): 
-        print("Yeni parolanız", parola) 
-        break
-
-    else: 
-        print("parola 8 karakterden uzun 3 karakterden kısa olmamalı")
-
-
-Gördüğünüz gibi, i değişkeninin başlangıçtaki değeri 0. Bu değer her döngüde 1 artıyor ve bu değişkenin değeri 2 olduğu anda if i == 2 bloğu devreye giriyor.
-
-range() fonksiyonunun yetenekleri yukarıda anlattıklarımızla sınırlı değildir.Bu fonksiyonun bazı başka maharetleride bulunur. Hatırlarsanız yukarıda bu fonksiyonun formülünü şöyle vermiştik: 
-
-range (ilk_sayı, son_sayı) 
-
-Buna göre range() fonksiyonu iki parametre alıyor. Ama aslında bu fonksiyonun üçüncü bir parametresi daha vardır. 
-
-range(ilk_sayı, son_sayı, atlama_değeri)
-
-Formüldeki son parameter olan atlama_değeri, aralıktaki sayıların kaçar kaçar ilerleyeceğini gösterir. 
-
->>> for i in range(0, 10, 2):
-... print(i) 
-...
-
-0 
-2 
-4 
-6 
-8
-
-Eğer range() fonksiyonunda üçüncü parametreyide kullanacaksak, yani range (0, 10, 2) gibi bir komut vereceksek, üç parametrenin tamamını da belirtmemiz gerekiyor.
-
-0‘ dan 10‘a kadar olan sayıları ikişer ikişer atlayarak ekrana dökmek için şöyle birşey yazmaya çalıştığımızı düşünün: 
-
->>> for i in range(10, 2): ...  # normalde (0, 10, 2) yazmak gerek. 
-print(i)
-
-Burada Python ne yapmaya çalıştığınızı anlayamaz. Parantez içinde ilk değer olarak 10, ikinci değer olarak ise 2 yazdığınız için, Python bu 10 sayısını başlangıç değeri; 2 sayısını ise bitiş değeri olarak algılayacaktır. Dolayısıyla da Python bu durumda sizin 10‘dan 2‘ye kadar olan sayıları listelemek istediğinizi zannedecek, range () fonksiyonuyla bu şekilde geriye doğru sayamayacağımız içinde boş bir çıktı verecektir. Bu yüzden, Python’un şaşırmaması için yukarıdaki örneği şu şekilde yazmalıyız: 
-
->>> for i in range(0, 10, 2): ... 
-print(i)
-
-
-Eger range() fonksiyonunun kaçar kaçar sayacağını da belirtmek istiyorsak, parantez içinde, gerekli bütün parametreleri belirtmeliyiz.
-
-Gördüğünüz gibi, range() fonksiyonunu kullanarak belirli bir aralıktaki sayıları alabiliyoruz. Peki bu sayıları tersten alabilirmiyiz.
-
->>> for i in range(10, 0, -1): 
-.. print(i)
-... 
-10 
-9 
-8 
-7 
-6 
-5 
-4 
-3 
-2 
-1
-
-Sayıları hem tersten, hem de mesela 3’er 3’er atlayarak yazmak isterseniz şöyle bir komut verebilirsiniz:
-
->>> for i in range(10, 0, -3): 
-... print(i) 
-... 
-10 
-7 
-4 
-1
-
-0-10 aralığındaki sayıları görebilmek için range( 10) ifadesi üzerinde bir for döngüsü kurmamız gerekiyor. Range (10) ifadesinin taşıdığı sayıları görebilmek için for döngüsü kurmak tek seçenek değildir. Bu işlem için yıldızlı parametrelerden de yararlanabiliriz.
-
->>> print(*range(10))
-0 1 2 3 4 5 6 7 8 9
-
-Mesela çıktıdaki sayıları birbirlerinden virgule ayırmak için şöyle bir komut verebiliyoruz: 
-
->>> print( * range(10), sep = ", " )
-
-0, 1, 2, 3, 4, 5, 6, 7, 8, 9
-
-
-<<< pass Deyimi >>>
-
-Pass, görmezden gel, pas gec anlaminda kullaniliyor. 
-
-while True: 
-    parola = input("parola belirleyin: ")
-
-    if not parola: 
-        pass
-
-        elif len(parola) in range(3, 8): #eğer parolanın uzunluğu 3 ile 8 karakter aralığında ise... 
-            print("Yeni parolanız", parola) 
-            break
-
-        else: 
-            print("parola 8 karakterden uzun 3 karakterden kısa olmamalı")
-
-Yukarida „pass“ anlami: eğer kullanıcı parolayı boş geçerse görmezden gel. Hiçbir şey yapmadan yoluna devam et! 
-
-while True: 
-    sayı = int(input("Bir sayı girin: "))
-    
-    if sayı == 0: 
-        break
-
-    elif sayı < 0: 
-        pass
-    
-    else: 
-        print(sayı)
-
-Burada eğer kullanıcı 0 sayısını girerse programımız sona erer. Eğer kullanıcı 0‘dan küçük bir sayı girerse, pass deyimininin etkisiyle programımız hiçbirşey yapmadan yoluna devam eder. Bu koşulların dışındaki durumlarda ise programımız kullanıcının girdiği sayıları ekrana yazdıracaktır.
-
-pass deyimini kodlarınız henüz taslak aşamasında olduğu zamanda kullanabilirsiniz. Örneğin, diyelimki bir kod yazıyorsunuz. Programın gidişatına göre,bir noktada yapmanız gereken bir işlem var, ama henüz ne yapacağınıza karar vermediniz. Böyle bir durumda pass deyiminden yararlanabilirsiniz. Mesela bir takım if deyimleri yazmayı düşünüyor olun: 
-
-if .....: 
-böyle yap
-elif .....: 
-şöyle yap
-else: 
-pass
-
-Sözün özü,pass deyimlerini, herhangi bir işlem yapılmasının gerekli olmadığı durumlar için kullanıyoruz. 
-
-
-<<< break Deyimi >>>
-
-Bu deyim yardımıyla,devam eden bir süreci kesintiye uğratabiliriz.
-
->>> while True:
-... 	parola = input("Lütfen bir parola belirleyiniz:") 
-... 	if len(parola) < 5: 
-... 		print("Parola 5 karakterden az olmamalı!") 
- 	
-else: 
-…		print("Parolanız belirlendi!") ...
-…		break
-
-
-Kullanıcının girdiği parolanın uzunluğu 5 karakterden azsa, Parola 5 karakterden az olmamalı! Uyarısı gösterilecektir. Eğer kullanıcı 5 karakterden uzun bir parola belirlemişse, kendisine‘Parolanız belirlendi!’ mesajını gösterip, break deyimi yardımıyla programdan çıkıyoruz.
-
-Buradan anlayacağımız gibi,break ifadesinin her zaman bir döngü içinde yer alması gerekiyor. Aksi halde Python bize şöyle bir hata verecektir: Syntax Error: 'break' outside loop Yani: SözDizimiHatası: ``break`` döngü dışında. 
-
-<<< continue Deyimi >>>
-
-while True: 
-s = input("Bir sayı girin: ") 
-if s == "iptal": 
-break
-if len(s) <= 3: 
-continue
-print("En fazla üç haneli bir sayı girebilirsiniz.")
-Burada eğer kullanıcı klavyede iptaly azarsa programdan çıkılacaktır. Bunu; 
-
-if s == "iptal": 
-break 
-
-satırıyla sağlamayı başardık.
-
-Eğer kullanıcı tarafından girilen sayı üç haneli veya daha az haneli bir sayı ise, continue ifadesinin etkisiyle: 
-
->>> print( "En fazla üç haneli bir sayı girebilirsiniz.") 
-
-Satırı es geçilecek ve döngünün en başına gidilecektir. Eğer kullanıcının girdiği sayıdaki hane üçten fazlaysa ekrana: 
-En fazla üç haneli bir sayı girebilirsiniz. Cümlesi yazdirilacaktir.
-
-Dolayısıyla buradan anladığımıza göre, continue deyiminin görevi kendisinden sonra gelen herşeyin es geçilip döngünün başına dönülmesini sağlamaktır. Bu bilgiye göre,yukarıdaki programda eğer kullanıcı,uzunluğu üç karakterden az bir sayı girerse continue deyiminin etkisiyle programımız döngünün en başına geri gidiyor…
-
-
-<<< Örnek Uygulamalar >>>
- 
-201-212
-
-Cikti al. 
-
-
-
 <<<<< HATA YAKALAMA  >>>>>
 
 Kullanici, kendisinden input () ile istedigimiz verilerde, deger hatasi yapabilir. String isteriz, integer girer, integer isteriz, string girer. Bu durumda suna benzer bi hata alir.
@@ -4694,6 +4434,306 @@ Burada olası bütün hata türlerini yakaladıktan sonra, bunların dışında 
 Sf. 224 – 225 cikti al.
 
 <<<<< Karakter Dizileri >>>>>
+
+nesne = (“Python”)
+for karakter in nesne:
+	print (karakter)
+
+P
+y
+t
+h
+o
+n
+
+
+ile print (* nesne, sep = “\n”) ayni komutu isletir.
+
+Elde ettigimiz verileri tek tek istedigimiz rakamla carpmak icin:
+
+nesne = "123456789"
+
+for n in nesne: 
+print(int(n) * 2)  2,4,6,8,10,12,14,16,18 ama alt alta yazacak, unutma! Ayrica rakamlari integere cevirdiginden emin ol!
+
+Iki ile carpmak yerine 2 kere yazdirabilirsin. Bu islem hata vermeyecegi icin, cok daha tehlikelidir.
+
+<<< Köseli Parantez [  ]>>> 
+
+Python atanan her degiskenin karakterlerine tek tek deger atar. 
+
+nesne = “ Python “
+print (nesne [0])
+>>>P 
+
+Burada Python kelimesinin birinci harfinin 0 olarak tanimlandigini gorduk. Asagida tek tek karakterlere nasil ulasacagimizin ornegi mevcut:
+
+P   Y   T   H   O   N 
+0   1    2   3    4    5  
+-6 -5  -4  -3   -2   -1
+
+Ama başka kaynaktan gelen bir karakter dizisinin uzunluğunu nasıl bileceğiz? len () fonksiyonu ile.
+
+kardiz = ("Python")
+for karakter in range(len(kardiz)): 
+  print(kardiz[karakter])
+
+P
+y
+t
+h
+o
+n
+
+
+
+
+Farkli bir ornek:
+
+isim = input("isminiz: ")
+for i in range(len(isim)): # python burasini aslinda soyle goruyor: for i in range (6)
+  print("isminizin {}. harfi: {}".format(i, isim[i]))
+
+Gördüğünüz gibi, kullanıcının girdiği kelimenin uzunluğu kaç ise o sayı otomatik olarak range () fonksiyonuna atanıyor.
+
+Python for döngüsünün ilk turunda şöyle bir işlem gerçekleştirir: 
+
+print ("isminizin {}. harfi: {}". format (0, isim[0])) 
+
+İkinci turda ise şöyle bir işlem: 
+
+print ("isminizin {}. harfi: {}".format (1, isim[1]))
+
+
+Bu döngü 6 sayısına gelene kadar devam eder. Burada i adlı değişkenin değerinin her döngüde nasıl değiştiğine dikkat edin. Python i adını verdiğimiz değişkene, for döngüsünün her turunda sırasıya 0, 1, 2, 3, 4 ve 5 sayılarını atayacağı için isim adlı değişkenin öğeleri isim[öğe_sırası] formülü sayesinde tek tek ekrana dökülecektir.
+
+Yalnız bu kodların çıktısında iki nokta dikkatinizi çekmiş olmalı. Birincisi, isminizin0. harﬁ f gibi bir çıktıyı kullanıcılarınız yadırgayabilir. Çünkü ‘0.harf’ çok yapay duran bir ifade. Onun yerine ilk harﬁ ‘1.harf’ olarak adlandırmamız çok daha mantıklı olacaktır. Bunun için kodlarınıza şu basit eklemeyi yapabilirsiniz:
+
+isim = input("isminiz: ")
+for i in range(len(isim)): 
+print("isminizin {}. harfi: {}".format (i+1, isim[i])) # i’ye +1 ekledik.
+
+
+<<< Karakter Dizilerini Dilimlemek >>>
+
+>>> site = "www.istihza.com" >>> site [4:11]
+'istihza'
+
+>>> site [12:16]
+'com'
+
+>>> site [0:3]
+'www'
+
+>>> karakter_dizisi = "istanbul" 
+>>> karakter_dizisi[0:3]
+
+'ist'
+
+Burada önemli olan husus, python ilk degeri yazdirir ama ikinci degerin 1 eksigini alir. 
+
+site1 = "www.google.com" 
+site2 = "www.istihza.com" 
+site3 = "www.yahoo.com" 
+site4 = www.gnu.org
+
+for isim in site1, site2, site3, site4: 
+print("site: ", isim [4:-4])
+
+Yukarıdaki örnekte isim [4:-4] yapısını kullanarak, site1, site2, site3, site4 adlı karakter dizilerini, ilk dört ve son dört karakterler hariç olacak şekilde dilimledik. Böylece elimizde ilk dört ve son dört karakter arasındaki bütün karakterler kalmış oldu.Yani “google”, “istihza”, “yahoo” ve “gnu”.
+
+ata1 = "Akıllı bizi arayıp sormaz deli bacadan akar!" 
+ata2 = "Ağa güçlü olunca kul suçlu olur!" 
+ata3 = "Avcı ne kadar hile bilirse ayı da o kadar yol bilir!" 
+ata4 = "Lafla pilav pişse deniz kadar yağ benden!" 
+ata5 = "Zenginin gönlü oluncaya kadar fukaranın canı çıkar!"
+
+Bizim görevimiz, bu atasözlerinin sonunda bulunan ünlem işaretlerini ortadan kaldırmak:
+
+for ata in ata1, ata2, ata3, ata4, ata5: 
+print(ata[0:-1])
+
+Burada yaptığımız şey şu: ata1, ata2, ata3, ata4 ve ata5 adlı değişkenlerin herbirini ata olarak adlandırdıktan sonar ata adlı değişkenin en başından en sonuna kadar olan kısmı dilimleyip aldık. Yani ata [0] ile ata [-1] arasında kalan bütün karakterleri elde etmiş olduk.
+
+Peki ünlem yerine “.“ nokta isareti koymak istersek;
+
+for a in ata1, ata2, ata3:
+  print (a [0:-1] + ".") # 0’dan basla -1’e kadar olan degerleri al ve sona “.” koy. 
+
+>>> kardiz = "Sana Gül Bahçesi Vadetmedim" 
+
+>>> kardiz[0:4] 
+'Sana'
+
+Ustteki kod ile kardiz [:4] ayni anlama gelir. Ilk degerin 0 oldugu durumlarda, 0 yazmayabiliriz.
+
+>>> kardiz[17:27]
+
+'Vadetmedim'
+
+Burda da [17:27] ile [17: ] ayni anlama gelir. Belirtilen noktadan sona kadar tüm degerleri yazdirir.
+
+
+<<< Karakter Dizelerini Ters Cevirmek >>>
+
+ata1 = "Akıllı bizi arayıp sormaz deli bacadan akar!" 
+ata2 = "Ağa güçlü olunca kul suçlu olur!" 
+ata3 = "Avcı ne kadar hile bilirse ayı da o kadar yol bilir!" 
+
+for ata in ata1, ata2, ata3:
+  print (ata [::-1]) # en son karakterden ilk karaktere kadar sondan başa doğru tek tek ekrana yazdır!
+
+Ciktisi soyle :
+!raka nadacab iled zamros pıyara izib ıllıkA 
+!rulo ulçus luk acnulo ülçüg ağA 
+!rilib loy radak o ad ıya esrilib elih radak en ıcvA
+
+Sadece belli bir bölümü ters cevirmek istersek;
+
+nesne = “Sana Gül Bahcesi Vadetmedim!”
+print (nesne [7:4:-1])
+
+>>> lüG 
+
+Köseli parantez icinde 3 parametre kullanabiliriz. Yukaridaki islemin anlami su:
+nesne [ilk_karakter : son_karakter : atlama_sayısı]
+
+
+>>> kardiz = "istanbul" 
+>>> kardiz[0:8:1] # tek tek atliyor, haliyle ayni sonucu aliyoruz.
+'istanbul'
+
+>>> kardiz[0:8:2] # 0’dan 8’e iki iki atliyor.
+'itnu'
+
+>>> kardiz[::2] # ilk karakterden en son karaktere kadar, ikiser ikiser atlayarak yazdir.
+'itnu'
+
+>>> kardiz = "istanbul" 
+>>> kardiz[::-1] # en son karakterden, ilk karaktere tek tek geri yazdir.
+'lubnatsi
+
+>>> kardiz[::-2] # en son karakterden, ilk karaktere iki iki geri yazdir.
+'lbas'
+
+Ayni islemleri reversed () fonksiyonu ile de yapabiliriz.
+
+for i in range (10)
+	print (i)
+0
+1
+.
+.
+.
+9
+
+for i in reversed ("Sana Gül Bahçesi Vadetmedim"):
+  print (i, end = "")
+midemtedaV iseçhaB lüG anaS
+
+veya:
+
+print(* reversed ("Sana Gül Bahçesi Vadetmedim"), sep = "")
+midemtedaV iseçhaB lüG anaS
+
+Dilimleme veya reversed! Birini tercih edecegiz.
+
+
+<<< Karakter Dizilerini Alfabe Sırasına Dizmek >>>
+
+>>> sorted("kitap") # etkilesimli kabuga yaziyoruz.
+['a', 'i', 'k', 'p', 't']
+
+Nasıl input() fonksiyonu çıktı olarak bir karakter dizisi ve len() fonksiyonu bir sayı veriyorsa, sorted () fonksiyonuda bize çıktı olarak, birkaç bölüm sonar inceleyeceğimiz ‘liste’ adlı bir veri tipi verir.
+
+print(*sorted("kitap"), sep="") 
+aikpt
+
+veya:
+
+for i in sorted("kitap"): 
+  print(i, end="")
+aikpt
+
+>>> sorted("çiçek")
+['e', 'i', 'k', 'ç', 'ç'] # türkce karakterlerde problem var.
+
+Bunu asmak icin ise:
+
+>>> import locale 
+>>> locale.setlocale(locale.LC_ALL, "Turkish_Turkey.1254") #Windows için 
+>>> locale.setlocale(locale.LC_ALL, "tr_TR") #GNU/Linux için 
+>>> sorted("çiçek", key=locale.strxfrm)
+
+Burada locale adlı bir modülden yararlandık. locale de tıpkı sys, os ve keyword gibi bir modül olup, içinde pek çok değişken ve fonksiyon barındırır. Bu sorunu cozmek icin soyle bi kod yazilabilir:
+
+>>> harfler = "abcçdefgğhıijklmnoöprsştuüvyz" 
+>>> çevrim = {i: harfler.index(i) for i in harfler} 
+>>> sorted("afgdhkıi", key=çevrim.get)
+
+['a', 'd', 'f', 'g', 'h', 'ı', 'i', 'k']
+
+Gördüğünüz gibi burada ilk iş olarak Türk alfabesindeki bütün harﬂeri harﬂer adlı bir değişkene atadık. Daha sonar ise şöyle bir kod yazdık: 
+>>> çevrim = {i: harfler.index(i) for i in harfler}
+
+
+>>> print(çevrim)
+{'ğ': 8, 'ı': 10, 'v': 26, 'g': 7, 'ş': 22, 'a': 0, 'c': 2, 'b': 1, 'e': 5, 'd': 4, 'ç': 3, 'f': 6, 'i': 11, 'h': 9, 'k': 13, 'j': 12, 'm': 15, 'l': 14, 'o': 17, 'n': 16, 'p': 19, 's': 21, 'r': 20, 'u': 24, 't': 23, 'ö': 18, 'y': 27, 'z': 28, 'ü': 25}
+
+Harﬂeri sayılarla eşleştirerek, Python’ın harﬂer yerine sayıları sıralamasını sağlayacağız. Bunu da yine key parametresini kullanarak yapıyoruz: 
+
+>>> sorted("afgdhkıi", key=çevrim.get)
+
+
+<<< Karakter Dizileri Üzerinde Degisiklik Yapmak >>>
+
+>>> "E" + meyve[1:]
+'Elma'
+
+site1 = "www.google.com" 
+site2 = "www.istihza.com" 
+site3 = "www.yahoo.com" 
+site4 = “www.gnu.org”
+
+bu adreslere http:// ifadesini eklemek icin:
+
+for i in site1, site2, site3, site4: 
+print("http://", i, sep="") # buradaki sep () ile http:// ile sonrasinda gelen adres arasindaki boslugu kaldiriyoruz.
+
+
+for i in site1, site2, site3, site4: 
+print("http://", i, end=" ") # burdaki end () ise yeni olusan verinin en sonuna bir bosluk koyar. Cunku biz bosluk tanimladik.
+
+Eğer www. kısımlarını atmak istersek karakter dizisi birleştirme işlemleri ile birlikte dilimleme yöntemini de kullanmamız gerekir:
+
+for i in site1, site2, site3, site4: 
+print("http://", i [4:], sep = "")
+
+Yukarıdaki örneklerde gördüğümüz değişiklikler kalıcı değildir. Yani aslında bu değişikliklerin original karakter dizisi üzerinde hiçbir etkisi yoktur.
+Bunun nedeni karakter dizilerinin değiştirilemeyen (immutable) bir veri tipi olmasıdır. Python’da iki tür veri tipi bulunur: Değiştirilemeyen veri tipleri (immutable data types) ve değiştirilebilen veri tipleri (mutable data types). Bizim şimdiye kadar gördüğümüz veri tipleri sayılar ve karakter dizileri), değiştirilemeyen veri tipleridir.
+
+Karakter dizileri üzerinde yaptığımız değişikliklerin kalıcı olmamasını nedeni, karakter dizilerinin değiştirilemeyen bir veri tipi olmasıdır. Python’da bir karakter dizisini birkez tanımladıktan sonra bu karakter dizisi üzerinde artık değişiklik yapamazsınız. Eğer bir karakter dizisi üzerinde değişiklik yapmanız gerekiyorsa, yapabileceğiniz tek şey o karakter dizisini yeniden tanımlamaktır.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
