@@ -4458,7 +4458,7 @@ print(int(n) * 2)  2,4,6,8,10,12,14,16,18 ama alt alta yazacak, unutma! Ayric
 
 Iki ile carpmak yerine 2 kere yazdirabilirsin. Bu islem hata vermeyecegi icin, cok daha tehlikelidir.
 
-<<< Köseli Parantez [  ]>>> 
+<<< Köseli Parantez [  ] >>> 
 
 Python atanan her degiskenin karakterlerine tek tek deger atar. 
 
@@ -4714,33 +4714,229 @@ Bunun nedeni karakter dizilerinin değiştirilemeyen (immutable) bir veri tipi o
 
 Karakter dizileri üzerinde yaptığımız değişikliklerin kalıcı olmamasını nedeni, karakter dizilerinin değiştirilemeyen bir veri tipi olmasıdır. Python’da bir karakter dizisini birkez tanımladıktan sonra bu karakter dizisi üzerinde artık değişiklik yapamazsınız. Eğer bir karakter dizisi üzerinde değişiklik yapmanız gerekiyorsa, yapabileceğiniz tek şey o karakter dizisini yeniden tanımlamaktır.
 
+>>> kardiz = "İ" + kardiz[1:] 
+>>> print(kardiz)
+
+İstihza
+
+Burada yaptığımız şey kardiz değişkeninin değerini değiştirmek değildir. Biz burada aslında bambaşka bir kardiz değişkeni daha tanımlıyoruz. Yani ilk kardiz değişkeni ile sonraki kardiz değişkeni aynı şeyler değil.
+
+>>> kardiz = "istihza" 
+>>> id(kardiz)
+
+3075853248
+
+>>> kardiz = "İ" + kardiz[1:] 
+>>> id(kardiz)
+
+3075853280
+
+Ilk kardiz değişkeni ile sonraki kardiz değişkeni farklı kimlik numaralarına sahip. Yani bu iki değişken bellek için de farklı adreslerde tutuluyor. Daha doğrusu, ikinci kardiz, ilk kardiz’i silip üzerine yazıyor. Her ne kadar kardiz = "İ" + kardiz[1:] kodu kardiz’in değerini aslında değiştirmiyor olsa da, sanki kardiz değişkeninin tuttuğu karakter dizisi değişiyormuş gibi bir etki elde ediyoruz. Bu da bizi memnun etmeye yetiyor...
+
+Eğer karakter dizisinin ortasında kalan bir kısmı değiştirmek istersenizde şöyle birşey yazabilirsiniz: 
+
+>>> kardiz = "istihza" 
+>>> kardiz = kardiz[:3] + "İH" + kardiz[5:] # ilk 3 ü al, IH’i al, 5’ten sonrasini al.
+>>> kardiz
+
+'istİHza'
+
+
+Bir kelime içindeki sesli ve sessiz harﬂeri birbirinden ayırmanız gereken bir program yazıyorsunuz. Yani mesela amacınız ‘istanbul’ kelimesi içinde geçen ‘i’, ‘a’ ve ‘u’ harﬂerini bir yerde, ‘s’, ‘t’, ‘n’, ‘b’ ve ‘l’ harﬂerini ise ayrı bir yerde toplamak. Bunun için şöyle bir program yazabilirsiniz:
+
+sesli_harfler = "aeıioöuü" 		# Türkçedeki sesli ve sessiz harﬂeri belirliyoruz:
+sessiz_harfler = "bcçdfgğhjklmnprsştvyz"
+
+sesliler = "" 		#ayıklayacağımız kelimedeki sesli ve sessiz harﬂer için boş birer karakter dizisi tanımlıyoruz.
+sessizler = ""
+
+kelime = "istanbul"
+
+for i in kelime: 
+if i in sesli_harfler:
+sesliler += i 
+else: 
+sessizler += i
+
+print("sesli harfler: ", sesliler) 
+print("sessiz harfler: ", sessizler)
 
 
 
 
+<<<<< ÜC ÖNEMLI FONKSIYON >>>>>
+
+<<< dir () >>>
+
+Bu metot bize Python’daki bir nesnenin özellikleri hakkında bilgi edinme imkanı verecek. 
+
+dir() fonksiyonuna parametre olarak ‘str’ - string kelimesini verdiğimizde, Python bize karakter dizilerinin bütün metotlarını listeliyor.
+
+Karakter dizileri dışında, şimdiye kadar öğrendiğimiz başka bir veri tipi de sayılar. Biz Python’da sayıların tam sayılar (integer), kayan noktalı sayılar (ﬂoat) ve karmaşık sayılar (complex) olarak üçe ayrıldığını da biliyoruz. Örnek olması açısından dir() fonksiyonunu bir de sırasıyla, tam sayılar, kayan noktalı sayılar ve karmaşık sayılar üzerinde de uygulayalım: 
+
+>>> dir(int)
+>>> dir(float)
+>>> dir(complex)
+
+dir() fonksiyonunu kullanmak için, metotlarını listelemek istediğimiz nesneyi alıp dir() fonksiyonuna parametre olarak veriyoruz. Örneğin yukarıda karakter dizileri için str; tam sayılar için int; kayan noktalı sayılar için ﬂoat; karmaşık sayılar için ise complex parametrelerini kullandık.
+
+dir("") komutunun çıktısındanda göreceğiniz gibi, karakter dizilerinin epey metodu var. Metot listesi içinde bizi ilgilendirenler başında veya sonunda _ işareti olmayanlar. Yani sunlar:
+
+for i in dir(""): 
+... 	if "_" not in i[0]: 
+... 		print(i)
+…
+
+Burada dir("") komutunun içerdiği her bir metoda tek tek bakıyoruz. Bu metotlar içinde, ilk harﬁ _ karakteri olmayan bütün metotları listeliyoruz. Böylece istediğimiz listeyi elde etmiş oluyoruz. İsterseniz ilgilendiğimiz metotların sayısını da çıktıya ekleyebiliriz: 
+
+sayaç = 0
+for i in dir(""): 
+if "_" not in i[0]: 
+sayaç += 1 
+print (i)
+print ("Toplam {} adet metot ile ilgileniyoruz.".format(sayaç))
+
+capitalize casefold center count encode endswith expandtabs find format format_map index isalnum isalpha isdecimal isdigit isidentifier islower isnumeric isprintable isspace istitle isupper join ljust lower lstrip maketrans partition replace rfind rindex rjust rpartition rsplit rstrip split splitlines startswith strip swapcase title translate upper zfill 
+
+Toplam 44 adet metot ile ilgileniyoruz.
+
+Bu noktada bir parantez açalım. Yukarıdaki yöntemi kullanarak metotları numaralandırabilirsiniz. Ama aslında Python bize numaralandırma işlemleri için özel birfonksiyonsunar.Şimdi isterseniz bu özel fonksiyonu inceleyelim.
+
+<<< enumerate () >>>
+
+Eğer yazdığınız bir programda numaralandırmaya ilişkin işlemler yapmanız gerekiyorsa Python’ın size sunduğu çok özel bir fonksiyondan yararlanabilirsiniz. Bu fonksiyonun adı enumerate().
+
+>>> enumerate("istihza")
+<enumerate object at 0x00E3BC88>
+
+>>> print (* enumerate ("istihza"))
+Burada şu çıktıyı aldık: 
+
+(0, 'i') (1, 's') (2, 't') (3, 'i') (4, 'h') (5, 'z') (6, 'a')
+
+Enumerate kelimesi İngilizcede ‘numaralamak, numaralandırmak’ gibi anlamlara gelir. Dolayısıyla enumerate () fonksiyonu, kendisine parameter olarak verylen değer hakkında bize iki farklı bilgi verir: Bir öğe ve bu öğeye ait bir sıra numarası. Yukarıdaki çıktıda gördüğünüz şeyde işte her bir öğenin kendisi ve o öğeye ait bir sıra numarasıdır. Yukarıdaki çıktıyı daha iyi anlayabilmek için bir for döngüsü kullanmak daha açıklayıcı olabilir:
+
+>>> for i in enumerate("istihza"): 
+... 	print(i) 
+... 
+(0, 'i') 
+(1, 's') 
+(2, 't') 
+(3, 'i') 
+(4, 'h') 
+(5, 'z') 
+(6, 'a')
+
+Hatırlarsanız, enumerate() fonksiyonunu öğrenmeden önce, dir("") komutundan elde ettiğimiz çıktıları şu şekilde numaralandırabileceğimizi söylemiştik: 
+
+sayaç = 0
+
+for i in dir(""): 
+if "_" not in i[0]: 
+sayaç += 1 
+print (sayaç, i)
+
+Ama enumerate ile cok daha kolay: 
+
+for sıra, metot in enumerate (dir ("")): 
+print (sıra, metot)
+
+
+Pratik olması açısından şöyle bir örnek daha verelim: 
+
+>>> for sıra, metot in enumerate(dir("")): 
+... print (sıra, metot, len(metot)) 
+... 
+0 __add__ 7 
+1 __class__ 9 
+2 __contains__ 12 
+3 __delattr__ 11 
+4 __doc__ 7 
+5 __eq__ 6
+(...)
+
+enumerate() fonksiyonu numaralandırmaya 0‘dan baslar. Elbette eğer isterseniz bu fonksiyonun numaralandırmaya kaçtan başlayacağını kendinizde belirleyebilirsiniz:
+
+>>> for sıra, harf in enumerate ("istihza", 1):   
+... 	print(sıra, harf) 
+... 
+1 i 
+2 s 
+3 t
+4 i 
+5 h 
+6 z 
+7 a
+
+for sıra, harf in enumerate(dir (""), 1): # das past auch
+  print(sıra, harf)
 
 
 
+<<< help () >>>
+
+Eğer herhangi bir nesne hakkında hızlı bir şekilde ve İngilizce olarak yardım almak isterseniz help() adlı özel bir fonksiyondan yararlanabilirsiniz.
+
+1.	Yöntem
+help () yaz. Sonra alt satirda help > yazisi belirecek. Sonra help > dir vb yazilip istenen komut ile ilgili bilgi alinabilir.
+
+‘help’ ekranından çıkmak için Enter düğmesine basabilir veya quit komutu verebilirsiniz.
+
+2.	Yöntem
+Direkt olarak ilgili komutu yaziyoruz.
+
+help (dir)
+
+<<< Notlar >>>
+
+250 – 251 cikti al.
 
 
+<<< Karakter Dizilerinin Metotlari >>>
+
+Geçen bölümün en başında, metot diye bir şeyden söz edeceğimizi söylemiştik. Oradada kabaca tarif ettiğimiz gibi, metotlar Python’dan esnelerin niteliklerini değiştirmemizi, sorgulamamızı veya bu nesnelere yeni özellikler katmamızı sağlayan araçlardır. Metotlar sayesinde karakter dizilerini istediğimiz gibi eğip bükebileceğiz.
+
+40 tan fazla metot var, hepsini ezberlemenin alemi yok, ki olmaz. Belli basil olanlarini simdi inceliyoruz. Metotlar biliyoruz ki dir() altinda listeleniyor.
+
+<<< replace () >>>
+
+Bu metodu kullanarak bir karakter dizisi içindeki karakterleri başka karakterlerle değiştirebileceğiz.
+
+Örnek:
+
+kardiz = “elma”
+kardiz.replace (“e“,“E“)
+
+‘Elma‘
+
+Metotlar karakter dizilerinden nokta ile ayrılır. Python’da bu yönteme ‘noktalı gösterim’ (dot notation) adı verilir. 
+
+Bu arada metotların görünüş ve kullanım olarak fonksiyonlara ne kadar benzediğine dikkat edin. Tıpkı fonksiyonlarda olduğu gibi, metotlarda bir takım parametreler alabiliyor.
+
+Yukarıdaki örnekte, replace () metodunun iki farklı parameter aldığını görüyoruz. Bu metoda verdiğimiz ilk parameter değiştirmek istediğimiz karakter dizisini gösteriyor. İkinci parametre ise birinci parametrede belirlediğimiz karakter dizisinin yerine ne koyacağımızı belirtiyor. Yani replace () metodu şöyle bir formüle sahiptir: 
+
+karakter_dizisi.replace (eski_karakter_dizisi, yeni_karakter_dizisi)
+
+replace() metodu aynı anda birden fazla karakteri değiştirme yeteneğine de sahip. 
+
+replace () metodu üçüncü bir parametre daha alır. Bu parametre ise bir karakter dizisi içindeki karakterlerin kaç tanesinin değiştirileceğini gösterir. Eğer bu parametreyi belirtmezsek replace () metodu ilgili karakterlerin tamamını değiştirir.
+
+>>> kardiz = "memleket"
+>>> kardiz.replace("e", "") # hepsini degistiriyor.
+'mmlkt'
+
+>>> kardiz.replace("e", "", 1) # sadece tek bir karakteri degistiriyor. 
+'mmleket'
+
+>>> kardiz.replace("e", "", 2) # 2 karakteri degistirdi. 
+'mmlket'
+Karakter dizileri değiştirilemeyen veri tipleridir. Dolayısıyla eğer bir karakter dizisi üzerinde değişiklik yapmak istiyorsanız, o karakter dizisini baştan tanımlamalısınız. Örneğin: 
+
+>>> meyve = "elma" 
+>>> meyve = meyve.replace ("e", "E") 
+>>> meyve
+
+'Elma'
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<<< split (), rsplit(), splitlines () >>>
