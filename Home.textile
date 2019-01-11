@@ -107,7 +107,7 @@ Bu metot ikinci bir parametre daha alır. Bu ikinci parametre, karakter dizisini
 
 Elbette, split() metodunun ikinci parametresini kullanabilmek için ilk parametreyi de mutlaka yazmanız gerekir. Aksi halde Python ne yapmaya çalıştığınızı anlayamaz:
 
->>> kardiz.split(2)
+>>> kardiz.split(2) # ilk parametre yok ve hata aliyoruz.
 
 Traceback (most recent call last): 
 File "<stdin>", line 1, in <module> 
@@ -118,12 +118,513 @@ Yukarıdaki hatayı engellemek için bölme ölçütünü de açıkça belirtmem
 >>> arkadaşlar = "Ahmet, Mehmet, Kezban, Mualla, Süreyya, Veli" 
 >>> arkadaşlar.split (",", 3)
 
-['Ahmet', ' Mehmet', ' Kezban', ' Mualla, Süreyya, Veli']
+['Ahmet', ' Mehmet', ' Kezban', ' Mualla, Süreyya, Veli'] # ilk 3 ü böldü, digerleri oldugu gibi kaliyor.
+
+>>> sürüm = sys.version 
+>>> print(sürüm[:5])
+
+Yada # her ikisi de ayni sonucu vermiyor ama sys.version komutunu bölebiliriz.
+
+>>> sürüm = sys.version 
+>>> sürüm.split()
+name = "Mike, Alan, Edgar" 
+print (name.split()[0]) # listenin ilk ogesini yazdirmak icin bu komutu kullaniyoruz.
+
+Mike, 
+
+print (name.split(",")[0])
+
+Mike 
+
+
+<<< rsplit () >>>
+
+split() ile rsplit() arasındaki tek fark, split() metodunun karakter dizisini soldan sağa,rsplit() metodunun ise sağdan sola doğru okumasıdır.
+
+>>> kardiz.split(" ", 1)
+['Ankara', 'Büyükşehir Belediyesi'] # Ankara’yi böldü
+
+>>> kardiz.rsplit(" ", 1)
+['Ankara Büyükşehir', 'Belediyesi'] # Belediyesi’ni böldü.
+
+
+<<< splitlines() >>>
+
+Bir karakter dizisini satır satır ayırmak için kullaniyoruz. Mesela elinizde uzun bir metin olduğunu ve amacınızın bu metin içindeki herbir satırı ayrı ayrı almak olduğunu düşünün. İşte splitlines() metoduyla bu amacınızı gerçekleştirebilirsiniz.
+
+print (metin.splitlines()) # komutumuz bu. Parametresiz de olabilir, 1 tane parametre de alabilir.
+
+Bu komutu verdigimizde, metin, enter tusuna bastigimiz yerlerden bölünür. 
+
+print (metin.splitlines(True)), komutu bize cumlenin kesildigi yerleri (“\n“) aktif olarak gösterecektir.
+
+
+<<< lower () >>>
+
+Bazı programlarda kullanıcıdan istenen veriler büyük-küçük harfe duyarlıdır. Yani mesela kullanıcıdan bir parola isteniyorsa, kullanıcının bu parolayı büyük-küçük harfe dikkat ederek yazması gerekir. Bu programlar açısından, örneğin ‘parola’ ve ‘Parola’ aynı kelimeler değildir. Mesela kullanıcının parolası ‘parola’ ise, bu kullanıcı programa ‘Parola’ yazarak giremez.
+
+Peki programımızın büyük-küçük harfe duyarlı olmamasını nasıl sağlayabiliriz? 
+
+kişi = input ("Aradığınız kişinin adı ve soyadı: ") 
+kişi = kişi.lower ()
+
+if kişi == "ahmet öz": 
+print("email: aoz@hmail.com")
+print("tel : 02121231212") 
+print("şehir: istanbul")
+
+elif kişi == "mehmet söz": 
+print("email: msoz@zmail.com") 
+print("tel : 03121231212") 
+print("şehir: ankara")
+
+elif kişi == "mahmut göz": 
+
+print("email: mgoz@jmail.com") 
+print("tel : 02161231212") 
+print("şehir: istanbul")
+
+else: 
+print("Aradığınız kişi veritabanında yok!")
+
+Artık kullanıcı ‘ahmet öz’ de yazsa, ‘Ahmet Öz’ de yazsa, hatta ‘AhMeT öZ’ de yazsa programımız doğru çalışacaktır. Peki bu nasıl oluyor? Elbette lower() metodu sayesinde...
+
+Yukarıdaki örneklerinde bize gösterdiği gibi, lower() metodu,karakter dizisindeki bütün harﬂeri küçük harfe çeviriyor.
+
+>>> kardiz = "ELMA" 
+>>> kardiz.lower ()
+'elma'
+
+>>> kardiz = "arMuT" 
+>>> kardiz.lower ()
+'armut'
+
+>>> kardiz = "PYTHON PROGRAMLAMA" 
+>>> kardiz.lower ()
+'python programlama'
+
+Python türkce karakterileri kücültürken hata verir. Bunun cozumu ise basittir:
+
+iller = "ISPARTA, ADIYAMAN, DİYARBAKIR, AYDIN, BALIKESİR, AĞRI"
+
+iller = iller.replace ("I", "ı").replace("İ", "i").lower() 
+print(iller)
+
+ısparta, adıyaman, diyarbakır, aydın, balıkesir, ağrı
+
+Bu kodlarla yaptığımız sey çok basit: 
+
+1.İlk replace() metoduyla karakter dizisi içinde geçen bütün ‘I’ harﬂerini, ‘ı’ ile değiştiriyoruz. 
+
+2.İkinci replace() metoduyla karakter dizisi içinde geçen bütün ‘İ’ harﬂerini ‘i’ ile değiştiriyoruz.
+
+3.Bu iki işlemin ardından karakter dizisi içinde geçen ‘I’ ve ‘İ’ harﬂerini küçültmüş olduk. Ancak öteki harﬂer henüz küçülmedi. O yüzdende karakter dizimiz üzerine birde lower() metodunu uyguluyoruz. Böylece bütün harﬂer düzgün bir şekilde küçülmüş oluyor. 
+
+4.Bu kodlarda farklı metotları uç uca nasıl eklediğimize dikkat edin.
+
+<<< upper () >>>
+
+Hatırlarsanız lower() metodu yardımıyla karakter dizileri içindeki harﬂeri küçültüyorduk. upper() metodu ise bu harﬂeri büyütmemizi sağlar.
+
+>>> kardiz = "kalem" 
+>>> kardiz.upper()
+
+'KALEM'
+
+şehir = input("Hava durumunu öğrenmek için bir şehir adı girin: ")
+
+şehir = şehir.upper()
+
+if şehir == "ADANA": 
+print("parçalı bulutlu")
+
+elif şehir == "ERZURUM": 
+print("karla karışık yağmurlu")
+
+elif şehir == "ANTAKYA": 
+print("açık ve güneşli")
+
+else: 
+print("Girdiğiniz şehir veritabanında yok!")
+
+Türkce karakter problem lower () da oldugu gibi upper () da da var. 
+
+
+<<< islower(), isupper() >>>
+
+lower() ve upper () degistirici methodlardir. Fakat islower () ve isupper () ise sorgulayici methodlardir. isupper () ve islower (), bir karakter dizisinin tamamen büyük \ küçük harﬂerden oluşup oluşmadığını sorguluyorlar. 
+
+>>> kardiz = "istihza" 
+>>> kardiz.islower()
+True
+
+>>> kardiz = "ANKAra" 
+>>> kardiz.isupper()
+False
+
+Yazdığınız programlarda, örneğin, kullanıcıdan gelen verinin sadece küçük harﬂerden oluşmasını istiyorsanız bu metottan yararlanarak kullanıcıdan gelen verinin gerçekten tamamen küçük harﬂerden oluşup oluşmadığını denetleyebilirsiniz: 
+
+veri = input("Adınız: ")
+
+if not veri.islower(): 
+print("Lütfen isminizi sadece küçük harflerle yazın")
+
+Örneğin, internet kültüründe kullanıcıların forum ve e.posta listesi gibi yerlerde tamamı büyük harﬂerden oluşan kelimelerle yazması kaba bir davranış olarak kabul edilir. Kullanıcıların tamamı büyük harﬂerden oluşan kelimeler kullanmasını engellemek için yukarıdaki metotlardan yararlanabilirsiniz: 
+
+veri = input("mesajınız: ") 
+böl = veri.split()
+
+for i in böl: 
+if i.isupper(): 
+print("Tamamı büyük harflerden oluşan kelimeler kullanmayın!")
+split () kullanmazsak python verinin genelini dikkate alacak ve bir tek ufak harf bile olursa yani verinin hepsi buyuk harf olmazsa sistem hata vermeyecek. O yüzden split () kullanmak lazim 
+
+
+<<< endswith() >>>
+
+Sorgulayicidir.  Bu metot yardımıyla bir karakter dizisinin hangi karakter dizisi ile bittiğini sorgulayabiliyoruz. 
+
+Yani örneğin: 
+
+>>> kardiz = "istihza" 
+>>> kardiz.endswith("a")
+True
+
+Istihza “a” ile bittigi icin true ciktisi verdi.
+
+>>> kardiz.endswith("z")
+False
+
+Birkac örnek:
+
+d1 = "python.ogg" 
+d2 = "tkinter.mp3" 
+d3 = "pygtk.ogg" 
+d4 = "movie.avi" 
+d5 = "sarki.mp3" 
+d6 = "filanca.ogg" 
+d7 = "falanca.mp3" 
+d8 = "dosya.avi" 
+d9 = "perl.ogg" 
+d10 = "c.avi" 
+d11 = "c++.mp3"
+
+for i in d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11: 
+if i.endswith(".mp3"): 
+print(i)
+
+Bu örnekte, elimizde farklı uzantılara sahip bazı dosyalar olduğunu varsaydık ve bu dosya adlarının herbirini ayrı birer değişken içinde depoladık. Gördüğünüz gibi, dosya uzantıları .ogg, .mp3 veya .avi. Bizim burada amacımız elimizdeki mp3 dosyalarını listelemek. Bu işlem için endswith() metodundan yararlanabiliyoruz.
+
+Yukarıdaki örneği, dilerseniz, endswith() metodunu kullanmadan şöylede yazabilirsiniz: 
+for i in d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11: 
+if i[-4:len(i)] == ".mp3": 
+print(i)
+
+endswith() metodu özellikle dosya uzantılarına göre dosya türlerini tespit etmede oldukça işe yarar bir metottur.
+
+
+<<< startswith () >>>
+
+endswith() metodunun yaptığı işin tam tersini yapar. 
+
+startswith() metodu bir karakter dizisinin hangi karakter veya karakterlerle başladığını denetler: 
+
+>>> kardiz = "python" 
+>>> kardiz.startswith("p")
+True
+
+>>> kardiz.startswith("a")
+False
+
+d1 = "python.ogg" 
+d2 = "tkinter.mp3" 
+d3 = "pygtk.ogg" 
+d4 = "movie.avi" 
+d5 = "sarki.mp3" 
+d6 = "filanca.ogg" 
+d7 = "falanca.mp3" 
+d8 = "dosya.avi" 
+d9 = "perl.ogg" 
+d10 = "c.avi" 
+d11 = "c++.mp3"
+
+for i in d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11: 
+if i.startswith("p"): 
+print(i)
+
+ayni etki farkli yöntem :
+
+for i in d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11: 
+if i[0] == "p": 
+print(i)
+
+2 harf ile yapilan bir örnek:
+
+for i in d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11: 
+if i.startswith("py"): 
+print(i)
+yada;
+
+for i in d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11: 
+if i[:2] == "py": 
+print(i)
+<<< Karakter Dizilerinin Metotları (Devamı) >>>
+
+<<< capitalize () >>>
+
+Degistirici metot. Görevi karakter dizilerinin yalnızca ilk harﬁni büyütmektir. 
+
+Örneğin:
+
+>>> a = "python" 
+>>> a.capitalize()
+
+'Python'
+
+>>> kardiz = "istanbul" 
+>>> kardiz.capitalize() # karakter dizileri degismediginden dolayi, burada kardizi tekrar tanimliyoruz. 
+'Istanbul' # Istanbul diye cikti verdi, dikkat!
+
+Python’da „i“ harfini büyütürsek cikti „I“ seklinde olacaktir. „i“ harfi ile bir problem var. Ama ayni durum ğ, ş, ç, ü, ö ile yasanmiyor. 
+
+“i” ile ilgili cözüm:
+
+kardiz = "istanbul büyükşehir belediyesi"
+
+if kardiz.startswith("i"): 
+kardiz = "İ" + kardiz[1:]
+
+kardiz = kardiz.capitalize()
+print(kardiz)
+
+
+<<< title () >>>
+
+Birden fazla kelimeden oluşan karakter dizilerinin her kelimesinin ilk harﬂerini büyütür. 
+
+>>> a = "python programlama dili" 
+
+>>> a.capitalize()
+'Python programlama dili'
+
+>>> a.title()
+'Python Programlama Dili'
+
+„i“ harfi sikintisi burda da var. Büyüttügümüz zaman „I“ oluyor.
+
+
+Örnek 1.a.:
+
+kardiz = "istanbul"
+if kardiz.startswith("i"): 
+kardiz = "İ" + kardiz[1:] 
+kardiz = kardiz.title() # bu komutun ne ise yaradigini, asagida bu komutu silerek gösteriyoruz.
+else: 
+kardiz = kardiz.title()
+print(kardiz)
+
+Istanbul
+
+Örnek 1.b.:
+
+kardiz = "istanbul büyükşehir belediyesi"
+
+if kardiz.startswith ("i"): 
+kardiz = "İ" + kardiz [1:] 
+else: 
+kardiz = kardiz.title()
+print (kardiz)
+
+İstanbul büyükşehir belediyesi
+
+Burada yalnızca ilk kelimenin ilk harﬁ büyüdü. Halbuki title() metodunun işleyişi gereğince karakter dizisi içindeki bütün kelimelerin ilk harﬂerinin büyümesi gerekiyordu. İşte o satır bütün kelimelerin ilk harﬂerinin büyümesini sağlıyor. Eğer bir kelimenin ilk harﬁ zaten büyükse title() metodu bu harfe dokunmaz, ama karakter dizisi içindeki öbür kelimelerin ilk harﬂerini yine de büyütür.
+
+İşte yukarıda title() metodunun bu özelliğinden faydalanıyoruz. kardiz = "İ" + kardiz[1:] komutu karakter dizisinin ilk kelimesinin ilk harﬁni düzgün bir şekilde büyütüyor, ama geri kalan kelimelere hiçbirşey yapmıyor. kardiz = kardiz.title() komutu ise karakter dizisi içindeki geri kalan kelimelerin ilk harﬂerini büyütüyor. Böylece istediğimiz çıktıyı elde edebilmiş oluyoruz. Yalnız bu kodlarda bir şey dikkatinizi çekmiş olmalı. kardiz = kardiz.title() komutunu program içinde iki yerde kullandık. Programcılıktaki en önemli ilkelerden biride mümkün olduğunca tekrardan kaçınmaktır. Eğer yazdığınız bir programda aynı kodları program boyunca tekrar tekrar yazıyorsanız muhtemelen bir yerde hata yapıyorsunuzdur. Öyle bir durum da yapmanız gereken şey kodlarınızı tekrar  gözden geçirip, tekrar eden kodları nasıl azaltabileceğinizi düşünmektir.
+
+kardiz = "istanbul büyükşehir belediyesi"
+
+if kardiz.startswith("i"): 
+kardiz = "İ" + kardiz[1:]
+
+kardiz = kardiz.title()
+
+print(kardiz)
+
+
+kardiz = kardiz.title() komutunu hem if bloğunda, hemde else bloğunda kullandığımız için, programımız her koşulda bu kodu zaten çalıştıracak. O yüzden bu satırı if bloğuna yazdıktan sonra birde aynı şeyi else bloğu içine yazmak gereksiz.Onun yerine else bloğunu tamamen kaldırıp, o satırı if bloğunun çıkışına yerleştirebiliriz.
+
+Ama bir dakika! Burada bir sorun var! Bu kodlar ‘i’ harﬁnin karakter dizisinin yalnızca en başında yer aldığı durumlarda düzgün çalışacaktır. Bu kodlar mesela şu karakter dizisini düzgün büyütemez: 
+
+on iki ada
+
+Bu sorunu nasil cözeriz:
+kardiz = "on iki ada"
+
+for kelime in kardiz.split(): 
+if kelime.startswith("i"): 
+kelime = "İ" + kelime[1:]
+kelime = kelime.title()
+
+print (kelime, end=" ") # split komutu verdigimiz icin, her kelimeden sonar print otomatik olarak “\n” komutu vereceginden, yan yana yazdirmak icin end = “ “ komutu kullandik.
+
+
+<<< swapcase () >>>
+
+Bu metot bir karakter dizisi içindeki büyük harﬂeri küçük harfe; küçük harﬂeride büyük harfe dönüştürür. 
+
+
+>>> kardiz = "python" 
+>>> kardiz.swapcase()
+'PYTHON'
+
+>>> kardiz = "Python"
+ >>> kardiz.swapcase()
+'pYTHON'
+
+Türkce karakterler yine sikintili. Örnek cözüm:
+
+kardiz = "istanbul"
+
+for i in kardiz: 
+if i == 'İ': 
+kardiz = kardiz.replace('İ', 'i') 
+elif i == 'i': 
+kardiz = kardiz.replace('i', 'İ') 
+else:
+kardiz = kardiz.replace(i, i.swapcase())
+print (kardiz)
+
+
+<<< casefold () >>>
+
+Bu metot işlev olarak lower() metoduna çok benzer. HattaTürkçe açısından, bu metodun lower() metodundan hiçbir farkı yoktur. Ancak bazı başka dillerde, bu metot bazı harﬂer için lower() metodunun verdiğinden farklı bir çıktı verir. Örneğin Almancadaki ‘ß’ harﬁ bu duruma bir örnek olabilir: 
+
+>>> "ß".lower() 
+'ß'
+>>> "ß".casefold() 'ss' 
+
+Gördüğünüz gibi, lower() ve casefold() metotları bu harfe farklı davranıyor. Türkçedeki İ-i sorunu bu metot içinde aynen geçerlidir.
+
+
+<<< strip(), lstrip(), rstrip() >>>
+
+Genel olarak içinde anlamsız yada gereksiz karakterler barındıran metinleri bu anlamsız ve gereksiz karakterlerden temizlememize yardimci olur. Mesela forward yapilan maillerde > isareteni temizleyebiliriz.
+
+
+>>> kardiz = " istihza "
+
+Isthiza’nin saginda ve solunda istenmeyen bosluklar var. Bunlari strip() ile temizleyebiliriz. 
+
+>>> kardiz.strip()
+'istihza' # temizlendi 
+
+strip() metodu yukarıdaki örnekte olduğu gibi parametresiz olarak kullanıldığında, bir karakter dizisinin sağında veya solunda bulunan belli başlı karakterleri kırpar. strip() metodunun ön tanımlı olarak kırptığı karakterler şunlardır:
+
+‘‘ 	boşluk karakteri 
+\t 	sekme (TAB) oluşturan kaçış dizisi 
+\n 	satır başına geçiren kaçış dizisi 
+\r 	imleci aynı satırın başına döndüren kaçış dizisi 
+\v 	düşey sekme oluşturan kaçış dizisi 
+\f 	yeni bir sayfaya geçiren kaçış dizisi
+
+Eğer strip() metoduna herhangi bir parametre vermezsek bu metot otomatik olarak karakter dizilerinin sağında ve solunda bulunan yukarıdaki karakterleri kırpacaktır. Ancak eğer biz istersek strip() metoduna bir parametre vererek bu metodun istediğimiz herhangi başka bir karakteri kırpmasınıda sağlayabiliriz.
+
+Örneğin: 
+
+>>> kardiz = "python"
+ >>> kardiz.strip("p")
+'ython'
+
+
+Burada strip() metoduna parametre olarak “p” karakter dizisini vererek, strip() metodunun, karakter dizisinin başında bulunan “p” karakterini ortadan kaldırmasını sağladık. Yalnız strip() metodunu kullanırken bir noktaya dikkat etmelisiniz. Bu metot bir karakter dizisinin hem başında, hemde sonunda bulunan karakterlerle ilgilenir.
+
+>>> kardiz = "kazak" 
+>>> kardiz.strip("k")
+'aza'
+
+Gördüğünüz gibi, strip() metoduna “k” parametresini vererek, “kazak” adlı karakter dizisinin hem başındaki hemde sonundaki “k” harﬂerini kırpmayı başardık. Eğer bu metoda verdiğiniz parametre karakter dizisinde geçmiyorsa, bu durumda strip() metodu herhangi bir işlem yapmaz. Yada aradığınız karakter, karakter dizisinin yalnızca tek bir tarafında (mesela sadece başında veya sadece sonunda) geçiyorsa, strip() metodu, ilgili karakter hangi taraftaysa onu siler. Aranan karakterin bulunmadığı taraﬂa ilgilenmez.
 
 
 
 
+Email örnegi:
+
+metin = """ 
+> Python programlama dili Guido Van Rossum adlı Hollandalı bir programcı tarafından 
+> 90'lı yılların başında geliştirilmeye başlanmıştır. Çoğu insan, isminin Python 
+> olmasına bakarak, bu programlama dilinin, adını piton yılanından aldığını düşünür. 
+> Ancak zannedildiğinin aksine bu programlama dilinin adı piton yılanından gelmez. 
+> Guido Van Rossum bu programlama dilini, The Monty Python adlı bir İngiliz komedi 
+> grubunun, Monty Python's Flying Circus adlı gösterisinden esinlenerek adlandırmıştır. 
+> Ancak her ne kadar gerçek böyle olsa da, Python programlama dilinin pek çok yerde 
+> bir yılan figürü ile temsil edilmesi neredeyse bir gelenek halini almıştır diyebiliriz. 
+"""
+for i in metin.split(): 
+print(i.strip("> "), end=" ")
+
+lstrip () soldaki karakteri, rstrip () ise sagdaki karakteri siler.
+
+>>> "kazak".lstrip("k")
+'azak
+
+>>> "kazak".rstrip("k")
+'kaza'
 
 
+Bu arada, yukarıdaki metotları doğrudan karakter dizileri üzerine uygulayabildiğimize de dikkat edin. Yani şu iki yöntemde uygun ve doğrudur:
+
+>>> kardiz = "karakter dizisi" 
+>>> kardiz.metot_adı() 
+
+veya: 
+
+>>> "karakter dizisi".metot_adı()
 
 
+<<< join () >>> (cok kullanilan önemli bir metot, iyi anlamak gerek)
+
+Hatırlarsanız şimdiye kadar öğrendiğimiz metotlar arasında split() adlı bir metot vardı.Bu metodun ne işe yaradığını ve nasıl kullanıldığını biliyorsunuz: 
+
+>>> kardiz = "Beşiktaş Jimnastik Kulübü" 
+>>> bölünmüş = kardiz.split() 
+>>> print(bölünmüş)
+
+['Beşiktaş', 'Jimnastik', 'Kulübü']
+
+Biz bu grup içindeki karakter dizilerini tekrar birleştirmek istersek ne yapacağız? Şimdi şu kodlara çok dikkatlice bakın: 
+
+>>> " ".join(bölünmüş)
+
+'Beşiktaş Jimnastik Kulübü'
+Gördüğünüz gibi, “Beşiktaş Jimnastik Kulübü” adlı karakter dizisinin ilk halini tekrar elde ettik. Yani bu karakter dizisine ait, bölünmüş parçaları tekrar bir araya getirdik. Ancak bu işi yapan kod gözünüzüne biraz tuhaf ve anlaşılmaz görünmüş olabilir. İlk başta dikkatimizi çeken şey, bu metodun öbür metotlara göre biraz daha farklı bir yapıya sahipmiş gibi görünmesi. Ama belki yukarıdaki örneği şöyle yazarsak bu örnek biraz daha anlaşılır gelebilir gözünüze:
+
+>>> birleştirme_karakteri = " " 
+>>> birleştirme_karakteri.join(bölünmüş)
+
+Örnek:
+>>> bölünmüş.join(birleştirme_karakteri)  # bu kullanim kesinlikle yanlis. 
+
+Buradaki hata mesajı bize şöyle diyor: ‘liste nesnesinin join adlı bir niteliği yoktur!’. Bu cümledeki ‘liste nesnesi’ ifadesine özellikle dikkatinizi çekmek istiyorum. Biz şimdiye kadar iki tür nesne (yada başka bir ifadeyle veri tipi) görmüştük. Bunlar karakter dizileri ve sayılardı. Burada karşımıza üçüncü bir nesne çıkıyor. Gördüğümüz kadarıyla bu yeni nesnenin adı ‘liste’.
+
+İşte yukarıdaki hatayı almamızın nedeni, aslında karakter dizilerine ait bir metot olan join() metodunu bir liste üzerinde uygulamaya çalışmamız. Böyle bir durumda da Python doğal olarak bizi ‘liste nesnelerinin join adlı bir niteliği olmadığı’ konusunda uyarıyor. Bütün bu anlattıklarımız bizi şu sonuca ulaştırıyor: Bir veri tipine ait metotlar doğal olarak yalnızca o veri tipi üzerinde kullanılabilir. Mesela yukarıdaki örnekte gördüğümüz gibi , bir karakter dizisi metodu olan join()‘i başka bir veri tipine uygulamaya çalışırsak hata alırız.
+
+Sonuç olarak, join() adlı metodu bölünmüş adlı değişkene uygulayamayacağımızı anlamış bulunuyoruz.  O halde bu metotla birlikte kullanılmak üzere bir karakter dizisi bulmamız gerekiyor.
+
+Bu metot görevini yerine getirirken, yani karakter dizisi gruplarını birleştirirken birbirleştirme karakterine ihtiyaç duyar. Bizim örneğimizde bu birleştirme karakteri bir adet boşluktur.
+
+>>> kardiz = "Beşiktaş Jimnastik Kulübü" 
+>>> bölünmüş = kardiz.split() 
+>>> print(bölünmüş)
+
+['Beşiktaş', 'Jimnastik', 'Kulübü']
+
+>>> kardiz = " ".join(bölünmüş) 
+>>> print(kardiz)
+
+Beşiktaş Jimnastik Kulübü
+
+# kardiz = "-".join(bölünmüş) 
+# kardiz = "".join(bölünmüş) gibi farkli ayraclarda kullanabiliriz.
+
+
+<<< count () >>>
