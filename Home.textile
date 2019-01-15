@@ -628,3 +628,365 @@ Beşiktaş Jimnastik Kulübü
 
 
 <<< count () >>>
+
+Bir karakter dizisi üzerinde herhangi bir değişiklik yapmamızı sağlamaz. Bu metodun görevi bir karakter dizisi içinde belli bir karakterin kaç kez geçtiğini sorgulamaktır.
+
+>>> şehir = "Kahramanmaraş" 
+>>> şehir.count("a")
+5 
+count () genelde tek parametre ile kullanilir ama 3 tane parametre alabilir.
+
+>>> şehir = "adana" 
+>>> şehir.count("a")
+3
+
+>>> şehir.count("a", 1)
+2
+
+>>> şehir.count("a", 2)
+2
+
+Ikinci parametre, count() metodunun bir karakteri saymaya başlarken karakter dizisinin kaçıncı sırasından başlayacağını gösteriyor. Bu örnekte ikinci parametre olarak 1 sayısını verdiğimiz için, Python saymaya“adana” karakter dizisinin 1. Sırasından başlayacak.
+
+Bu metodu kullanarak, örneğin, kullanıcıyı aynı karakterden yalnızca bir adet girmeye zorlayabilirsiniz. Bunun için mesela şöyle bir yapı kullanabilirsiniz:
+
+parola = input("parolanız: ")
+
+kontrol = True # bu ne demek ögren!
+
+for i in parola: 
+if parola.count(i) > 1: 
+kontrol = False
+if kontrol: 
+print('Parolanız onaylandı!') 
+
+else: 
+print('Parolanızda aynı harfi bir kez kullanabilirsiniz!')
+
+
+Yukarıdakine benzer durumların dışında count() metodunu şöyle durumlarda da kullanabilirsiniz:
+
+kelime = input("Herhangi bir kelime: ")
+
+for harf in kelime: 
+print("{} harfi {} kelimesinde {} kez geçiyor!".format (harf, kelime, kelime.count(harf)))
+
+
+Ancak burada şöyle bir problem var: ‘adana’ kelimesi içinde birden fazla geçen harﬂer (mesela ‘a’ harﬁ) çıktıda birkaç kez tekrarlanıyor. Yani mesela ‘a’ harﬁnin geçtiği her yerde programımız ‘a’ harﬁnin kelime içinde kaç kez geçtiğini rapor ediyor. İstediğiniz davranış bu olabilir. Ama bazı durumlarda her harﬁn kelime içinde kaç kez geçtiği bilgisinin yalnızca bir kez raporlanmasını isteyebilirsiniz. Yani siz yukarıdaki gibi bir çıktı yerine şöyle bir çıktı elde etmek istiyor olabilirsiniz: 
+
+a harfi adana kelimesinde 3 kez geçiyor! 
+d harfi adana kelimesinde 1 kez geçiyor! 
+n harfi adana kelimesinde 1 kez geçiyor!
+
+Böyle bir çıktı elde edebilmek için şöyle bir program yazabilirsiniz: 
+kelime = input("Herhangi bir kelime: ") 
+sayaç = ""
+
+for harf in kelime: 
+if harf not in sayaç: 
+sayaç += harf
+*for harf in sayaç: 
+print("{} harfi {} kelimesinde {} kez geçiyor!".format(harf, kelime, kelime.count(harf)))
+
+*son for döngüsünü su sekilde sadelestirebiliriz:
+
+*for harf in sayaç: 
+print(harf, kelime, kelime.count(harf))
+
+count() metodu bir karakter dizisi içinde belli bir karakterin kaç kez geçtiğini sorgulamamızı sağlar. Örneğin bu metodu count("a") şeklinde kullanırsak Python bize karakter dizisi içindeki bütün “a” harﬂerinin sayısını verecektir. Eğer bu metoda 2. ve 3. parametreleri de verirsek, sorgulama işlemi karakter dizisinin belli bir kısmında gerçekleştirilecektir.
+
+Örneğin count ("a", 4, 7) gibi bir kullanım,bize karakter dizisinin 4.ve7. karakterleri arasında kalan “a” harﬂerinin sayısını verecektir.
+
+<<< index (), rindex () >>> ( 3 parametre alir)
+
+Karakterlerin,bir karakter dizisi içinde hangi sırada bulunduğunu öğrenmek için index() adlı bir metottan yararlanabiliriz.  
+
+Örneğin:
+
+>>> kardiz = "python" 
+>>> kardiz.index("p")
+0
+
+>>> kardiz.index („
+
+Bu metodun özelliği, sorguladığımız karakterin, karakter dizisi içinde geçtiği ilk konumu vermesidir. index() metodu 0. Konumdaki ‘a’ harﬁni gördükten sonra karakter dizisinin geri kalanına bakmaz. index() metodunun 2. Ve 3. Parametreleri de aynen count() metodundaki gibi çalışır. Yani Python’ın sorgulama işlemini hangi sıra aralıklarından gerçekleştireceğini gösterir.
+
+>>> kardiz = "adana" 
+>>> kardiz.index("a", 1, 3)
+2
+
+Bu defa Python’ın aramaya 3. Sıradan başlamasını istedik. Dolayısıyla Python 0. Ve 2. Sıralardaki ‘a’ harﬂerini görmezden gelip bize 4.sıradaki ‘a’ harﬁnin sırasını bildirdi.
+
+>>> kardiz.index("a", 3)
+4
+
+Sirasiyla butun „a“ harflerini bulmak icin ise:
+
+kardiz = "adana"
+
+for i in range(len(kardiz)): 
+print(kardiz.index("a", i))
+
+0 
+2 
+2 
+4 
+4
+
+Burada 2 ve 4 sayılarının birden fazla geçtiğini görüyoruz. Bunu engellemek için şöyle bir kod yazabiliriz: 
+
+kardiz = input("Metin girin: ") 
+aranacak = input("Aradığınız harf: ")
+
+for i in range(len(kardiz)): 
+if i == kardiz.index(aranacak, i): 
+print(i)
+
+Bu kodlarla yaptığımız şey şu: 
+Öncelikle karakter dizisinin uzunluğunu gösteren sayı aralığı üzerinde bir for döngüsü kuruyoruz. Kullanıcının burada yine “adana” karakter dizisini girdiğini varsayarsak, “adana” karakter dizisinin uzunluğu 5 olduğu için for döngümüz şöyle görünecektir: 
+
+for i in range(5): ... 
+
+Daha sonra for döngüsü içinde tanımladığımız i değişkeninin değerinin, karakter dizisi içinde aradığımız karakterin konumu ile eşleşip eşleşmediğini kontrol ediyoruz ve değeri eşleşen sayıları print() fonksiyonunu kullanarak ekrana döküyoruz. Eğer bu kodlar ilk bakışta gözünüze anlaşılmaz göründüyse bu kodları birde şu şekilde yazarak arka planda neler olup bittiğini daha net görebilirsiniz:
+
+Python’ın, karakter dizisini soldan saga doğru değilde, sağdan sola doğru okumasınıda sağlayabilirsiniz. Bu iş için rindex() adlı bir metottan yararlanacağız. 
+
+>>> kardiz = "adana" 
+>>> kardiz.index("a")
+0
+
+>>> kardiz.rindex("a") # sagdan sola oku ve yakaladigin ilk degerin soldan okunusuna gore yerini soyle!
+4
+
+<<< find(), rfind() >>>
+
+find() ve rfind() metotları tamamen index() ve rindex() metotlarına benzer. find() ve rfind() metotlarının görevide bir karakter dizisi içindeki bir karakterin konumunu sorgulamaktır. 
+
+>>> kardiz = "adana" >>> kardiz.find("a")
+0
+
+>>> kardiz.rfind("a")
+4
+Peki index() / rindex() ve find() / rfind() metotları arasında ne fark var? index() ve rindex() metotları karakter dizisi içindeki karakteri sorgularken,eğer o karakteri bulamazsa bir Value Error hatası verir. Ama find() ve rfind() metotları böyle bir durumda -1 çıktısı verir. Bu iki metot çifti arasındaki tek fark budur.
+
+
+<<< center() >>> (Bu komut, for ile nasil kullaniliyr?, incele)
+
+Center kelimesi İngilizce’de ‘orta,merkez, ortalamak’ gibi anlamlara gelir. Bu anlama uygun olarak, center() metodunu karakter dizilerini ortalamak için kullanabilirsiniz. Örneğin: 
+
+for metot in dir(""):  # dir metodundaki komutlari ortalayarak yazdirir.
+print(metot.center(15))
+
+Gördüğünüz gibi center() metodu bir adet parametre alıyor. Bu parametre, karakter dizisine uygulanacak ortalama işleminin genişliğini gösteriyor. 
+
+>>> kardiz.center(1)
+'python'
+
+>>> kardiz.center(10)
+‘  python  ‘
+
+center() metoduna verilen genişlik parametresi aslında bir karakter dizisinin toplam kaç karakterlik bir yer kaplayacağını gösteriyor. Mesela yukarıdaki örnekte bu metoda verdiğimiz 10 sayısı "python" adlı karakter dizisinin toplam10 karakterlik bir yer kaplayacağını gösteriyor. Kaplanacak yere karakter dizisinin kendiside dahildir. Yani 10 olarak belirttiğimiz boşluk adedinin 6‘sı ‘python’ kelimesinin kendisi tarafından işgal ediliyor.
+
+
+for i in range(1, 20): ... 
+kardiz.center(i)
+
+'python' 
+'python' 
+'python' 
+'python' 
+'python'
+'python'
+'  python' 
+'   python ' 
+'    python ' 
+'     python ' 
+'       python ' 
+'         python ' 
+'          python ' 
+'            python ' 
+'             python '
+…
+…
+…
+…
+
+Dikkat ederseniz çıktının ilk altı satırın da karakter diziisinin konumud eğişmiyor. Ancak center() metoduna verilen parametrenin değeri karakter dizisinin  uzunluğunu aştığı anda karakter dizisi ortaya doğru ilerlemeye başlıyor. center() metodu genellikle yukarıdaki gösterdiğimiz şekilde tek bir parametre ile birlikte kullanılır. Ancak bu metot aslında bir parametre daha alır.Şu örneği inceleyelim: 
+
+>>> kardiz = "elma" 
+>>> kardiz.center(10, "-")
+
+'---elma---'
+
+
+<<< rjust (), ljust() >>>
+
+Bu metotlarda tıpkı bir önceki center() metodu gibi karakter dizilerini hizalama vazifesi görür. rjust() metodu bir karakter dizisini sağayaslarken,ljust() metodu karakter dizisini sola yaslar.
+
+kardiz.ljust(7, ".")
+'tel no.'
+
+>>> for i in "elma", "armut", "patlıcan": 
+... 	i.ljust(10, ".")
+
+'elma......' 
+'armut.....' 
+'patlıcan..'
+
+Gördüğünüz gibi,bu metot karakter dizilerini şık bir biçimde sola hizalamamıza yardımcı oluyor. rjust() metodu ise, ljust() metodunun yaptığı işin tam tersini yapar.
+
+Yani karakter dizilerini sola değil saga yaslar: >>> for i in "elma", "armut", "patlıcan": ... i.rjust(10, ".") ... '......elma' '.....armut' '..patlıcan'
+
+
+<<< zfill () >>
+
+Bu metot kimi yerlerde işimizi epey kolaylaştırabilir.  zfill() metodu yardımıyla karakter dizilerinin sol tarafına istediğimiz sayı dası fırekleyebiliriz:
+
+>>> a = "12" 
+>>> a.zfill(3)
+'012'
+
+for i in range(11): ... 
+print(str(i).zfill(2)) 
+
+00
+01
+02
+03
+04
+05
+06
+07
+08
+09
+10
+
+Burada str() fonksiyonunu kullanarak, range() fonksiyonundan elde ettiğimiz sayıları birer karakter dizisine çevirdiğimize dikkat edin.Çünkü zfill() karakter dizilerinin bir metodudur. Sayıların değil...
+   
+<<< partition (), rpartition() >>>
+
+Bu metot yardımıyla bir karakter dizisini belli bir ölçüte göre üçe bölüyoruz.Örneğin: 
+
+>>> a = "istanbul" 
+>>> a.partition("an")
+
+('ist', 'an', 'bul')
+
+Eğer partition() metoduna parantez içinde verdiğimiz ölçüt karakter dizisi içinde bulunmuyorsa şu sonuçla karşılaşırız: 
+
+>>> a = "istanbul" 
+>>> a.partition("h")
+
+('istanbul', '', '')
+                                                                 
+Gelelim rpartition() metoduna...Bu metotda partition() metodu ile aynı işi yapar, ama yöntemi biraz farklıdır. partition() metodu karakter dizilerini soldan saga doğru okur. rpartition() metodu ise sağdan sola doğru. Peki bu durumun ne gibi bir sonucu vardır? 
+
+>>> b = "istihza" 
+>>> b.partition("i")
+
+('', 'i', 'stihza')
+
+Gördüğünüz gibi, partition() metodu karakter dizisini ilk ‘i’ harﬁnden böldü. Şimdi aynı işlemi rpartition() metodu ile yapalım: 
+
+>>> b.rpartition("i")
+('ist', 'i', 'hza')
+
+rpartition() metodu ise, karakter dizisini sağdan sola doğru okuduğu için ilk ‘i’ harﬁnden değil, son ‘i’ harﬁnden böldü karakter dizisini.
+
+partition() ve rpartition() metotları, ölçütün karakter dizisi içinde bulunmadığı durumlarda da farklı tepkiler verir:
+
+>>> b.partition("g")
+('istihza', '', '')
+
+>>> b.rpartition("g")
+('', '', 'istihza')
+
+
+<<< encode () >>>
+
+Bu metot yardımıyla karakter dizilerimizi istediğimiz kodlama sistemine göre kodlayabiliriz. Python3.x’te varsayılan karakter kodlaması utf-8‘dir. Eğer istersek şu karakter dizisini utf-8 yerine cp1254 ile kodlayabiliriz.
+
+>>> "çilek".encode ("cp1254")
+
+<<< expandtabs () >>>
+
+Bu metot yardımıyla bir karakter dizisi içindeki sekme boşluklarını genişletebiliyoruz. 
+
+Örneğin: 
+
+>>> a = "elma\tbir\tmeyvedir" 
+>>> a.expandtabs(10)
+
+'elma    bir     meyvedir'
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
